@@ -21,6 +21,15 @@ spec:
         app.kubernetes.io/name: windmill
         app.kubernetes.io/part-of: components
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
       automountServiceAccountToken: false
       containers:
       - name: windmill-server
@@ -92,6 +101,15 @@ spec:
         app.kubernetes.io/name: windmill
         app.kubernetes.io/part-of: components
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
       automountServiceAccountToken: false
       containers:
       - name: windmill-worker
@@ -146,6 +164,15 @@ spec:
         app.kubernetes.io/name: windmill
         app.kubernetes.io/part-of: components
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
       automountServiceAccountToken: false
       containers:
       - name: windmill-worker
@@ -200,6 +227,15 @@ spec:
         app.kubernetes.io/name: windmill
         app.kubernetes.io/part-of: components
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
       automountServiceAccountToken: false
       containers:
       - name: windmill-worker
@@ -258,6 +294,15 @@ spec:
         app.kubernetes.io/name: windmill
         app.kubernetes.io/part-of: components
     spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/arch
+                operator: In
+                values:
+                - amd64
       automountServiceAccountToken: false
       containers:
       - name: windmill-extra
