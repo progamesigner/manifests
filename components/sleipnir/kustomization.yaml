@@ -4,7 +4,6 @@ kind: Component
 configMapGenerator:
 - name: sleipnir
   literals:
-  - HERDR_STARTUP_CWD=/home/ubuntu/workspaces
   - NO_GHOSTTY=1
   - SLEIPNIR_ENABLE_HERDR=0
   - SLEIPNIR_ENABLE_HERMOD=1
