@@ -6,4 +6,4 @@ resources:
 secretGenerator:
 - name: obscura
   literals:
-  - OBSCURA_CDP_TOKEN=default
+  - OBSCURA_CDP_TOKEN=default-------------------------
