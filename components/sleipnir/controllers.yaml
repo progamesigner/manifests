@@ -155,13 +155,9 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
 
-          install -d -o ubuntu -g ubuntu -m 0700 /codex/main /codex/rc;
-
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
-        - name: codex
-          mountPath: /codex
         - name: data
           mountPath: /mnt
         - name: gpg-secrets
@@ -212,14 +208,12 @@ spec:
             ephemeral-storage: 256Mi
             memory: 2Gi
         volumeMounts:
-        - name: codex
-          mountPath: /home/ubuntu/.local/state/codex
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
-        - name: scratch
+        - name: data
           mountPath: /home/ubuntu/.cache/uv
-          subPath: cache-uv
+          subPath: dev-cache-uv
         - name: data
           mountPath: /home/ubuntu/.config/gh
           subPath: dev-conf-github
@@ -314,8 +308,6 @@ spec:
           mountPath: /home/ubuntu/workspaces
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       - name: docker
@@ -365,8 +357,6 @@ spec:
         - name: modules
           mountPath: /lib/modules
           readOnly: true
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
@@ -378,8 +368,6 @@ spec:
         - 2375
       serviceAccountName: default
       volumes:
-      - name: codex
-        emptyDir: {}
       - name: data
         persistentVolumeClaim:
           claimName: sleipnir-folkvangr
@@ -408,16 +396,6 @@ spec:
         hostPath:
           path: /lib/modules
           type: Directory
-      - name: scratch
-        ephemeral:
-          volumeClaimTemplate:
-            spec:
-              accessModes:
-              - ReadWriteOnce
-              resources:
-                requests:
-                  storage: 64Gi
-              storageClassName: ceph-rbd
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -469,13 +447,9 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
 
-          install -d -o ubuntu -g ubuntu -m 0700 /codex/main /codex/rc;
-
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
-        - name: codex
-          mountPath: /codex
         - name: data
           mountPath: /mnt
         - name: gpg-secrets
@@ -526,14 +500,12 @@ spec:
             ephemeral-storage: 256Mi
             memory: 2Gi
         volumeMounts:
-        - name: codex
-          mountPath: /home/ubuntu/.local/state/codex
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
-        - name: scratch
+        - name: data
           mountPath: /home/ubuntu/.cache/uv
-          subPath: cache-uv
+          subPath: dev-cache-uv
         - name: data
           mountPath: /home/ubuntu/.config/gh
           subPath: dev-conf-github
@@ -628,8 +600,6 @@ spec:
           mountPath: /home/ubuntu/workspaces
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       - name: docker
@@ -679,8 +649,6 @@ spec:
         - name: modules
           mountPath: /lib/modules
           readOnly: true
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
@@ -692,8 +660,6 @@ spec:
         - 2375
       serviceAccountName: default
       volumes:
-      - name: codex
-        emptyDir: {}
       - name: data
         persistentVolumeClaim:
           claimName: sleipnir-hvergelmir
@@ -722,16 +688,6 @@ spec:
         hostPath:
           path: /lib/modules
           type: Directory
-      - name: scratch
-        ephemeral:
-          volumeClaimTemplate:
-            spec:
-              accessModes:
-              - ReadWriteOnce
-              resources:
-                requests:
-                  storage: 64Gi
-              storageClassName: ceph-rbd
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -783,13 +739,9 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
 
-          install -d -o ubuntu -g ubuntu -m 0700 /codex/main /codex/rc;
-
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
-        - name: codex
-          mountPath: /codex
         - name: data
           mountPath: /mnt
         - name: gpg-secrets
@@ -840,14 +792,12 @@ spec:
             ephemeral-storage: 256Mi
             memory: 2Gi
         volumeMounts:
-        - name: codex
-          mountPath: /home/ubuntu/.local/state/codex
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
-        - name: scratch
+        - name: data
           mountPath: /home/ubuntu/.cache/uv
-          subPath: cache-uv
+          subPath: dev-cache-uv
         - name: data
           mountPath: /home/ubuntu/.config/gh
           subPath: dev-conf-github
@@ -942,8 +892,6 @@ spec:
           mountPath: /home/ubuntu/workspaces
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       - name: docker
@@ -993,8 +941,6 @@ spec:
         - name: modules
           mountPath: /lib/modules
           readOnly: true
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
@@ -1006,8 +952,6 @@ spec:
         - 2375
       serviceAccountName: default
       volumes:
-      - name: codex
-        emptyDir: {}
       - name: data
         persistentVolumeClaim:
           claimName: sleipnir-mimisbrunnr
@@ -1036,16 +980,6 @@ spec:
         hostPath:
           path: /lib/modules
           type: Directory
-      - name: scratch
-        ephemeral:
-          volumeClaimTemplate:
-            spec:
-              accessModes:
-              - ReadWriteOnce
-              resources:
-                requests:
-                  storage: 64Gi
-              storageClassName: ceph-rbd
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -1097,13 +1031,9 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
 
-          install -d -o ubuntu -g ubuntu -m 0700 /codex/main /codex/rc;
-
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
-        - name: codex
-          mountPath: /codex
         - name: data
           mountPath: /mnt
         - name: gpg-secrets
@@ -1154,14 +1084,12 @@ spec:
             ephemeral-storage: 256Mi
             memory: 2Gi
         volumeMounts:
-        - name: codex
-          mountPath: /home/ubuntu/.local/state/codex
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
-        - name: scratch
+        - name: data
           mountPath: /home/ubuntu/.cache/uv
-          subPath: cache-uv
+          subPath: dev-cache-uv
         - name: data
           mountPath: /home/ubuntu/.config/gh
           subPath: dev-conf-github
@@ -1256,8 +1184,6 @@ spec:
           mountPath: /home/ubuntu/workspaces
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       - name: docker
@@ -1307,8 +1233,6 @@ spec:
         - name: modules
           mountPath: /lib/modules
           readOnly: true
-        - name: scratch
-          mountPath: /home/ubuntu/scratch
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
@@ -1320,8 +1244,6 @@ spec:
         - 2375
       serviceAccountName: default
       volumes:
-      - name: codex
-        emptyDir: {}
       - name: data
         persistentVolumeClaim:
           claimName: sleipnir-urdarbrunnr
@@ -1350,16 +1272,6 @@ spec:
         hostPath:
           path: /lib/modules
           type: Directory
-      - name: scratch
-        ephemeral:
-          volumeClaimTemplate:
-            spec:
-              accessModes:
-              - ReadWriteOnce
-              resources:
-                requests:
-                  storage: 64Gi
-              storageClassName: ceph-rbd
       - name: sock-docker
         emptyDir:
           medium: Memory

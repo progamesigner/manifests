@@ -17,11 +17,11 @@ metadata:
   name: sleipnir-folkvangr
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 64Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -29,11 +29,11 @@ metadata:
   name: sleipnir-freya
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 256Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -41,11 +41,11 @@ metadata:
   name: sleipnir-hvergelmir
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 64Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -53,11 +53,11 @@ metadata:
   name: sleipnir-mimisbrunnr
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 64Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -65,11 +65,11 @@ metadata:
   name: sleipnir-skuld
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 256Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -77,11 +77,11 @@ metadata:
   name: sleipnir-urd
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 256Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -89,11 +89,11 @@ metadata:
   name: sleipnir-urdarbrunnr
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 64Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -101,8 +101,8 @@ metadata:
   name: sleipnir-verdandi
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 256Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
