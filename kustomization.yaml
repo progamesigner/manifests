@@ -4,7 +4,7 @@ kind: Kustomization
 images:
 - name: adguard-home/adguard-home
   newName: adguard/adguardhome
-  newTag: v1.0.1
+  newTag: v1.0.2
 - name: apprise/apprise
   newName: caronc/apprise
   newTag: 1.1.8
