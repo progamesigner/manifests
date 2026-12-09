@@ -74,6 +74,12 @@ spec:
         securityContext:
           capabilities:
             add:
+            - AUDIT_WRITE
+            - MKNOD
             - NET_ADMIN
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
       enableServiceLinks: false
       serviceAccountName: default
