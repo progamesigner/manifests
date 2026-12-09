@@ -207,6 +207,10 @@ spec:
             cpu: 500m
             ephemeral-storage: 256Mi
             memory: 2Gi
+        securityContext:
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -502,6 +506,10 @@ spec:
             cpu: 500m
             ephemeral-storage: 256Mi
             memory: 2Gi
+        securityContext:
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -797,6 +805,10 @@ spec:
             cpu: 500m
             ephemeral-storage: 256Mi
             memory: 2Gi
+        securityContext:
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -1092,6 +1104,10 @@ spec:
             cpu: 500m
             ephemeral-storage: 256Mi
             memory: 2Gi
+        securityContext:
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
