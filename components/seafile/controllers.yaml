@@ -21,7 +21,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       initContainers:
       - name: chown
         image: busybox:latest
@@ -136,7 +136,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       initContainers:
       - name: setup
         image: seafile/frontend:latest
@@ -253,7 +253,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: seafile
         image: seafile/notification:latest
@@ -313,7 +313,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       initContainers:
       - name: setup
         image: seafile/metadata:latest
@@ -403,7 +403,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: seafile
         image: seafile/seadoc:latest
@@ -465,7 +465,7 @@ spec:
         app.kubernetes.io/name: seafile
         app.kubernetes.io/part-of: components
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       initContainers:
       - name: setup
         image: seafile/thumbnail:latest
