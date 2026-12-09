@@ -392,7 +392,6 @@ agents:
         - append_diary_entry
         - delete_memory_note
         - edit_memory_note
-        - evolve_core_persona
         - list_memory_notes
         - load_session_context
         - read_memory_note
@@ -401,7 +400,6 @@ agents:
         - recall_memory_notes
         - rename_memory_note
         - update_note_properties
-        - update_task_heartbeat
         - write_memory_note
         - write_memory_notes
   advisor-fast:
