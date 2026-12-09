@@ -60,10 +60,6 @@ spec:
       - name: tailscale
         image: network/tailscale:latest
         env:
-        - name: KUBERNETES_SERVICE_HOST
-          value: ''
-        - name: KUBERNETES_SERVICE_PORT
-          value: ''
         - name: POD_NAME
           valueFrom:
             fieldRef:
