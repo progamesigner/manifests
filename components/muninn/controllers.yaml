@@ -37,6 +37,8 @@ spec:
           value: /etc/muninn/tokens.json
         - name: MUNINN_RECALL_BACKEND
           value: tantivy
+        - name: MUNINN_RECALL_FRESHNESS_MS
+          value: '300000'
         - name: MUNINN_RECALL_INDEX_DIR
           value: /var/lib/muninn/index
         ports:
@@ -58,12 +60,12 @@ spec:
           httpGet:
             path: /readyz
             port: 8000
-          failureThreshold: 60
+          failureThreshold: 120
           periodSeconds: 5
           timeoutSeconds: 5
         resources:
           limits:
-            cpu: 500m
+            cpu: 2000m
             memory: 8Gi
           requests:
             cpu: 300m
@@ -74,7 +76,7 @@ spec:
           runAsNonRoot: true
         volumeMounts:
         - name: cache
-          mountPath: /var/lib/muninn/index
+          mountPath: /var/lib/muninn
         - name: data
           mountPath: /vault
         - name: cred
@@ -147,8 +149,8 @@ spec:
       serviceAccountName: default
       volumes:
       - name: cache
-        emptyDir:
-          sizeLimit: 32Gi
+        persistentVolumeClaim:
+          claimName: muninn-index
       - name: conf
         persistentVolumeClaim:
           claimName: obsidian-config
