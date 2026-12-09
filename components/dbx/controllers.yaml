@@ -102,10 +102,19 @@ spec:
             cpu: 100m
             memory: 64Mi
         securityContext:
-          privileged: true
+          capabilities:
+            add:
+            - NET_ADMIN
+        volumeMounts:
+        - name: dev-net-tun
+          mountPath: /dev/net/tun
       enableServiceLinks: false
       serviceAccountName: default
       volumes:
       - name: data
         persistentVolumeClaim:
           claimName: dbx
+      - name: dev-net-tun
+        hostPath:
+          path: /dev/net/tun
+          type: CharDevice

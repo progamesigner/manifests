@@ -23,19 +23,6 @@ spec:
         kubernetes.progamesigner.dev/vpn-region: ch
     spec:
       automountServiceAccountToken: true
-      initContainers:
-      - name: sysctls
-        image: busybox:latest
-        command:
-        - sh
-        - -c
-        - set -ex; sysctl -w net.ipv4.conf.all.rp_filter=2; sysctl -w net.ipv4.conf.all.src_valid_mark=1;
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-        securityContext:
-          privileged: true
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -142,6 +129,12 @@ spec:
         - name: wireguard
           mountPath: /etc/wireguard
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: wireguard
@@ -176,19 +169,6 @@ spec:
         kubernetes.progamesigner.dev/vpn-region: de
     spec:
       automountServiceAccountToken: true
-      initContainers:
-      - name: sysctls
-        image: busybox:latest
-        command:
-        - sh
-        - -c
-        - set -ex; sysctl -w net.ipv4.conf.all.rp_filter=2; sysctl -w net.ipv4.conf.all.src_valid_mark=1;
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-        securityContext:
-          privileged: true
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -295,6 +275,12 @@ spec:
         - name: wireguard
           mountPath: /etc/wireguard
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: wireguard
@@ -329,19 +315,6 @@ spec:
         kubernetes.progamesigner.dev/vpn-region: jp
     spec:
       automountServiceAccountToken: true
-      initContainers:
-      - name: sysctls
-        image: busybox:latest
-        command:
-        - sh
-        - -c
-        - set -ex; sysctl -w net.ipv4.conf.all.rp_filter=2; sysctl -w net.ipv4.conf.all.src_valid_mark=1;
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-        securityContext:
-          privileged: true
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -448,6 +421,12 @@ spec:
         - name: wireguard
           mountPath: /etc/wireguard
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: wireguard
@@ -482,19 +461,6 @@ spec:
         kubernetes.progamesigner.dev/vpn-region: tw
     spec:
       automountServiceAccountToken: true
-      initContainers:
-      - name: sysctls
-        image: busybox:latest
-        command:
-        - sh
-        - -c
-        - set -ex; sysctl -w net.ipv4.conf.all.rp_filter=2; sysctl -w net.ipv4.conf.all.src_valid_mark=1;
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-        securityContext:
-          privileged: true
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -601,6 +567,12 @@ spec:
         - name: wireguard
           mountPath: /etc/wireguard
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: wireguard
@@ -635,19 +607,6 @@ spec:
         kubernetes.progamesigner.dev/vpn-region: us
     spec:
       automountServiceAccountToken: true
-      initContainers:
-      - name: sysctls
-        image: busybox:latest
-        command:
-        - sh
-        - -c
-        - set -ex; sysctl -w net.ipv4.conf.all.rp_filter=2; sysctl -w net.ipv4.conf.all.src_valid_mark=1;
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-        securityContext:
-          privileged: true
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -754,6 +713,12 @@ spec:
         - name: wireguard
           mountPath: /etc/wireguard
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: wireguard
