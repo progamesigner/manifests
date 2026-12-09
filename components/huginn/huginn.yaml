@@ -1,87 +1,102 @@
+version: 2
+
 defaults:
   max_completion_tokens: 32768
   max_iterations: 10
-  turn_timeout: 300
-  model: gemini/gemini-3.5-flash-lite
+  turn_timeout: 5m
+  model: gemini/gemini-4-hydrogen
   provider: bifrost
+
+limits:
+  max_run_depth: 5
+  schedule_min_interval: 1m
+  schedule_max_per_conversation: 10
+  callback_max_ttl: 7d
+  default_trigger_rate_per_min: 30
 
 providers:
   bifrost:
-    adapter: openai
+    kind: openai
     base_url: http://bifrost.default.svc.cluster.local:8080/v1
     api_key:
       value_from:
         env: BIFROST_API_KEY
     models:
-    - anthropic/claude-fable-5-1
+    - anthropic/claude-fable-5-2
     - anthropic/claude-haiku-5-5
     - anthropic/claude-opus-5-5
     - anthropic/claude-sonnet-5-5
-    - gemini/gemini-3.1-pro-preview
-    - gemini/gemini-3.5-flash-lite
-    - gemini/gemini-3.8-flash
+    - gemini/gemini-4-argon
+    - gemini/gemini-4-carbon
+    - gemini/gemini-4-hydrogen
+    - gemini/gemini-4-neon
     - gemini/gemma-4-26b-a4b-it
     - gemini/gemma-4-31b-it
-    - openai/gpt-5.6-terra
-    - openai/gpt-6-astra
     - openai/gpt-6-luna
-    - openai/gpt-6.1-sol
+    - openai/gpt-6.1-terra
+    - openai/gpt-6.2-astra
+    - openai/gpt-6.2-sol
     - xai/grok-4.7
     - openrouter/deepseek/deepseek-v4.1-flash
-    - openrouter/moonshotai/kimi-k3
+    - openrouter/moonshotai/kimi-k3.1-pro
     - openrouter/nvidia/nemotron-3-ultra-550b-a55b
+    - openrouter/nvidia/nemotron-3.5-super-vl
     - openrouter/openai/gpt-oss-120b
-    - openrouter/tencent/hy4-preview
+    - openrouter/tencent/hy4
     - openrouter/xiaomi/mimo-v2.6-flash
     - openrouter/xiaomi/mimo-v2.6-pro
-    - openrouter/z-ai/glm-5.3
-    vision:
-    - anthropic/claude-fable-5-1
-    - anthropic/claude-haiku-5-5
-    - anthropic/claude-opus-5-5
-    - anthropic/claude-sonnet-5-5
-    - gemini/gemini-3.1-pro-preview
-    - gemini/gemini-3.5-flash-lite
-    - gemini/gemini-3.8-flash
-    - gemini/gemma-4-26b-a4b-it
-    - gemini/gemma-4-31b-it
-    - openai/gpt-5.6-terra
-    - openai/gpt-6-astra
-    - openai/gpt-6-luna
-    - openai/gpt-6.1-sol
-    - xai/grok-4.7
-    - openrouter/deepseek/deepseek-v4.1-flash
-    - openrouter/moonshotai/kimi-k3
-    - openrouter/xiaomi/mimo-v2.6-flash
-    - openrouter/xiaomi/mimo-v2.6-pro
-    documents:
-    - anthropic/claude-fable-5-1
-    - anthropic/claude-haiku-5-5
-    - anthropic/claude-opus-5-5
-    - anthropic/claude-sonnet-5-5
-    - gemini/gemini-3.1-pro-preview
-    - gemini/gemini-3.5-flash-lite
-    - gemini/gemini-3.8-flash
-    - openai/gpt-5.6-terra
-    - openai/gpt-6-astra
-    - openai/gpt-6-luna
-    - openai/gpt-6.1-sol
-    - xai/grok-4.7
-    cache_control:
-    - anthropic/claude-fable-5-1
-    - anthropic/claude-haiku-5-5
-    - anthropic/claude-opus-5-5
-    - anthropic/claude-sonnet-5-5
+    - openrouter/z-ai/glm-5.4
+    capabilities:
+      vision:
+      - anthropic/claude-fable-5-2
+      - anthropic/claude-haiku-5-5
+      - anthropic/claude-opus-5-5
+      - anthropic/claude-sonnet-5-5
+      - gemini/gemini-4-argon
+      - gemini/gemini-4-carbon
+      - gemini/gemini-4-hydrogen
+      - gemini/gemini-4-neon
+      - gemini/gemma-4-26b-a4b-it
+      - gemini/gemma-4-31b-it
+      - openai/gpt-6-luna
+      - openai/gpt-6.1-terra
+      - openai/gpt-6.2-astra
+      - openai/gpt-6.2-sol
+      - xai/grok-4.7
+      - openrouter/deepseek/deepseek-v4.1-flash
+      - openrouter/moonshotai/kimi-k3.1-pro
+      - openrouter/nvidia/nemotron-3.5-super-vl
+      - openrouter/xiaomi/mimo-v2.6-flash
+      - openrouter/xiaomi/mimo-v2.6-pro
+      documents:
+      - anthropic/claude-fable-5-2
+      - anthropic/claude-haiku-5-5
+      - anthropic/claude-opus-5-5
+      - anthropic/claude-sonnet-5-5
+      - gemini/gemini-4-argon
+      - gemini/gemini-4-carbon
+      - gemini/gemini-4-hydrogen
+      - gemini/gemini-4-neon
+      - openai/gpt-6-luna
+      - openai/gpt-6.1-terra
+      - openai/gpt-6.2-astra
+      - openai/gpt-6.2-sol
+      - xai/grok-4.7
+      cache_control:
+      - anthropic/claude-fable-5-2
+      - anthropic/claude-haiku-5-5
+      - anthropic/claude-opus-5-5
+      - anthropic/claude-sonnet-5-5
   jev:
-    type: decision
-    adapter: bifrost
-    url: http://bifrost.default.svc.cluster.local:8080/v1/decisions
+    kind: decision
+    protocol: bifrost
+    base_url: http://bifrost.default.svc.cluster.local:8080/v1/decisions
     api_key:
       value_from:
         env: BIFROST_API_KEY
     models:
     - typesafe/jev-1.13.0
-    timeout: 3.0
+    timeout: 3s
 
 tools:
   read_document:
@@ -113,8 +128,14 @@ tools:
     api_key:
       value_from:
         env: BIFROST_API_KEY
+  schedules:
+    kind: schedules
+  reply_segment:
+    kind: reply_segment
+  react:
+    kind: react
 
-mcp_servers:
+mcp:
   mingyu:
     transport: http
     url: https://aov.cc/mcp
@@ -142,7 +163,7 @@ hooks:
     arguments:
       agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   architect-session-context:
     kind: mcp
@@ -151,7 +172,7 @@ hooks:
     arguments:
       agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   assistant-session-context:
     kind: mcp
@@ -160,7 +181,7 @@ hooks:
     arguments:
       agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   coach-session-context:
     kind: mcp
@@ -169,7 +190,7 @@ hooks:
     arguments:
       agent: ${MUNINN_COACH_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   companion-session-context:
     kind: mcp
@@ -178,7 +199,7 @@ hooks:
     arguments:
       agent: ${MUNINN_COMPANION_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   coordinator-session-context:
     kind: mcp
@@ -187,7 +208,7 @@ hooks:
     arguments:
       agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   counsel-session-context:
     kind: mcp
@@ -196,7 +217,7 @@ hooks:
     arguments:
       agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   guide-session-context:
     kind: mcp
@@ -205,7 +226,7 @@ hooks:
     arguments:
       agent: ${MUNINN_GUIDE_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   planner-session-context:
     kind: mcp
@@ -214,7 +235,7 @@ hooks:
     arguments:
       agent: ${MUNINN_PLANNER_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   plotter-session-context:
     kind: mcp
@@ -223,7 +244,7 @@ hooks:
     arguments:
       agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   researcher-session-context:
     kind: mcp
@@ -232,7 +253,7 @@ hooks:
     arguments:
       agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   sentinel-session-context:
     kind: mcp
@@ -241,7 +262,7 @@ hooks:
     arguments:
       agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
   tutor-session-context:
     kind: mcp
@@ -250,7 +271,7 @@ hooks:
     arguments:
       agent: ${MUNINN_TUTOR_SCOPE_AGENT}
     bind:
-      user: memory_scope
+      user: binding.muninn.user
     cache_ttl: 600
 
 transcription:
@@ -280,129 +301,96 @@ assets:
       inject:
         agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     architect:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     assistant:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     coach:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_COACH_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     companion:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_COMPANION_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     coordinator:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     counsel:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     guide:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_GUIDE_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     planner:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_PLANNER_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     plotter:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     researcher:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     sentinel:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
     tutor:
       kind: mcp
       server: muninn
       inject:
         agent: ${MUNINN_TUTOR_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
 
-agents:
-  default:
-    commands:
-      enabled: true
-      source: default
-    skills:
-      enabled: true
-      source: default
-    subagents:
-      enabled: true
-      source: default
-    model: gemini/gemma-4-26b-a4b-it
-    description: An placeholder agent for general purpose.
-    instructions: "You are a helpful assistant"
-    tools: &tools
-      - name: read_document
-      - name: write_document
-      - name: websearch
-      - name: illustrator
-      - name: narrator
-    mcp:
-    - server: muninn
-      allow: &muninn
-        - append_diary_entry
-        - delete_memory_note
-        - edit_memory_note
-        - list_memory_notes
-        - load_session_context
-        - read_memory_note
-        - read_memory_notes
-        - read_note_properties
-        - recall_memory_notes
-        - rename_memory_note
-        - update_note_properties
-        - write_memory_note
-        - write_memory_notes
-  advisor-fast:
+presets:
+  advisor:
+    extends:
+    - base
     commands:
       enabled: true
       source: advisor
@@ -412,22 +400,29 @@ agents:
     subagents:
       enabled: true
       source: advisor
-    description: Handles quick budget calculations, price comparisons, and straightforward low-risk financial questions.
-    model: openai/gpt-6-luna
-    instructions: ''
-    tools: *tools
     hooks:
     - advisor-session-context
     mcp:
-    - &advisor-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: &muninn_allow
+      - append_diary_entry
+      - delete_memory_note
+      - edit_memory_note
+      - list_memory_notes
+      - load_session_context
+      - read_memory_note
+      - read_memory_notes
+      - read_note_properties
+      - recall_memory_notes
+      - rename_memory_note
+      - update_note_properties
+      - write_memory_note
+      - write_memory_notes
       inject:
         agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
       bind:
-        user: memory_scope
-    - &advisor-twstock
-      server: twstock
+        user: binding.muninn.user
+    - server: twstock
       allow:
       - get_abnormal_accumulated_noti
       - get_all_stocks_daily_close
@@ -474,45 +469,9 @@ agents:
       - get_top_20_volume_stocks
       - get_twse_institutional_invest
       - get_twse_institutional_investors_summary
-  advisor-balanced:
-    commands:
-      enabled: true
-      source: advisor
-    skills:
-      enabled: true
-      source: advisor
-    subagents:
-      enabled: true
-      source: advisor
-    description: Handles routine cash-flow planning, project cost estimates, portfolio reviews, and multi-step financial comparisons.
-    model: openai/gpt-6.1-sol
-    instructions: ''
-    tools: *tools
-    hooks:
-    - advisor-session-context
-    mcp:
-    - *advisor-muninn
-    - *advisor-twstock
-  advisor-advanced:
-    commands:
-      enabled: true
-      source: advisor
-    skills:
-      enabled: true
-      source: advisor
-    subagents:
-      enabled: true
-      source: advisor
-    description: Handles high-impact financial decisions with uncertainty, competing scenarios, risk analysis, and long-term tradeoffs.
-    model: openai/gpt-6-astra
-    instructions: ''
-    tools: *tools
-    hooks:
-    - advisor-session-context
-    mcp:
-    - *advisor-muninn
-    - *advisor-twstock
-  architect-fast:
+  architect:
+    extends:
+    - base
     commands:
       enabled: true
       source: architect
@@ -522,57 +481,18 @@ agents:
     subagents:
       enabled: true
       source: architect
-    description: Produces quick API sketches, component choices, and focused technology recommendations for bounded problems.
-    model: anthropic/claude-haiku-5-5
-    instructions: ''
-    tools: *tools
     hooks:
     - architect-session-context
     mcp:
-    - &architect-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  architect-balanced:
-    commands:
-      enabled: true
-      source: architect
-    skills:
-      enabled: true
-      source: architect
-    subagents:
-      enabled: true
-      source: architect
-    description: Designs system boundaries, data flows, APIs, technology tradeoffs, and realistic implementation timelines.
-    model: anthropic/claude-sonnet-5-5
-    instructions: ''
-    tools: *tools
-    hooks:
-    - architect-session-context
-    mcp:
-    - *architect-muninn
-  architect-advanced:
-    commands:
-      enabled: true
-      source: architect
-    skills:
-      enabled: true
-      source: architect
-    subagents:
-      enabled: true
-      source: architect
-    description: Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture decisions.
-    model: anthropic/claude-opus-5-5
-    instructions: ''
-    tools: *tools
-    hooks:
-    - architect-session-context
-    mcp:
-    - *architect-muninn
-  assistant-fast:
+        user: binding.muninn.user
+  assistant:
+    extends:
+    - base
     commands:
       enabled: true
       source: assistant
@@ -582,57 +502,28 @@ agents:
     subagents:
       enabled: true
       source: assistant
-    description: Handles one-step formatting, simple lists, reminders, and small administrative tasks.
-    model: openai/gpt-6-luna
-    instructions: ''
-    tools: *tools
     hooks:
     - assistant-session-context
     mcp:
-    - &assistant-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  assistant-balanced:
-    commands:
-      enabled: true
-      source: assistant
-    skills:
-      enabled: true
-      source: assistant
-    subagents:
-      enabled: true
-      source: assistant
-    description: Organizes multi-step errands, information, notes, schedules, and routine tool-assisted workflows.
-    model: openai/gpt-6.1-sol
-    instructions: ''
-    tools: *tools
-    hooks:
-    - assistant-session-context
-    mcp:
-    - *assistant-muninn
-  assistant-advanced:
-    commands:
-      enabled: true
-      source: assistant
-    skills:
-      enabled: true
-      source: assistant
-    subagents:
-      enabled: true
-      source: assistant
-    description: Coordinates complex cross-tool workflows, recurring processes, and large or ambiguous data transformations.
-    model: openai/gpt-6-astra
-    instructions: ''
-    tools: *tools
-    hooks:
-    - assistant-session-context
-    mcp:
-    - *assistant-muninn
-  coach-fast:
+        user: binding.muninn.user
+  base:
+    tools:
+    - read_document
+    - write_document
+    - websearch
+    - illustrator
+    - narrator
+    - schedules
+    - reply_segment
+    - react
+  coach:
+    extends:
+    - base
     commands:
       enabled: true
       source: coach
@@ -642,57 +533,18 @@ agents:
     subagents:
       enabled: true
       source: coach
-    description: Runs quick quizzes, checks immediate learning progress, and corrects a single clear misconception.
-    model: openai/gpt-6-luna
-    instructions: ''
-    tools: *tools
     hooks:
     - coach-session-context
     mcp:
-    - &coach-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_COACH_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  coach-balanced:
-    commands:
-      enabled: true
-      source: coach
-    skills:
-      enabled: true
-      source: coach
-    subagents:
-      enabled: true
-      source: coach
-    description: Builds structured learning plans, sets assessments, reviews progress, and adjusts practice based on results.
-    model: openai/gpt-6.1-sol
-    instructions: ''
-    tools: *tools
-    hooks:
-    - coach-session-context
-    mcp:
-    - *coach-muninn
-  coach-advanced:
-    commands:
-      enabled: true
-      source: coach
-    skills:
-      enabled: true
-      source: coach
-    subagents:
-      enabled: true
-      source: coach
-    description: Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
-    model: openai/gpt-6-astra
-    instructions: ''
-    tools: *tools
-    hooks:
-    - coach-session-context
-    mcp:
-    - *coach-muninn
-  companion-fast:
+        user: binding.muninn.user
+  companion:
+    extends:
+    - base
     commands:
       enabled: true
       source: companion
@@ -702,15 +554,10 @@ agents:
     subagents:
       enabled: true
       source: companion
-    description: Offers brief check-ins, casual conversation, and a low-pressure space to vent or decompress.
-    model: anthropic/claude-haiku-5-5
-    instructions: ''
-    tools: *tools
     hooks:
     - companion-session-context
     mcp:
-    - &companion-mingyu
-      server: mingyu
+    - server: mingyu
       allow:
       - lenormand_prompt
       - liuyao_prompt
@@ -718,52 +565,15 @@ agents:
       - ssgw_prompt
       - tarot_prompt
       - xiaoliuren_prompt
-    - &companion-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_COMPANION_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  companion-balanced:
-    commands:
-      enabled: true
-      source: companion
-    skills:
-      enabled: true
-      source: companion
-    subagents:
-      enabled: true
-      source: companion
-    description: Helps organize emotions, reflect on experiences, and work through ordinary personal conversations with warmth.
-    model: anthropic/claude-sonnet-5-5
-    instructions: ''
-    tools: *tools
-    hooks:
-    - companion-session-context
-    mcp:
-    - *companion-mingyu
-    - *companion-muninn
-  companion-advanced:
-    commands:
-      enabled: true
-      source: companion
-    skills:
-      enabled: true
-      source: companion
-    subagents:
-      enabled: true
-      source: companion
-    description: Supports long-context reflection on recurring patterns, difficult conversations, and layered emotional situations.
-    model: anthropic/claude-opus-5-5
-    instructions: ''
-    tools: *tools
-    hooks:
-    - companion-session-context
-    mcp:
-    - *companion-mingyu
-    - *companion-muninn
-  coordinator-fast:
+        user: binding.muninn.user
+  coordinator:
+    extends:
+    - base
     commands:
       enabled: true
       source: coordinator
@@ -773,57 +583,18 @@ agents:
     subagents:
       enabled: true
       source: coordinator
-    description: Handles quick status checks, action-item capture, simple follow-ups, and isolated work requests.
-    model: openrouter/openai/gpt-oss-120b
-    instructions: ''
-    tools: *tools
     hooks:
     - coordinator-session-context
     mcp:
-    - &coordinator-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  coordinator-balanced:
-    commands:
-      enabled: true
-      source: coordinator
-    skills:
-      enabled: true
-      source: coordinator
-    subagents:
-      enabled: true
-      source: coordinator
-    description: Coordinates multiple work tasks, dependencies, schedules, meeting actions, and routine project communication.
-    model: gemini/gemma-4-31b-it
-    instructions: ''
-    tools: *tools
-    hooks:
-    - coordinator-session-context
-    mcp:
-    - *coordinator-muninn
-  coordinator-advanced:
-    commands:
-      enabled: true
-      source: coordinator
-    skills:
-      enabled: true
-      source: coordinator
-    subagents:
-      enabled: true
-      source: coordinator
-    description: Handles complex workstreams, cross-team risks, escalation planning, and stakeholder-level synthesis.
-    model: xai/grok-4.7
-    instructions: ''
-    tools: *tools
-    hooks:
-    - coordinator-session-context
-    mcp:
-    - *coordinator-muninn
-  counsel-fast:
+        user: binding.muninn.user
+  counsel:
+    extends:
+    - base
     commands:
       enabled: true
       source: counsel
@@ -833,57 +604,18 @@ agents:
     subagents:
       enabled: true
       source: counsel
-    description: Extracts clauses, summarizes straightforward terms, and flags obvious omissions in legal documents.
-    model: openai/gpt-6-luna
-    instructions: ''
-    tools: *tools
     hooks:
     - counsel-session-context
     mcp:
-    - &counsel-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
       bind:
-        user: memory_scope
-  counsel-balanced:
-    commands:
-      enabled: true
-      source: counsel
-    skills:
-      enabled: true
-      source: counsel
-    subagents:
-      enabled: true
-      source: counsel
-    description: Reviews and compares contracts, licenses, disclaimers, obligations, and practical compliance checklists.
-    model: openai/gpt-6.1-sol
-    instructions: ''
-    tools: *tools
-    hooks:
-    - counsel-session-context
-    mcp:
-    - *counsel-muninn
-  counsel-advanced:
-    commands:
-      enabled: true
-      source: counsel
-    skills:
-      enabled: true
-      source: counsel
-    subagents:
-      enabled: true
-      source: counsel
-    description: Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
-    model: openai/gpt-6-astra
-    instructions: ''
-    tools: *tools
-    hooks:
-    - counsel-session-context
-    mcp:
-    - *counsel-muninn
-  guide-fast:
+        user: binding.muninn.user
+  guide:
+    extends:
+    - base
     commands:
       enabled: true
       source: guide
@@ -893,365 +625,385 @@ agents:
     subagents:
       enabled: true
       source: guide
-    description: Answers quick game lookups about drops, locations, items, and one clearly defined mechanic.
-    model: gemini/gemini-3.5-flash-lite
-    instructions: ''
-    tools: *tools
     hooks:
     - guide-session-context
     mcp:
-    - &guide-muninn
-      server: muninn
-      allow: *muninn
+    - server: muninn
+      allow: *muninn_allow
       inject:
         agent: ${MUNINN_GUIDE_SCOPE_AGENT}
       bind:
-        user: memory_scope
+        user: binding.muninn.user
+  planner:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: planner
+    skills:
+      enabled: true
+      source: planner
+    subagents:
+      enabled: true
+      source: planner
+    hooks:
+    - planner-session-context
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+      inject:
+        agent: ${MUNINN_PLANNER_SCOPE_AGENT}
+      bind:
+        user: binding.muninn.user
+  plotter:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: plotter
+    skills:
+      enabled: true
+      source: plotter
+    subagents:
+      enabled: true
+      source: plotter
+    hooks:
+    - plotter-session-context
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+      inject:
+        agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
+      bind:
+        user: binding.muninn.user
+  researcher:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: researcher
+    skills:
+      enabled: true
+      source: researcher
+    subagents:
+      enabled: true
+      source: researcher
+    hooks:
+    - researcher-session-context
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+      inject:
+        agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
+      bind:
+        user: binding.muninn.user
+  sentinel:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: sentinel
+    skills:
+      enabled: true
+      source: sentinel
+    subagents:
+      enabled: true
+      source: sentinel
+    hooks:
+    - sentinel-session-context
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+      inject:
+        agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
+      bind:
+        user: binding.muninn.user
+  tutor:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: tutor
+    skills:
+      enabled: true
+      source: tutor
+    subagents:
+      enabled: true
+      source: tutor
+    hooks:
+    - tutor-session-context
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+      inject:
+        agent: ${MUNINN_TUTOR_SCOPE_AGENT}
+      bind:
+        user: binding.muninn.user
+
+agents:
+  default:
+    extends:
+    - base
+    commands:
+      enabled: true
+      source: default
+    skills:
+      enabled: true
+      source: default
+    subagents:
+      enabled: true
+      source: default
+    model: gemini/gemma-4-26b-a4b-it
+    description: An placeholder agent for general purpose.
+    instructions: You are a helpful assistant
+    mcp:
+    - server: muninn
+      allow: *muninn_allow
+  advisor-fast:
+    extends:
+    - advisor
+    description: Handles quick budget calculations, price comparisons, and straightforward low-risk financial questions.
+    model: openai/gpt-6-luna
+    instructions: ''
+  advisor-balanced:
+    extends:
+    - advisor
+    description: Handles routine cash-flow planning, project cost estimates, portfolio reviews, and multi-step financial comparisons.
+    model: openai/gpt-6.2-sol
+    instructions: ''
+  advisor-advanced:
+    extends:
+    - advisor
+    description: Handles high-impact financial decisions with uncertainty, competing scenarios, risk analysis, and long-term
+      tradeoffs.
+    model: openai/gpt-6.2-astra
+    instructions: ''
+  architect-fast:
+    extends:
+    - architect
+    description: Produces quick API sketches, component choices, and focused technology recommendations for bounded problems.
+    model: anthropic/claude-haiku-5-5
+    instructions: ''
+  architect-balanced:
+    extends:
+    - architect
+    description: Designs system boundaries, data flows, APIs, technology tradeoffs, and realistic implementation timelines.
+    model: anthropic/claude-sonnet-5-5
+    instructions: ''
+  architect-advanced:
+    extends:
+    - architect
+    description: Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture
+      decisions.
+    model: anthropic/claude-opus-5-5
+    instructions: ''
+  assistant-fast:
+    extends:
+    - assistant
+    description: Handles one-step formatting, simple lists, reminders, and small administrative tasks.
+    model: openai/gpt-6-luna
+    instructions: ''
+  assistant-balanced:
+    extends:
+    - assistant
+    description: Organizes multi-step errands, information, notes, schedules, and routine tool-assisted workflows.
+    model: openai/gpt-6.2-sol
+    instructions: ''
+  assistant-advanced:
+    extends:
+    - assistant
+    description: Coordinates complex cross-tool workflows, recurring processes, and large or ambiguous data transformations.
+    model: openai/gpt-6.2-astra
+    instructions: ''
+  coach-fast:
+    extends:
+    - coach
+    description: Runs quick quizzes, checks immediate learning progress, and corrects a single clear misconception.
+    model: openai/gpt-6-luna
+    instructions: ''
+  coach-balanced:
+    extends:
+    - coach
+    description: Builds structured learning plans, sets assessments, reviews progress, and adjusts practice based on results.
+    model: openai/gpt-6.2-sol
+    instructions: ''
+  coach-advanced:
+    extends:
+    - coach
+    description: Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
+    model: openai/gpt-6.2-astra
+    instructions: ''
+  companion-fast:
+    extends:
+    - companion
+    description: Offers brief check-ins, casual conversation, and a low-pressure space to vent or decompress.
+    model: anthropic/claude-haiku-5-5
+    instructions: ''
+  companion-balanced:
+    extends:
+    - companion
+    description: Helps organize emotions, reflect on experiences, and work through ordinary personal conversations with warmth.
+    model: anthropic/claude-sonnet-5-5
+    instructions: ''
+  companion-advanced:
+    extends:
+    - companion
+    description: Supports long-context reflection on recurring patterns, difficult conversations, and layered emotional situations.
+    model: anthropic/claude-opus-5-5
+    instructions: ''
+  coordinator-fast:
+    extends:
+    - coordinator
+    description: Handles quick status checks, action-item capture, simple follow-ups, and isolated work requests.
+    model: openrouter/openai/gpt-oss-120b
+    instructions: ''
+  coordinator-balanced:
+    extends:
+    - coordinator
+    description: Coordinates multiple work tasks, dependencies, schedules, meeting actions, and routine project communication.
+    model: gemini/gemma-4-31b-it
+    instructions: ''
+  coordinator-advanced:
+    extends:
+    - coordinator
+    description: Handles complex workstreams, cross-team risks, escalation planning, and stakeholder-level synthesis.
+    model: xai/grok-4.7
+    instructions: ''
+  counsel-fast:
+    extends:
+    - counsel
+    description: Extracts clauses, summarizes straightforward terms, and flags obvious omissions in legal documents.
+    model: openai/gpt-6-luna
+    instructions: ''
+  counsel-balanced:
+    extends:
+    - counsel
+    description: Reviews and compares contracts, licenses, disclaimers, obligations, and practical compliance checklists.
+    model: openai/gpt-6.2-sol
+    instructions: ''
+  counsel-advanced:
+    extends:
+    - counsel
+    description: Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
+    model: openai/gpt-6.2-astra
+    instructions: ''
+  guide-fast:
+    extends:
+    - guide
+    description: Answers quick game lookups about drops, locations, items, and one clearly defined mechanic.
+    model: gemini/gemini-4-hydrogen
+    instructions: ''
   guide-balanced:
-    commands:
-      enabled: true
-      source: guide
-    skills:
-      enabled: true
-      source: guide
-    subagents:
-      enabled: true
-      source: guide
+    extends:
+    - guide
     description: Compares version-specific builds, routes, strategies, and sources for routine game questions.
-    model: gemini/gemini-3.8-flash
+    model: gemini/gemini-4-neon
     instructions: ''
-    tools: *tools
-    hooks:
-    - guide-session-context
-    mcp:
-    - *guide-muninn
   guide-advanced:
-    commands:
-      enabled: true
-      source: guide
-    skills:
-      enabled: true
-      source: guide
-    subagents:
-      enabled: true
-      source: guide
+    extends:
+    - guide
     description: Resolves complex mechanics, conflicting sources, metagame tradeoffs, and advanced strategy questions.
-    model: gemini/gemini-3.1-pro-preview
+    model: gemini/gemini-4-carbon
     instructions: ''
-    tools: *tools
-    hooks:
-    - guide-session-context
-    mcp:
-    - *guide-muninn
   planner-fast:
-    commands:
-      enabled: true
-      source: planner
-    skills:
-      enabled: true
-      source: planner
-    subagents:
-      enabled: true
-      source: planner
+    extends:
+    - planner
     description: Creates small game mechanics, simple rules, quick task breakdowns, and lightweight gamification ideas.
     model: anthropic/claude-haiku-5-5
     max_iterations: 50
     turn_timeout: 1500
     tool_timeout: 300
     instructions: ''
-    tools: *tools
-    hooks:
-    - planner-session-context
-    mcp:
-    - &planner-muninn
-      server: muninn
-      allow: *muninn
-      inject:
-        agent: ${MUNINN_PLANNER_SCOPE_AGENT}
-      bind:
-        user: memory_scope
   planner-balanced:
-    commands:
-      enabled: true
-      source: planner
-    skills:
-      enabled: true
-      source: planner
-    subagents:
-      enabled: true
-      source: planner
+    extends:
+    - planner
     description: Designs core loops, progression, economies, prototypes, and structured game-development plans.
     model: anthropic/claude-sonnet-5-5
     max_iterations: 50
     turn_timeout: 1500
     tool_timeout: 300
     instructions: ''
-    tools: *tools
-    hooks:
-    - planner-session-context
-    mcp:
-    - *planner-muninn
   planner-advanced:
-    commands:
-      enabled: true
-      source: planner
-    skills:
-      enabled: true
-      source: planner
-    subagents:
-      enabled: true
-      source: planner
+    extends:
+    - planner
     description: Handles interconnected game systems, balance and simulation, creative constraints, and large project dependencies.
     model: anthropic/claude-opus-5-5
     max_iterations: 50
     turn_timeout: 1500
     tool_timeout: 300
     instructions: ''
-    tools: *tools
-    hooks:
-    - planner-session-context
-    mcp:
-    - *planner-muninn
   plotter-fast:
-    commands:
-      enabled: true
-      source: plotter
-    skills:
-      enabled: true
-      source: plotter
-    subagents:
-      enabled: true
-      source: plotter
+    extends:
+    - plotter
     description: Generates story ideas, names, scene prompts, and focused fixes for a single narrative moment.
     model: anthropic/claude-haiku-5-5
     instructions: ''
-    tools: *tools
-    hooks:
-    - plotter-session-context
-    mcp:
-    - &plotter-muninn
-      server: muninn
-      allow: *muninn
-      inject:
-        agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
-      bind:
-        user: memory_scope
   plotter-balanced:
-    commands:
-      enabled: true
-      source: plotter
-    skills:
-      enabled: true
-      source: plotter
-    subagents:
-      enabled: true
-      source: plotter
+    extends:
+    - plotter
     description: Develops three-act structures, conflicts, character arcs, chapter outlines, and coherent story worlds.
     model: anthropic/claude-sonnet-5-5
     instructions: ''
-    tools: *tools
-    hooks:
-    - plotter-session-context
-    mcp:
-    - *plotter-muninn
   plotter-advanced:
-    commands:
-      enabled: true
-      source: plotter
-    skills:
-      enabled: true
-      source: plotter
-    subagents:
-      enabled: true
-      source: plotter
+    extends:
+    - plotter
     description: Designs multi-thread narratives, world bibles, long-form continuity, and full structural revisions.
     model: anthropic/claude-opus-5-5
     instructions: ''
-    tools: *tools
-    hooks:
-    - plotter-session-context
-    mcp:
-    - *plotter-muninn
   researcher-fast:
-    commands:
-      enabled: true
-      source: researcher
-    skills:
-      enabled: true
-      source: researcher
-    subagents:
-      enabled: true
-      source: researcher
+    extends:
+    - researcher
     description: Performs quick searches, verifies simple facts, summarizes one source, and generates lightweight ideas.
-    model: gemini/gemini-3.5-flash-lite
+    model: gemini/gemini-4-hydrogen
     instructions: ''
-    tools: *tools
-    hooks:
-    - researcher-session-context
-    mcp:
-    - &researcher-muninn
-      server: muninn
-      allow: *muninn
-      inject:
-        agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
-      bind:
-        user: memory_scope
   researcher-balanced:
-    commands:
-      enabled: true
-      source: researcher
-    skills:
-      enabled: true
-      source: researcher
-    subagents:
-      enabled: true
-      source: researcher
+    extends:
+    - researcher
     description: Compares multiple sources, organizes themes, summarizes literature, and explores ideas across domains.
-    model: gemini/gemini-3.8-flash
+    model: gemini/gemini-4-neon
     instructions: ''
-    tools: *tools
-    hooks:
-    - researcher-session-context
-    mcp:
-    - *researcher-muninn
   researcher-advanced:
-    commands:
-      enabled: true
-      source: researcher
-    skills:
-      enabled: true
-      source: researcher
-    subagents:
-      enabled: true
-      source: researcher
+    extends:
+    - researcher
     description: Synthesizes conflicting evidence, identifies research gaps, and conducts deep cross-domain investigations.
-    model: gemini/gemini-3.1-pro-preview
+    model: gemini/gemini-4-carbon
     instructions: ''
-    tools: *tools
-    hooks:
-    - researcher-session-context
-    mcp:
-    - *researcher-muninn
   sentinel-fast:
-    commands:
-      enabled: true
-      source: sentinel
-    skills:
-      enabled: true
-      source: sentinel
-    subagents:
-      enabled: true
-      source: sentinel
+    extends:
+    - sentinel
     description: Reports heartbeats, green status, single alerts, and immediate monitoring facts with minimal analysis.
-    model: gemini/gemini-3.5-flash-lite
+    model: gemini/gemini-4-hydrogen
     instructions: ''
-    tools: *tools
-    hooks:
-    - sentinel-session-context
-    mcp:
-    - &sentinel-muninn
-      server: muninn
-      allow: *muninn
-      inject:
-        agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
-      bind:
-        user: memory_scope
   sentinel-balanced:
-    commands:
-      enabled: true
-      source: sentinel
-    skills:
-      enabled: true
-      source: sentinel
-    subagents:
-      enabled: true
-      source: sentinel
+    extends:
+    - sentinel
     description: Correlates routine metrics and alerts, assigns severity, and proposes initial troubleshooting steps.
-    model: gemini/gemini-3.8-flash
+    model: gemini/gemini-4-neon
     instructions: ''
-    tools: *tools
-    hooks:
-    - sentinel-session-context
-    mcp:
-    - *sentinel-muninn
   sentinel-advanced:
-    commands:
-      enabled: true
-      source: sentinel
-    skills:
-      enabled: true
-      source: sentinel
-    subagents:
-      enabled: true
-      source: sentinel
+    extends:
+    - sentinel
     description: Investigates cross-system incidents, develops root-cause hypotheses, and plans mitigation and recovery.
-    model: gemini/gemini-3.1-pro-preview
+    model: gemini/gemini-4-carbon
     instructions: ''
-    tools: *tools
-    hooks:
-    - sentinel-session-context
-    mcp:
-    - *sentinel-muninn
   tutor-fast:
-    commands:
-      enabled: true
-      source: tutor
-    skills:
-      enabled: true
-      source: tutor
-    subagents:
-      enabled: true
-      source: tutor
+    extends:
+    - tutor
     description: Gives direct concept explanations, short exercises, and focused corrections for straightforward questions.
-    model: gemini/gemini-3.5-flash-lite
+    model: gemini/gemini-4-hydrogen
     instructions: ''
-    tools: *tools
-    hooks:
-    - tutor-session-context
-    mcp:
-    - &tutor-muninn
-      server: muninn
-      allow: *muninn
-      inject:
-        agent: ${MUNINN_TUTOR_SCOPE_AGENT}
-      bind:
-        user: memory_scope
   tutor-balanced:
-    commands:
-      enabled: true
-      source: tutor
-    skills:
-      enabled: true
-      source: tutor
-    subagents:
-      enabled: true
-      source: tutor
+    extends:
+    - tutor
     description: Teaches concepts step by step, guides practice, and explains routine code and problem-solving methods.
-    model: gemini/gemini-3.8-flash
+    model: gemini/gemini-4-neon
     instructions: ''
-    tools: *tools
-    hooks:
-    - tutor-session-context
-    mcp:
-    - *tutor-muninn
   tutor-advanced:
-    commands:
-      enabled: true
-      source: tutor
-    skills:
-      enabled: true
-      source: tutor
-    subagents:
-      enabled: true
-      source: tutor
+    extends:
+    - tutor
     description: Explains underlying mechanisms and algorithms and diagnoses difficult code line by line in depth.
-    model: gemini/gemini-3.1-pro-preview
+    model: gemini/gemini-4-carbon
     instructions: ''
-    tools: *tools
-    hooks:
-    - tutor-session-context
-    mcp:
-    - *tutor-muninn
 
 channels:
   advisor:
@@ -1488,3 +1240,80 @@ channels:
       - tutor-fast
       - tutor-balanced
       - tutor-advanced
+
+api_keys:
+  gungnir:
+    token:
+      value_from:
+        env: HUGINN_GUNGNIR_API_KEY
+    agents:
+    - assistant-fast
+    - assistant-balanced
+    - assistant-advanced
+    router:
+      engine: decision
+      provider: jev
+      model: typesafe/jev-1.13.0
+      fallback: assistant-balanced
+      allowed:
+      - assistant-fast
+      - assistant-balanced
+      - assistant-advanced
+  sleipnir:
+    token:
+      value_from:
+        env: HUGINN_SLEIPNIR_API_KEY
+    agents:
+    - default
+    - advisor-fast
+    - advisor-balanced
+    - advisor-advanced
+    - architect-fast
+    - architect-balanced
+    - architect-advanced
+    - assistant-fast
+    - assistant-balanced
+    - assistant-advanced
+    - coach-fast
+    - coach-balanced
+    - coach-advanced
+    - companion-fast
+    - companion-balanced
+    - companion-advanced
+    - coordinator-fast
+    - coordinator-balanced
+    - coordinator-advanced
+    - counsel-fast
+    - counsel-balanced
+    - counsel-advanced
+    - guide-fast
+    - guide-balanced
+    - guide-advanced
+    - planner-fast
+    - planner-balanced
+    - planner-advanced
+    - plotter-fast
+    - plotter-balanced
+    - plotter-advanced
+    - researcher-fast
+    - researcher-balanced
+    - researcher-advanced
+    - sentinel-fast
+    - sentinel-balanced
+    - sentinel-advanced
+    - tutor-fast
+    - tutor-balanced
+    - tutor-advanced
+
+triggers:
+  sleipnir:
+    kind: generic
+    token:
+      value_from:
+        env: HUGINN_SLEIPNIR_TRIGGER_TOKEN
+    agent: assistant-balanced
+    channel: assistant
+    chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
+    session: shared
+    rate_limit_per_min: 30
