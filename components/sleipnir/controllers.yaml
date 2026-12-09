@@ -211,6 +211,7 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          privileged: true
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -510,6 +511,7 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          privileged: true
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -809,6 +811,7 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          privileged: true
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -1108,6 +1111,7 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          privileged: true
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
