@@ -138,6 +138,9 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          capabilities:
+            add:
+            - SYS_ADMIN
           procMount: Unmasked
       enableServiceLinks: false
       hostUsers: false
@@ -202,6 +205,9 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
+          capabilities:
+            add:
+            - SYS_ADMIN
           procMount: Unmasked
       enableServiceLinks: false
       hostUsers: false
