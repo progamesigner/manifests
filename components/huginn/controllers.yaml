@@ -43,6 +43,10 @@ spec:
             cpu: 100m
             memory: 128Mi
         securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
           runAsGroup: 65534
           runAsNonRoot: true
           runAsUser: 65534
@@ -89,6 +93,10 @@ spec:
             cpu: 300m
             memory: 256Mi
         securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
           runAsGroup: 65534
           runAsNonRoot: true
           runAsUser: 65534

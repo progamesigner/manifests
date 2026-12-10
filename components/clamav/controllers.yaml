@@ -25,6 +25,8 @@ spec:
       containers:
       - name: clamav
         image: clamav/clamav:latest
+        command:
+        - /init-unprivileged
         ports:
         - name: clamd
           containerPort: 3310
@@ -36,5 +38,13 @@ spec:
           requests:
             cpu: 100m
             memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 101
+          runAsNonRoot: true
+          runAsUser: 100
       enableServiceLinks: false
       serviceAccountName: default

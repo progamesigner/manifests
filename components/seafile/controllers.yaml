@@ -280,6 +280,14 @@ spec:
           requests:
             cpu: 100m
             memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 8000
+          runAsNonRoot: true
+          runAsUser: 8000
         volumeMounts:
         - name: data
           mountPath: /shared/seafile/logs
@@ -327,6 +335,14 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 8000
+          runAsNonRoot: true
+          runAsUser: 8000
         volumeMounts:
         - name: ca
           mountPath: /usr/local/share/ca-certificates

@@ -71,9 +71,13 @@ spec:
             cpu: 300m
             memory: 512Mi
         securityContext:
-          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
           runAsGroup: 1000
           runAsNonRoot: true
+          runAsUser: 1000
         volumeMounts:
         - name: cache
           mountPath: /var/lib/muninn

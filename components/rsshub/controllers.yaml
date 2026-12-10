@@ -36,6 +36,8 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: spec.nodeName
+        - name: NO_LOGFILES
+          value: 'true'
         - name: PROXY_STRATEGY
           value: on_retry
         - name: PROXY_URI
@@ -59,5 +61,13 @@ spec:
           requests:
             cpu: 300m
             memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
       enableServiceLinks: false
       serviceAccountName: default
