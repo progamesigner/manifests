@@ -94,6 +94,7 @@ spec:
         resources:
           limits:
             cpu: 500m
+            devic.es/tun: 1
             memory: 1Gi
           requests:
             cpu: 100m
@@ -223,6 +224,7 @@ spec:
         resources:
           limits:
             cpu: 12000m
+            devic.es/tun: 1
             ephemeral-storage: 8Gi
             memory: 64Gi
           requests:
@@ -535,6 +537,7 @@ spec:
         resources:
           limits:
             cpu: 12000m
+            devic.es/tun: 1
             ephemeral-storage: 8Gi
             memory: 64Gi
           requests:
@@ -847,6 +850,7 @@ spec:
         resources:
           limits:
             cpu: 12000m
+            devic.es/tun: 1
             ephemeral-storage: 8Gi
             memory: 64Gi
           requests:
@@ -1159,6 +1163,7 @@ spec:
         resources:
           limits:
             cpu: 12000m
+            devic.es/tun: 1
             ephemeral-storage: 8Gi
             memory: 64Gi
           requests:
