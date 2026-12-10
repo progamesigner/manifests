@@ -1441,7 +1441,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -1632,7 +1632,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -1823,7 +1823,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -2014,7 +2014,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -2205,7 +2205,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -2396,7 +2396,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -2587,7 +2587,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
@@ -2778,7 +2778,7 @@ spec:
 
           ceph-volume lvm activate ${CEPH_NAME} ${CEPH_FSID} --no-systemd;
 
-          exec ceph-osd --foreground --id=${CEPH_NAME} --setgroup=ceph --setuser=ceph;
+          exec ceph-osd --foreground --id=${CEPH_NAME} --crush_location="root=default host=osd-${CEPH_NAME}" --setgroup=ceph --setuser=ceph;
         env:
         - name: CEPH_NAME
           valueFrom:
