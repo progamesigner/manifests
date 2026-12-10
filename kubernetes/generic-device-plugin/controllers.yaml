@@ -26,6 +26,10 @@ spec:
         image: generic-device-plugin/generic-device-plugin:latest
         args:
         - --device={"name":"tun","groups":[{"count":16,"paths":[{"path":"/dev/net/tun"}]}]}
+        ports:
+        - name: metrics
+          containerPort: 8080
+          protocol: TCP
         resources:
           limits:
             cpu: 50m
