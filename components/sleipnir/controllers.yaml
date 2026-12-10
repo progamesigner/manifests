@@ -33,6 +33,15 @@ spec:
 
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/ssh
           install -o ubuntu -g ubuntu -m 0600 /config/ssh /mnt/ssh/config
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            drop:
+            - ALL
         volumeMounts:
         - name: conf
           mountPath: /config
@@ -89,6 +98,18 @@ spec:
           requests:
             cpu: 100m
             memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.ssh
@@ -97,6 +118,7 @@ spec:
           mountPath: /var/lib/tailscale
           subPath: tailscale
       enableServiceLinks: false
+      hostUsers: false
       hostname: sleipnir
       securityContext:
         fsGroup: 1000
