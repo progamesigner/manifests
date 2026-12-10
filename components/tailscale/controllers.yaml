@@ -22,7 +22,7 @@ spec:
         app.kubernetes.io/part-of: components
         kubernetes.progamesigner.dev/vpn-region: ch
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -51,7 +51,9 @@ spec:
               name: tailscale
               key: TS_HOSTNAME_CH
         - name: TS_KUBE_SECRET
-          value: tailscale-wireguard-ch
+          value: ''
+        - name: TS_STATE_DIR
+          value: /var/lib/tailscale
         envFrom:
         - configMapRef:
             name: tailscale
@@ -90,6 +92,10 @@ spec:
             - NET_RAW
             drop:
             - ALL
+        volumeMounts:
+        - name: state
+          mountPath: /var/lib/tailscale
+          subPath: ch
       - name: wireguard
         image: network/wireguard:latest
         envFrom:
@@ -137,6 +143,9 @@ spec:
           value: '1'
       serviceAccountName: default
       volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tailscale
       - name: wireguard
         secret:
           secretName: wireguard
@@ -168,7 +177,7 @@ spec:
         app.kubernetes.io/part-of: components
         kubernetes.progamesigner.dev/vpn-region: de
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -197,7 +206,9 @@ spec:
               name: tailscale
               key: TS_HOSTNAME_DE
         - name: TS_KUBE_SECRET
-          value: tailscale-wireguard-de
+          value: ''
+        - name: TS_STATE_DIR
+          value: /var/lib/tailscale
         envFrom:
         - configMapRef:
             name: tailscale
@@ -236,6 +247,10 @@ spec:
             - NET_RAW
             drop:
             - ALL
+        volumeMounts:
+        - name: state
+          mountPath: /var/lib/tailscale
+          subPath: de
       - name: wireguard
         image: network/wireguard:latest
         envFrom:
@@ -283,6 +298,9 @@ spec:
           value: '1'
       serviceAccountName: default
       volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tailscale
       - name: wireguard
         secret:
           secretName: wireguard
@@ -314,7 +332,7 @@ spec:
         app.kubernetes.io/part-of: components
         kubernetes.progamesigner.dev/vpn-region: jp
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -343,7 +361,9 @@ spec:
               name: tailscale
               key: TS_HOSTNAME_JP
         - name: TS_KUBE_SECRET
-          value: tailscale-wireguard-jp
+          value: ''
+        - name: TS_STATE_DIR
+          value: /var/lib/tailscale
         envFrom:
         - configMapRef:
             name: tailscale
@@ -382,6 +402,10 @@ spec:
             - NET_RAW
             drop:
             - ALL
+        volumeMounts:
+        - name: state
+          mountPath: /var/lib/tailscale
+          subPath: jp
       - name: wireguard
         image: network/wireguard:latest
         envFrom:
@@ -429,6 +453,9 @@ spec:
           value: '1'
       serviceAccountName: default
       volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tailscale
       - name: wireguard
         secret:
           secretName: wireguard
@@ -460,7 +487,7 @@ spec:
         app.kubernetes.io/part-of: components
         kubernetes.progamesigner.dev/vpn-region: tw
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -489,7 +516,9 @@ spec:
               name: tailscale
               key: TS_HOSTNAME_TW
         - name: TS_KUBE_SECRET
-          value: tailscale-wireguard-tw
+          value: ''
+        - name: TS_STATE_DIR
+          value: /var/lib/tailscale
         envFrom:
         - configMapRef:
             name: tailscale
@@ -528,6 +557,10 @@ spec:
             - NET_RAW
             drop:
             - ALL
+        volumeMounts:
+        - name: state
+          mountPath: /var/lib/tailscale
+          subPath: tw
       - name: wireguard
         image: network/wireguard:latest
         envFrom:
@@ -575,6 +608,9 @@ spec:
           value: '1'
       serviceAccountName: default
       volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tailscale
       - name: wireguard
         secret:
           secretName: wireguard
@@ -606,7 +642,7 @@ spec:
         app.kubernetes.io/part-of: components
         kubernetes.progamesigner.dev/vpn-region: us
     spec:
-      automountServiceAccountToken: true
+      automountServiceAccountToken: false
       containers:
       - name: tailscale
         image: network/tailscale:latest
@@ -635,7 +671,9 @@ spec:
               name: tailscale
               key: TS_HOSTNAME_US
         - name: TS_KUBE_SECRET
-          value: tailscale-wireguard-us
+          value: ''
+        - name: TS_STATE_DIR
+          value: /var/lib/tailscale
         envFrom:
         - configMapRef:
             name: tailscale
@@ -674,6 +712,10 @@ spec:
             - NET_RAW
             drop:
             - ALL
+        volumeMounts:
+        - name: state
+          mountPath: /var/lib/tailscale
+          subPath: us
       - name: wireguard
         image: network/wireguard:latest
         envFrom:
@@ -721,6 +763,9 @@ spec:
           value: '1'
       serviceAccountName: default
       volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: tailscale
       - name: wireguard
         secret:
           secretName: wireguard

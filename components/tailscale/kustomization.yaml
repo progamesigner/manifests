@@ -12,7 +12,7 @@ configMapGenerator:
   - LOCAL_SUBNETS=100.64.0.0/10,172.16.0.0/12,192.168.0.0/16,10.16.0.0/14
 resources:
 - controllers.yaml
-- rbac.yaml
+- storages.yaml
 secretGenerator:
 - name: tailscale
   envs:
