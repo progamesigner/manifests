@@ -73,6 +73,8 @@ spec:
             secretKeyRef:
               name: tailscale-app-connector
               key: TS_AUTHKEY
+        - name: TS_DEBUG_DISABLE_SRC_VALID_MARK
+          value: 'true'
         - name: TS_ENABLE_HEALTH_CHECK
           value: 'true'
         - name: TS_EXTRA_ARGS
@@ -105,6 +107,12 @@ spec:
         - name: dev-net-tun
           mountPath: /dev/net/tun
       enableServiceLinks: false
+      securityContext:
+        sysctls:
+        - name: net.ipv4.conf.all.rp_filter
+          value: '2'
+        - name: net.ipv4.conf.all.src_valid_mark
+          value: '1'
       serviceAccountName: default
       volumes:
       - name: data
