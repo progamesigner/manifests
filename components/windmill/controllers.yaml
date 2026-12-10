@@ -241,6 +241,8 @@ spec:
       - name: windmill-worker
         image: windmill/windmill-worker:latest
         env:
+        - name: ENABLE_UNSHARE_PID
+          value: 'false'
         - name: MODE
           value: worker
         - name: NUM_WORKERS
@@ -264,11 +266,6 @@ spec:
           requests:
             cpu: 300m
             memory: 256Mi
-        securityContext:
-          appArmorProfile:
-            type: Localhost
-            localhostProfile: nsjail
-          privileged: true
       enableServiceLinks: false
       serviceAccountName: default
 ---
