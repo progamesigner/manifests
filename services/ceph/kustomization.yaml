@@ -7,3 +7,4 @@ configMapGenerator:
   - ceph.conf=ceph.conf
 resources:
 - controllers.yaml
+- storages.yaml
