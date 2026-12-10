@@ -73,8 +73,6 @@ spec:
             secretKeyRef:
               name: tailscale-app-connector
               key: TS_AUTHKEY
-        - name: TS_DEBUG_DISABLE_SRC_VALID_MARK
-          value: 'true'
         - name: TS_ENABLE_HEALTH_CHECK
           value: 'true'
         - name: TS_EXTRA_ARGS
@@ -84,8 +82,10 @@ spec:
               key: TS_EXTRA_ARGS
         - name: TS_KUBE_SECRET
           value: ''
+        - name: TS_SOCKS5_SERVER
+          value: localhost:1055
         - name: TS_USERSPACE
-          value: 'false'
+          value: 'true'
         livenessProbe:
           httpGet:
             path: /healthz
@@ -100,25 +100,13 @@ spec:
             cpu: 100m
             memory: 64Mi
         securityContext:
+          allowPrivilegeEscalation: false
           capabilities:
-            add:
-            - NET_ADMIN
-        volumeMounts:
-        - name: dev-net-tun
-          mountPath: /dev/net/tun
+            drop:
+            - ALL
       enableServiceLinks: false
-      securityContext:
-        sysctls:
-        - name: net.ipv4.conf.all.rp_filter
-          value: '2'
-        - name: net.ipv4.conf.all.src_valid_mark
-          value: '1'
       serviceAccountName: default
       volumes:
       - name: data
         persistentVolumeClaim:
           claimName: dbx
-      - name: dev-net-tun
-        hostPath:
-          path: /dev/net/tun
-          type: CharDevice
