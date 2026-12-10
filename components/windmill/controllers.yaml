@@ -138,8 +138,9 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          procMount: Unmasked
       enableServiceLinks: false
+      hostUsers: false
       serviceAccountName: default
 ---
 apiVersion: apps/v1
@@ -201,8 +202,9 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          procMount: Unmasked
       enableServiceLinks: false
+      hostUsers: false
       serviceAccountName: default
 ---
 apiVersion: apps/v1
