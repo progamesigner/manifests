@@ -67,6 +67,13 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            drop:
+            - ALL
         volumeMounts:
         - name: ceph
           mountPath: /mnt/ceph

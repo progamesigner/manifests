@@ -121,6 +121,16 @@ spec:
           requests:
             cpu: 300m
             memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - KILL
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: conf
           mountPath: /home/obsidian/.config

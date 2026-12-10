@@ -36,6 +36,15 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_READ_SEARCH
+            - FOWNER
+            drop:
+            - ALL
         volumeMounts:
         - name: data
           mountPath: /shared
@@ -83,6 +92,19 @@ spec:
           requests:
             cpu: 100m
             memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - NET_BIND_SERVICE
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: certs
           mountPath: /etc/ssl/certs
@@ -200,6 +222,19 @@ spec:
           requests:
             cpu: 300m
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - NET_BIND_SERVICE
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: certs
           mountPath: /etc/ssl/certs
@@ -375,6 +410,11 @@ spec:
           requests:
             cpu: 100m
             memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
         volumeMounts:
         - name: certs
           mountPath: /etc/ssl/certs
@@ -448,6 +488,19 @@ spec:
           requests:
             cpu: 100m
             memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - NET_BIND_SERVICE
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: data
           mountPath: /shared
@@ -530,6 +583,19 @@ spec:
           requests:
             cpu: 100m
             memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - NET_BIND_SERVICE
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: certs
           mountPath: /etc/ssl/certs

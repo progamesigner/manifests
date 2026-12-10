@@ -29,6 +29,13 @@ spec:
         - sh
         - -c
         - chown -R 977:977 /var/cache/searxng
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            drop:
+            - ALL
         volumeMounts:
         - name: cache
           mountPath: /var/cache/searxng

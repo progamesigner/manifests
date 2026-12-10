@@ -82,6 +82,18 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            - DAC_OVERRIDE
+            - FOWNER
+            - KILL
+            - SETGID
+            - SETUID
+            drop:
+            - ALL
         volumeMounts:
         - name: data
           mountPath: /config

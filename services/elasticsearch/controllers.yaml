@@ -40,6 +40,13 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - CHOWN
+            drop:
+            - ALL
         volumeMounts:
         - name: data
           mountPath: /usr/share/elasticsearch/data
