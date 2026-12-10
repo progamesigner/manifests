@@ -24,7 +24,6 @@ spec:
       containers:
       - name: generic-device-plugin
         image: generic-device-plugin/generic-device-plugin:latest
-        # Only /dev/net/tun: it lets Copilot's sandbox run slirp4netns without a privileged pod
         args:
         - --device
         - |
