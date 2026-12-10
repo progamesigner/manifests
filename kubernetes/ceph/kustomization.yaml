@@ -8,6 +8,9 @@ configMapGenerator:
 - name: ceph-csi
   files:
   - config.json=ceph-csi.json
+- name: ceph-osd-lvm
+  files:
+  - lvm.conf=lvm.conf
 images:
 - name: ceph/ceph
   newName: quay.io/ceph/ceph

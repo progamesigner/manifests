@@ -1421,6 +1421,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -1463,6 +1467,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -1487,6 +1495,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -1611,6 +1622,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -1653,6 +1668,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -1677,6 +1696,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -1801,6 +1823,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -1843,6 +1869,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -1867,6 +1897,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -1991,6 +2024,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -2033,6 +2070,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -2057,6 +2098,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -2181,6 +2225,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -2223,6 +2271,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -2247,6 +2299,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -2371,6 +2426,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -2413,6 +2472,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -2437,6 +2500,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -2561,6 +2627,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -2603,6 +2673,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -2627,6 +2701,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
@@ -2751,6 +2828,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-ceph
           mountPath: /run/ceph
         - name: run-lvm
@@ -2793,6 +2874,10 @@ spec:
           mountPath: /var/lib/ceph
         - name: dev
           mountPath: /dev
+        - name: lvm
+          mountPath: /etc/lvm/lvm.conf
+          subPath: lvm.conf
+          readOnly: true
         - name: run-lvm
           mountPath: /run/lvm
         - name: run-udev
@@ -2817,6 +2902,9 @@ spec:
       - name: dev
         hostPath:
           path: /dev
+      - name: lvm
+        configMap:
+          name: ceph-osd-lvm
       - name: run-ceph
         emptyDir: {}
       - name: run-lvm
