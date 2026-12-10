@@ -25,16 +25,7 @@ spec:
       - name: generic-device-plugin
         image: generic-device-plugin/generic-device-plugin:latest
         args:
-        - --device
-        - |
-          name: tun
-          groups:
-          - count: 16
-            paths:
-            - path: /dev/net/tun
-        ports:
-        - containerPort: 8080
-          name: http
+        - --device={"name":"tun","groups":[{"count":16,"paths":[{"path":"/dev/net/tun"}]}]}
         resources:
           limits:
             cpu: 50m
@@ -48,20 +39,12 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
-          seccompProfile:
-            type: RuntimeDefault
         volumeMounts:
         - name: device-plugins
           mountPath: /var/lib/kubelet/device-plugins
         - name: dev
           mountPath: /dev
           readOnly: true
-      priorityClassName: system-node-critical
-      tolerations:
-      - operator: Exists
-        effect: NoExecute
-      - operator: Exists
-        effect: NoSchedule
       volumes:
       - name: device-plugins
         hostPath:
@@ -69,5 +52,3 @@ spec:
       - name: dev
         hostPath:
           path: /dev
-  updateStrategy:
-    type: RollingUpdate
