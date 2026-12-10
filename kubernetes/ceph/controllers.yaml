@@ -896,7 +896,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
 
           mkdir -p /var/lib/ceph/mds/ceph-${CEPH_NAME};
@@ -913,9 +912,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -931,7 +927,7 @@ spec:
         - |
           set -ex;
 
-          while ! ceph mon dump; do
+          while ! ceph -k /mnt/ceph/ceph.client.admin.keyring mon dump; do
             echo "Waiting for mon to be ready ...";
             sleep 5;
           done
@@ -939,7 +935,7 @@ spec:
           if [ ! -f /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring ]; then
             ceph-authtool --create-keyring /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring --gen-key -n mds.${CEPH_NAME};
             sleep 5;
-            ceph auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
+            ceph -k /mnt/ceph/ceph.client.admin.keyring auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
             chown -R 167:167 /var/lib/ceph/mds/ceph-${CEPH_NAME};
           fi
         env:
@@ -952,6 +948,9 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
+        - name: ceph
+          mountPath: /mnt/ceph
+          readOnly: true
         - name: conf
           mountPath: /etc/ceph
           readOnly: true
@@ -1047,7 +1046,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
 
           mkdir -p /var/lib/ceph/mds/ceph-${CEPH_NAME};
@@ -1064,9 +1062,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -1082,7 +1077,7 @@ spec:
         - |
           set -ex;
 
-          while ! ceph mon dump; do
+          while ! ceph -k /mnt/ceph/ceph.client.admin.keyring mon dump; do
             echo "Waiting for mon to be ready ...";
             sleep 5;
           done
@@ -1090,7 +1085,7 @@ spec:
           if [ ! -f /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring ]; then
             ceph-authtool --create-keyring /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring --gen-key -n mds.${CEPH_NAME};
             sleep 5;
-            ceph auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
+            ceph -k /mnt/ceph/ceph.client.admin.keyring auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
             chown -R 167:167 /var/lib/ceph/mds/ceph-${CEPH_NAME};
           fi
         env:
@@ -1103,6 +1098,9 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
+        - name: ceph
+          mountPath: /mnt/ceph
+          readOnly: true
         - name: conf
           mountPath: /etc/ceph
           readOnly: true
@@ -1198,7 +1196,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
 
           mkdir -p /var/lib/ceph/mds/ceph-${CEPH_NAME};
@@ -1215,9 +1212,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -1233,7 +1227,7 @@ spec:
         - |
           set -ex;
 
-          while ! ceph mon dump; do
+          while ! ceph -k /mnt/ceph/ceph.client.admin.keyring mon dump; do
             echo "Waiting for mon to be ready ...";
             sleep 5;
           done
@@ -1241,7 +1235,7 @@ spec:
           if [ ! -f /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring ]; then
             ceph-authtool --create-keyring /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring --gen-key -n mds.${CEPH_NAME};
             sleep 5;
-            ceph auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
+            ceph -k /mnt/ceph/ceph.client.admin.keyring auth add mds.${CEPH_NAME} osd "allow rwx" mds "allow *" mon "allow profile mds" -i /var/lib/ceph/mds/ceph-${CEPH_NAME}/keyring;
             chown -R 167:167 /var/lib/ceph/mds/ceph-${CEPH_NAME};
           fi
         env:
@@ -1254,6 +1248,9 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
+        - name: ceph
+          mountPath: /mnt/ceph
+          readOnly: true
         - name: conf
           mountPath: /etc/ceph
           readOnly: true
