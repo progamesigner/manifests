@@ -61,6 +61,14 @@ spec:
           requests:
             cpu: 1000m
             memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 999
+          runAsNonRoot: true
+          runAsUser: 999
         volumeMounts:
         - name: extensions
           mountPath: /opt/browserless/extensions

@@ -43,6 +43,14 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 70
+          runAsNonRoot: true
+          runAsUser: 70
         volumeMounts:
         - name: conf
           mountPath: /etc/postgresql

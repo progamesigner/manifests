@@ -102,6 +102,14 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 167
+          runAsNonRoot: true
+          runAsUser: 167
         volumeMounts:
         - name: conf
           mountPath: /etc/ceph
@@ -137,6 +145,14 @@ spec:
           requests:
             cpu: 100m
             memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 167
+          runAsNonRoot: true
+          runAsUser: 167
         volumeMounts:
         - name: certs
           mountPath: /etc/ceph-tls

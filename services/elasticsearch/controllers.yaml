@@ -57,6 +57,14 @@ spec:
           requests:
             cpu: 1m
             memory: 1Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 0
+          runAsNonRoot: true
+          runAsUser: 1000
         volumeMounts:
         - name: data
           mountPath: /usr/share/elasticsearch/data
@@ -82,6 +90,14 @@ spec:
           requests:
             cpu: 500m
             memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 0
+          runAsNonRoot: true
+          runAsUser: 1000
         volumeMounts:
         - name: data
           mountPath: /usr/share/elasticsearch/data

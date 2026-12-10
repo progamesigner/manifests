@@ -35,5 +35,13 @@ spec:
         - name: http
           containerPort: 9222
           protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 65532
+          runAsNonRoot: true
+          runAsUser: 65532
       enableServiceLinks: false
       serviceAccountName: default
