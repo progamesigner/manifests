@@ -66,9 +66,6 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /config
-        - name: dbus
-          mountPath: /run/dbus
-          readOnly: true
       enableServiceLinks: false
       hostUsers: false
       serviceAccountName: default
@@ -76,6 +73,3 @@ spec:
       - name: data
         persistentVolumeClaim:
           claimName: home-assistant
-      - name: dbus
-        hostPath:
-          path: /run/dbus
