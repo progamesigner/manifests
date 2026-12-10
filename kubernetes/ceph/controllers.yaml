@@ -2889,7 +2889,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
           cp -LRv /mnt/ceph-csi-conf/* /etc/ceph-csi-config/;
 
@@ -2902,9 +2901,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -3110,9 +3106,6 @@ spec:
       priorityClassName: system-cluster-critical
       serviceAccountName: ceph-csi-cephfs-provisioner
       volumes:
-      - name: ceph
-        hostPath:
-          path: /etc/ceph
       - name: ceph-conf
         configMap:
           name: ceph
@@ -3443,7 +3436,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
           cp -LRv /mnt/ceph-csi-conf/* /etc/ceph-csi-config/;
 
@@ -3456,9 +3448,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -3694,9 +3683,6 @@ spec:
       priorityClassName: system-cluster-critical
       serviceAccountName: ceph-csi-rbd-provisioner
       volumes:
-      - name: ceph
-        hostPath:
-          path: /etc/ceph
       - name: ceph-conf
         configMap:
           name: ceph
@@ -4026,7 +4012,6 @@ spec:
         - |
           set -ex;
 
-          cp -LRv /mnt/ceph/*.keyring /etc/ceph/;
           cp -LRv /mnt/ceph-conf/ceph.conf /etc/ceph/ceph.conf;
           cp -LRv /mnt/ceph-csi-conf/* /etc/ceph-csi-config/;
 
@@ -4039,9 +4024,6 @@ spec:
             cpu: 1m
             memory: 1Mi
         volumeMounts:
-        - name: ceph
-          mountPath: /mnt/ceph
-          readOnly: true
         - name: ceph-conf
           mountPath: /mnt/ceph-conf
           readOnly: true
@@ -4220,9 +4202,6 @@ spec:
       priorityClassName: system-cluster-critical
       serviceAccountName: ceph-csi-nfs-provisioner
       volumes:
-      - name: ceph
-        hostPath:
-          path: /etc/ceph
       - name: ceph-conf
         configMap:
           name: ceph
