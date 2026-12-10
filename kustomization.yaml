@@ -53,6 +53,9 @@ images:
 - name: obsidian/obsidian-sync
   newName: ghcr.io/belphemur/obsidian-headless-sync-docker
   newTag: 0.0.14
+- name: rclone/rclone
+  newName: rclone/rclone
+  newTag: 1.76.1
 - name: rsshub/rsshub
   newName: diygod/rsshub
   newTag: '2026-12-09'

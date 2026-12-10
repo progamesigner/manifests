@@ -45,6 +45,9 @@ spec:
           capabilities:
             drop:
             - ALL
+          runAsGroup: 65534
+          runAsNonRoot: true
+          runAsUser: 65534
         volumeMounts:
         - name: conf
           mountPath: /ghs-conf
@@ -71,13 +74,16 @@ spec:
           capabilities:
             drop:
             - ALL
+          runAsGroup: 65534
+          runAsNonRoot: true
+          runAsUser: 65534
         volumeMounts:
         - name: conf
-          mountPath: /root/.ghs/application.properties
+          mountPath: /.ghs/application.properties
           subPath: application.properties
           readOnly: true
         - name: data
-          mountPath: /root/.ghs
+          mountPath: /.ghs
       enableServiceLinks: false
       serviceAccountName: default
       volumes:

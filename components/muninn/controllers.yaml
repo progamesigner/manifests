@@ -154,6 +154,14 @@ spec:
           requests:
             cpu: 100m
             memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
         volumeMounts:
         - name: data
           mountPath: /vault
