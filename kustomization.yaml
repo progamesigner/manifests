@@ -37,7 +37,7 @@ images:
   newTag: 1.5.0
 - name: network/cloudflare-warp
   newName: caomingjun/warp
-  newTag: 2026.8.2115.0-2.12.0
+  newTag: 2026.9.3927.0-2.12.0
 - name: network/cloudflared
   newName: cloudflare/cloudflared
   newTag: 2026.12.0
