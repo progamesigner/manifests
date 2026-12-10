@@ -233,7 +233,12 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -342,8 +347,9 @@ spec:
           mountPath: /run/docker
       - name: docker
         image: docker/docker:latest
-        args:
+        command:
         - dockerd
+        args:
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -376,20 +382,30 @@ spec:
             ephemeral-storage: 256Mi
             memory: 256Mi
         securityContext:
-          privileged: true
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_ADMIN
+            - SYS_PTRACE
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
+        - name: docker-conf
+          mountPath: /usr/local/sbin/runc
+          subPath: runc
+          readOnly: true
         - name: files
           mountPath: /home/ubuntu/workspaces
-        - name: kvm
-          mountPath: /dev/kvm
-        - name: modules
-          mountPath: /lib/modules
-          readOnly: true
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
+      hostUsers: false
       hostname: sleipnir
       securityContext:
         fsGroup: 1000
@@ -411,6 +427,10 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: docker-conf
+        configMap:
+          name: sleipnir-docker
+          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-freya
@@ -418,14 +438,6 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
-      - name: kvm
-        hostPath:
-          path: /dev/kvm
-          type: CharDevice
-      - name: modules
-        hostPath:
-          path: /lib/modules
-          type: Directory
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -533,7 +545,12 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -642,8 +659,9 @@ spec:
           mountPath: /run/docker
       - name: docker
         image: docker/docker:latest
-        args:
+        command:
         - dockerd
+        args:
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -676,20 +694,30 @@ spec:
             ephemeral-storage: 256Mi
             memory: 256Mi
         securityContext:
-          privileged: true
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_ADMIN
+            - SYS_PTRACE
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
+        - name: docker-conf
+          mountPath: /usr/local/sbin/runc
+          subPath: runc
+          readOnly: true
         - name: files
           mountPath: /home/ubuntu/workspaces
-        - name: kvm
-          mountPath: /dev/kvm
-        - name: modules
-          mountPath: /lib/modules
-          readOnly: true
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
+      hostUsers: false
       hostname: sleipnir
       securityContext:
         fsGroup: 1000
@@ -711,6 +739,10 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: docker-conf
+        configMap:
+          name: sleipnir-docker
+          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-skuld
@@ -718,14 +750,6 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
-      - name: kvm
-        hostPath:
-          path: /dev/kvm
-          type: CharDevice
-      - name: modules
-        hostPath:
-          path: /lib/modules
-          type: Directory
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -833,7 +857,12 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -942,8 +971,9 @@ spec:
           mountPath: /run/docker
       - name: docker
         image: docker/docker:latest
-        args:
+        command:
         - dockerd
+        args:
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -976,20 +1006,30 @@ spec:
             ephemeral-storage: 256Mi
             memory: 256Mi
         securityContext:
-          privileged: true
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_ADMIN
+            - SYS_PTRACE
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
+        - name: docker-conf
+          mountPath: /usr/local/sbin/runc
+          subPath: runc
+          readOnly: true
         - name: files
           mountPath: /home/ubuntu/workspaces
-        - name: kvm
-          mountPath: /dev/kvm
-        - name: modules
-          mountPath: /lib/modules
-          readOnly: true
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
+      hostUsers: false
       hostname: sleipnir
       securityContext:
         fsGroup: 1000
@@ -1011,6 +1051,10 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: docker-conf
+        configMap:
+          name: sleipnir-docker
+          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-urd
@@ -1018,14 +1062,6 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
-      - name: kvm
-        hostPath:
-          path: /dev/kvm
-          type: CharDevice
-      - name: modules
-        hostPath:
-          path: /lib/modules
-          type: Directory
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -1133,7 +1169,12 @@ spec:
           appArmorProfile:
             type: Localhost
             localhostProfile: nsjail
-          privileged: true
+          capabilities:
+            add:
+            - SYS_ADMIN
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
@@ -1242,8 +1283,9 @@ spec:
           mountPath: /run/docker
       - name: docker
         image: docker/docker:latest
-        args:
+        command:
         - dockerd
+        args:
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -1276,20 +1318,30 @@ spec:
             ephemeral-storage: 256Mi
             memory: 256Mi
         securityContext:
-          privileged: true
+          appArmorProfile:
+            type: Localhost
+            localhostProfile: nsjail
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_ADMIN
+            - SYS_PTRACE
+          procMount: Unmasked
+          seccompProfile:
+            type: Unconfined
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
+        - name: docker-conf
+          mountPath: /usr/local/sbin/runc
+          subPath: runc
+          readOnly: true
         - name: files
           mountPath: /home/ubuntu/workspaces
-        - name: kvm
-          mountPath: /dev/kvm
-        - name: modules
-          mountPath: /lib/modules
-          readOnly: true
         - name: sock-docker
           mountPath: /run/docker
       enableServiceLinks: false
+      hostUsers: false
       hostname: sleipnir
       securityContext:
         fsGroup: 1000
@@ -1311,6 +1363,10 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: docker-conf
+        configMap:
+          name: sleipnir-docker
+          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-verdandi
@@ -1318,14 +1374,6 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
-      - name: kvm
-        hostPath:
-          path: /dev/kvm
-          type: CharDevice
-      - name: modules
-        hostPath:
-          path: /lib/modules
-          type: Directory
       - name: sock-docker
         emptyDir:
           medium: Memory

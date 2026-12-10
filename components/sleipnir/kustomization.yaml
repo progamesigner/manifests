@@ -12,6 +12,9 @@ configMapGenerator:
   - SLEIPNIR_SCHEDULER_CRONTAB=/home/ubuntu/workspaces/scheduler/crontab
   - VSCODE_CLI_DISABLE_KEYCHAIN_ENCRYPT=1
   - VSCODE_CLI_USE_FILE_KEYCHAIN=1
+- name: sleipnir-docker
+  files:
+  - runc=runc.sh
 resources:
 - controllers.yaml
 - storages.yaml
