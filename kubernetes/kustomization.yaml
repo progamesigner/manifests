@@ -5,6 +5,7 @@ components:
 - ceph
 - cert-manager
 - coredns
+- generic-device-plugin
 - kube-router
 - metallb
 - metrics-server
