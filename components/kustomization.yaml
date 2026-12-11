@@ -82,7 +82,6 @@ resources:
 - certificates.yaml
 - ingresses.yaml
 - services.yaml
-- storages.yaml
 - tunnels.yaml
 secretGenerator:
 - name: cert-manager-cloudflare
