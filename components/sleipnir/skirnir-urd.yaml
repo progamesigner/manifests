@@ -17,6 +17,9 @@ executors:
   urd/agy/main:
     harness: agy
     mcp_server: huginn
+    keep_mcp_servers:
+    - muninn
+    - taiwanmd
 
   urd/claude/main:
     harness: claude

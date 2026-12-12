@@ -17,6 +17,9 @@ executors:
   verdandi/agy/main:
     harness: agy
     mcp_server: huginn
+    keep_mcp_servers:
+    - muninn
+    - taiwanmd
 
   verdandi/claude/main:
     harness: claude
