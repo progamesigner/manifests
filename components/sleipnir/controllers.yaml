@@ -184,6 +184,7 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
+          install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
@@ -334,6 +335,9 @@ spec:
           mountPath: /home/ubuntu/.serena
           subPath: dev-data-serena
         - name: data
+          mountPath: /home/ubuntu/.local/state/skirnir
+          subPath: dev-data-skirnir
+        - name: data
           mountPath: /var/lib/tailscale
           subPath: dev-data-tailscale
         - name: data
@@ -350,6 +354,10 @@ spec:
           subPath: dev-data-vscode-server
         - name: files
           mountPath: /home/ubuntu/workspaces
+        - name: sleipnir-files
+          mountPath: /etc/skirnir/config.yaml
+          subPath: skirnir-freya.yaml
+          readOnly: true
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
         - name: sock-docker
@@ -405,7 +413,7 @@ spec:
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
-        - name: docker-conf
+        - name: sleipnir-files
           mountPath: /usr/local/sbin/runc
           subPath: runc
           readOnly: true
@@ -436,10 +444,6 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
-      - name: docker-conf
-        configMap:
-          name: sleipnir-docker
-          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-freya
@@ -447,6 +451,15 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
+      - name: sleipnir-files
+        configMap:
+          name: sleipnir-files
+          items:
+          - key: runc
+            path: runc
+            mode: 365
+          - key: skirnir-freya.yaml
+            path: skirnir-freya.yaml
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -497,6 +510,7 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
+          install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
@@ -647,6 +661,9 @@ spec:
           mountPath: /home/ubuntu/.serena
           subPath: dev-data-serena
         - name: data
+          mountPath: /home/ubuntu/.local/state/skirnir
+          subPath: dev-data-skirnir
+        - name: data
           mountPath: /var/lib/tailscale
           subPath: dev-data-tailscale
         - name: data
@@ -663,6 +680,10 @@ spec:
           subPath: dev-data-vscode-server
         - name: files
           mountPath: /home/ubuntu/workspaces
+        - name: sleipnir-files
+          mountPath: /etc/skirnir/config.yaml
+          subPath: skirnir-skuld.yaml
+          readOnly: true
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
         - name: sock-docker
@@ -718,7 +739,7 @@ spec:
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
-        - name: docker-conf
+        - name: sleipnir-files
           mountPath: /usr/local/sbin/runc
           subPath: runc
           readOnly: true
@@ -749,10 +770,6 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
-      - name: docker-conf
-        configMap:
-          name: sleipnir-docker
-          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-skuld
@@ -760,6 +777,15 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
+      - name: sleipnir-files
+        configMap:
+          name: sleipnir-files
+          items:
+          - key: runc
+            path: runc
+            mode: 365
+          - key: skirnir-skuld.yaml
+            path: skirnir-skuld.yaml
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -810,6 +836,7 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
+          install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
@@ -960,6 +987,9 @@ spec:
           mountPath: /home/ubuntu/.serena
           subPath: dev-data-serena
         - name: data
+          mountPath: /home/ubuntu/.local/state/skirnir
+          subPath: dev-data-skirnir
+        - name: data
           mountPath: /var/lib/tailscale
           subPath: dev-data-tailscale
         - name: data
@@ -976,6 +1006,10 @@ spec:
           subPath: dev-data-vscode-server
         - name: files
           mountPath: /home/ubuntu/workspaces
+        - name: sleipnir-files
+          mountPath: /etc/skirnir/config.yaml
+          subPath: skirnir-urd.yaml
+          readOnly: true
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
         - name: sock-docker
@@ -1031,7 +1065,7 @@ spec:
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
-        - name: docker-conf
+        - name: sleipnir-files
           mountPath: /usr/local/sbin/runc
           subPath: runc
           readOnly: true
@@ -1062,10 +1096,6 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
-      - name: docker-conf
-        configMap:
-          name: sleipnir-docker
-          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-urd
@@ -1073,6 +1103,15 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
+      - name: sleipnir-files
+        configMap:
+          name: sleipnir-files
+          items:
+          - key: runc
+            path: runc
+            mode: 365
+          - key: skirnir-urd.yaml
+            path: skirnir-urd.yaml
       - name: sock-docker
         emptyDir:
           medium: Memory
@@ -1123,6 +1162,7 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
+          install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
@@ -1273,6 +1313,9 @@ spec:
           mountPath: /home/ubuntu/.serena
           subPath: dev-data-serena
         - name: data
+          mountPath: /home/ubuntu/.local/state/skirnir
+          subPath: dev-data-skirnir
+        - name: data
           mountPath: /var/lib/tailscale
           subPath: dev-data-tailscale
         - name: data
@@ -1289,6 +1332,10 @@ spec:
           subPath: dev-data-vscode-server
         - name: files
           mountPath: /home/ubuntu/workspaces
+        - name: sleipnir-files
+          mountPath: /etc/skirnir/config.yaml
+          subPath: skirnir-verdandi.yaml
+          readOnly: true
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
         - name: sock-docker
@@ -1344,7 +1391,7 @@ spec:
         volumeMounts:
         - name: docker
           mountPath: /var/lib/docker
-        - name: docker-conf
+        - name: sleipnir-files
           mountPath: /usr/local/sbin/runc
           subPath: runc
           readOnly: true
@@ -1375,10 +1422,6 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
-      - name: docker-conf
-        configMap:
-          name: sleipnir-docker
-          defaultMode: 365
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-verdandi
@@ -1386,6 +1429,15 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 1Mi
+      - name: sleipnir-files
+        configMap:
+          name: sleipnir-files
+          items:
+          - key: runc
+            path: runc
+            mode: 365
+          - key: skirnir-verdandi.yaml
+            path: skirnir-verdandi.yaml
       - name: sock-docker
         emptyDir:
           medium: Memory

@@ -1,0 +1,28 @@
+huginn: http://huginn.default.svc.cluster.local:8000
+token:
+  value_from:
+    file: ~/.local/state/sleipnir/secrets/skirnir-api-key
+pass_env:
+- NPM_CONFIG_PREFIX
+- CARGO_HOME
+- GOPATH
+- GOROOT
+- UV_TOOL_DIR
+- UV_TOOL_BIN_DIR
+- DOCKER_HOST
+state_dir: ~/.local/state/skirnir
+concurrency: 8
+
+executors:
+  verdandi/agy/main:
+    harness: agy
+    mcp_server: huginn
+
+  verdandi/claude/main:
+    harness: claude
+    mcp_server: huginn
+
+  verdandi/claude/reviewer:
+    harness: claude
+    home: ~/workspaces/.claude-review
+    mcp_server: huginn
