@@ -1241,6 +1241,38 @@ channels:
       - tutor-balanced
       - tutor-advanced
 
+runners:
+  freya:
+    token:
+      value_from:
+        env: HUGINN_FREYA_RUNNER_TOKEN
+    executors:
+    - freya/claude/main
+  skuld:
+    token:
+      value_from:
+        env: HUGINN_SKULD_RUNNER_TOKEN
+    executors:
+    - skuld/codex/main
+  urd:
+    token:
+      value_from:
+        env: HUGINN_URD_RUNNER_TOKEN
+    executors:
+    - urd/agy/main
+    - urd/claude/main
+    - urd/codex/main
+    - urd/copilot/main
+    - urd/opencode/main
+  verdandi:
+    token:
+      value_from:
+        env: HUGINN_VERDANDI_RUNNER_TOKEN
+    executors:
+    - verdandi/agy/main
+    - verdandi/claude/main
+    - verdandi/claude/reviewer
+
 api_keys:
   gungnir:
     token:
