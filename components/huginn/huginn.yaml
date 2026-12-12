@@ -134,6 +134,14 @@ tools:
     kind: reply_segment
   react:
     kind: react
+  assistant_runs:
+    kind: runs
+    executors:
+    - urd/agy/main
+    - urd/claude/main
+    - urd/codex/main
+    - urd/copilot/main
+    - urd/opencode/main
 
 mcp:
   mingyu:
@@ -504,6 +512,8 @@ presets:
       source: assistant
     hooks:
     - assistant-session-context
+    tools:
+    - assistant_runs
     mcp:
     - server: muninn
       allow: *muninn_allow
