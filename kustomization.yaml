@@ -26,6 +26,9 @@ images:
 - name: gloomhaven/server
   newName: gloomhavensecretariat/ghs-server-postgresql
   newTag: v0.171.0
+- name: gna/gna
+  newName: ghcr.io/progamesigner/gna
+  newTag: 0.1.0
 - name: home-assistant/home-assistant
   newName: ghcr.io/home-assistant/home-assistant
   newTag: 2026.12.2

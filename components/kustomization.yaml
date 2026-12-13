@@ -9,6 +9,7 @@ components:
 - cloudflared
 - dbx
 - gloomhaven
+- gna
 - home-assistant
 - huginn
 - muninn
