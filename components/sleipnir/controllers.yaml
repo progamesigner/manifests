@@ -833,6 +833,7 @@ spec:
 
           mkdir -p /mnt/dev-conf-zsh && touch /mnt/dev-conf-zsh/.zshenv;
 
+          install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-go /mnt/dev-data-go;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
@@ -906,6 +907,9 @@ spec:
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
         - name: data
+          mountPath: /home/ubuntu/.cache/go-build
+          subPath: dev-cache-go
+        - name: data
           mountPath: /home/ubuntu/.cache/uv
           subPath: dev-cache-uv
         - name: data
@@ -962,6 +966,9 @@ spec:
         - name: data
           mountPath: /home/ubuntu/.local/state/gh
           subPath: dev-data-github
+        - name: data
+          mountPath: /opt/go
+          subPath: dev-data-go
         - name: data
           mountPath: /home/ubuntu/.local/state/herdr-core
           subPath: dev-data-herdr-core
