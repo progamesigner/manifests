@@ -1301,60 +1301,48 @@ api_keys:
       - assistant-fast
       - assistant-balanced
       - assistant-advanced
-  sleipnir:
+  sleipnir_urd:
     token:
       value_from:
-        env: HUGINN_SLEIPNIR_API_KEY
+        env: HUGINN_SLEIPNIR_URD_API_KEY
     agents:
-    - default
-    - advisor-fast
-    - advisor-balanced
-    - advisor-advanced
-    - architect-fast
-    - architect-balanced
-    - architect-advanced
     - assistant-fast
     - assistant-balanced
     - assistant-advanced
-    - coach-fast
-    - coach-balanced
-    - coach-advanced
-    - companion-fast
-    - companion-balanced
-    - companion-advanced
+    messages:
+      channel: assistant
+      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+  sleipnir_verdandi:
+    token:
+      value_from:
+        env: HUGINN_SLEIPNIR_VERDANDI_API_KEY
+    agents:
     - coordinator-fast
     - coordinator-balanced
     - coordinator-advanced
-    - counsel-fast
-    - counsel-balanced
-    - counsel-advanced
-    - guide-fast
-    - guide-balanced
-    - guide-advanced
-    - planner-fast
-    - planner-balanced
-    - planner-advanced
-    - plotter-fast
-    - plotter-balanced
-    - plotter-advanced
-    - researcher-fast
-    - researcher-balanced
-    - researcher-advanced
-    - sentinel-fast
-    - sentinel-balanced
-    - sentinel-advanced
-    - tutor-fast
-    - tutor-balanced
-    - tutor-advanced
+    messages:
+      channel: coordinator
+      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
 
 triggers:
-  sleipnir:
+  sleipnir_urd:
     kind: generic
     token:
       value_from:
-        env: HUGINN_SLEIPNIR_TRIGGER_TOKEN
+        env: HUGINN_SLEIPNIR_URD_TRIGGER_TOKEN
     agent: assistant-balanced
     channel: assistant
+    chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
+    session: shared
+    rate_limit_per_min: 30
+  sleipnir_verdandi:
+    kind: generic
+    token:
+      value_from:
+        env: HUGINN_SLEIPNIR_VERDANDI_TRIGGER_TOKEN
+    agent: coordinator-balanced
+    channel: coordinator
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
     session: shared
