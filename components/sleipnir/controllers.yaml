@@ -188,11 +188,15 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
+          chmod 1777 /mnt-tmp;
+
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
         - name: data
           mountPath: /mnt
+        - name: tmp
+          mountPath: /mnt-tmp
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
       containers:
@@ -376,6 +380,8 @@ spec:
           mountPath: /run/secrets/gpg
         - name: sock-docker
           mountPath: /run/docker
+        - name: tmp
+          mountPath: /tmp
       - name: docker
         image: docker/docker:latest
         command:
@@ -458,6 +464,16 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: tmp
+        ephemeral:
+          volumeClaimTemplate:
+            spec:
+              accessModes:
+              - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 64Gi
+              storageClassName: ceph-rbd
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-freya
@@ -528,11 +544,15 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
+          chmod 1777 /mnt-tmp;
+
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
         - name: data
           mountPath: /mnt
+        - name: tmp
+          mountPath: /mnt-tmp
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
       containers:
@@ -716,6 +736,8 @@ spec:
           mountPath: /run/secrets/gpg
         - name: sock-docker
           mountPath: /run/docker
+        - name: tmp
+          mountPath: /tmp
       - name: docker
         image: docker/docker:latest
         command:
@@ -798,6 +820,16 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: tmp
+        ephemeral:
+          volumeClaimTemplate:
+            spec:
+              accessModes:
+              - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 64Gi
+              storageClassName: ceph-rbd
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-skuld
@@ -868,11 +900,15 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
+          chmod 1777 /mnt-tmp;
+
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
         - name: data
           mountPath: /mnt
+        - name: tmp
+          mountPath: /mnt-tmp
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
       containers:
@@ -1056,6 +1092,8 @@ spec:
           mountPath: /run/secrets/gpg
         - name: sock-docker
           mountPath: /run/docker
+        - name: tmp
+          mountPath: /tmp
       - name: docker
         image: docker/docker:latest
         command:
@@ -1138,6 +1176,16 @@ spec:
                 requests:
                   storage: 64Gi
               storageClassName: ceph-rbd
+      - name: tmp
+        ephemeral:
+          volumeClaimTemplate:
+            spec:
+              accessModes:
+              - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 64Gi
+              storageClassName: ceph-rbd
       - name: files
         persistentVolumeClaim:
           claimName: sleipnir-urd
@@ -1208,11 +1256,15 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
+          chmod 1777 /mnt-tmp;
+
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
         volumeMounts:
         - name: data
           mountPath: /mnt
+        - name: tmp
+          mountPath: /mnt-tmp
         - name: gpg-secrets
           mountPath: /run/secrets/gpg
       containers:
@@ -1396,6 +1448,8 @@ spec:
           mountPath: /run/secrets/gpg
         - name: sock-docker
           mountPath: /run/docker
+        - name: tmp
+          mountPath: /tmp
       - name: docker
         image: docker/docker:latest
         command:
@@ -1469,6 +1523,16 @@ spec:
         persistentVolumeClaim:
           claimName: sleipnir-urdarbrunnr
       - name: docker
+        ephemeral:
+          volumeClaimTemplate:
+            spec:
+              accessModes:
+              - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 64Gi
+              storageClassName: ceph-rbd
+      - name: tmp
         ephemeral:
           volumeClaimTemplate:
             spec:
