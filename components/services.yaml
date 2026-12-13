@@ -127,6 +127,21 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: gna-mcp
+spec:
+  ports:
+  - name: mcp
+    port: 8080
+    protocol: TCP
+    targetPort: mcp
+  selector:
+    app.kubernetes.io/component: gna
+    app.kubernetes.io/name: gna-mcp
+    app.kubernetes.io/part-of: components
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: home-assistant
 spec:
   ports:

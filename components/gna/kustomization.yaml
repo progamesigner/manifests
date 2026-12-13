@@ -14,3 +14,6 @@ secretGenerator:
   - gna.env
   literals:
   - GNA_DATABASE_URL=postgresql://default:password@postgresql.default.svc.cluster.local:5432/gna
+- name: gna-mcp
+  files:
+  - tokens.json

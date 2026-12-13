@@ -144,6 +144,12 @@ tools:
     - urd/opencode/main
 
 mcp:
+  gna:
+    transport: http
+    url: http://gna-mcp.default.svc.cluster.local:8080/mcp
+    auth:
+      value_from:
+        env: GNA_MCP_TOKEN
   mingyu:
     transport: http
     url: https://aov.cc/mcp
@@ -521,6 +527,20 @@ presets:
         agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
       bind:
         user: binding.muninn.user
+    - server: gna
+      allow:
+      - create_subscription
+      - discover_source
+      - get_subscription
+      - list_connectors
+      - list_events
+      - list_notices
+      - list_sources
+      - list_subscriptions
+      - set_subscription_status
+      - update_subscription
+      bind:
+        identity: binding.gna.identity
   base:
     tools:
     - read_document
