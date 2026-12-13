@@ -528,7 +528,7 @@ presets:
       bind:
         user: binding.muninn.user
     - server: gna
-      allow:
+      allow: &gna_allow
       - create_subscription
       - discover_source
       - get_subscription
@@ -622,6 +622,10 @@ presets:
         agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
       bind:
         user: binding.muninn.user
+    - server: gna
+      allow: *gna_allow
+      bind:
+        identity: binding.gna.identity
   counsel:
     extends:
     - base
