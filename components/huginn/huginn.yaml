@@ -132,6 +132,10 @@ tools:
     kind: schedules
   reply_segment:
     kind: reply_segment
+  present_options:
+    kind: present_options
+  ask_user:
+    kind: ask_user
   react:
     kind: react
   assistant_runs:
@@ -514,6 +518,8 @@ presets:
     - assistant-session-context
     tools:
     - assistant_runs
+    - present_options
+    - ask_user
     mcp:
     - server: muninn
       allow: *muninn_allow
