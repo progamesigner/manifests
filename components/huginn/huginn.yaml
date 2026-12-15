@@ -31,17 +31,14 @@ providers:
     - gemini/gemini-4-hydrogen
     - gemini/gemini-4-neon
     - gemini/gemma-4-26b-a4b-it
-    - gemini/gemma-4-31b-it
     - openai/gpt-6-luna
     - openai/gpt-6.1-terra
-    - openai/gpt-6.2-astra
     - openai/gpt-6.2-sol
-    - xai/grok-4.7
+    - openai/gpt-6.3-astra
     - openrouter/deepseek/deepseek-v4.1-flash
     - openrouter/moonshotai/kimi-k3.1-pro
     - openrouter/nvidia/nemotron-3-ultra-550b-a55b
     - openrouter/nvidia/nemotron-3.5-super-vl
-    - openrouter/openai/gpt-oss-120b
     - openrouter/tencent/hy4
     - openrouter/xiaomi/mimo-v2.6-flash
     - openrouter/xiaomi/mimo-v2.6-pro
@@ -57,12 +54,10 @@ providers:
       - gemini/gemini-4-hydrogen
       - gemini/gemini-4-neon
       - gemini/gemma-4-26b-a4b-it
-      - gemini/gemma-4-31b-it
       - openai/gpt-6-luna
       - openai/gpt-6.1-terra
-      - openai/gpt-6.2-astra
       - openai/gpt-6.2-sol
-      - xai/grok-4.7
+      - openai/gpt-6.3-astra
       - openrouter/deepseek/deepseek-v4.1-flash
       - openrouter/moonshotai/kimi-k3.1-pro
       - openrouter/nvidia/nemotron-3.5-super-vl
@@ -79,9 +74,8 @@ providers:
       - gemini/gemini-4-neon
       - openai/gpt-6-luna
       - openai/gpt-6.1-terra
-      - openai/gpt-6.2-astra
       - openai/gpt-6.2-sol
-      - xai/grok-4.7
+      - openai/gpt-6.3-astra
       cache_control:
       - anthropic/claude-fable-5-2
       - anthropic/claude-haiku-5-5
@@ -792,7 +786,7 @@ agents:
     - advisor
     description: Handles high-impact financial decisions with uncertainty, competing scenarios, risk analysis, and long-term
       tradeoffs.
-    model: openai/gpt-6.2-astra
+    model: openai/gpt-6.3-astra
     instructions: ''
   architect-fast:
     extends:
@@ -813,24 +807,18 @@ agents:
       decisions.
     model: anthropic/claude-opus-5-5
     instructions: ''
-  assistant-fast:
+  assistant:
     extends:
     - assistant
-    description: Handles one-step formatting, simple lists, reminders, and small administrative tasks.
-    model: openai/gpt-6-luna
+    description: Organizes errands, notes, schedules, and cross-tool workflows on the urd runner.
+    turn_timeout: 1800
     instructions: ''
-  assistant-balanced:
-    extends:
-    - assistant
-    description: Organizes multi-step errands, information, notes, schedules, and routine tool-assisted workflows.
-    model: openai/gpt-6.2-sol
-    instructions: ''
-  assistant-advanced:
-    extends:
-    - assistant
-    description: Coordinates complex cross-tool workflows, recurring processes, and large or ambiguous data transformations.
-    model: openai/gpt-6.2-astra
-    instructions: ''
+    runtime:
+      kind: runner
+      executors:
+      - urd/codex/main
+      - urd/claude/main
+      - urd/agy/main
   coach-fast:
     extends:
     - coach
@@ -847,7 +835,7 @@ agents:
     extends:
     - coach
     description: Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
-    model: openai/gpt-6.2-astra
+    model: openai/gpt-6.3-astra
     instructions: ''
   companion-fast:
     extends:
@@ -867,24 +855,17 @@ agents:
     description: Supports long-context reflection on recurring patterns, difficult conversations, and layered emotional situations.
     model: anthropic/claude-opus-5-5
     instructions: ''
-  coordinator-fast:
+  coordinator:
     extends:
     - coordinator
-    description: Handles quick status checks, action-item capture, simple follow-ups, and isolated work requests.
-    model: openrouter/openai/gpt-oss-120b
+    description: Coordinates work tasks, dependencies, follow-ups, and project communication on the verdandi runner.
+    turn_timeout: 1800
     instructions: ''
-  coordinator-balanced:
-    extends:
-    - coordinator
-    description: Coordinates multiple work tasks, dependencies, schedules, meeting actions, and routine project communication.
-    model: gemini/gemma-4-31b-it
-    instructions: ''
-  coordinator-advanced:
-    extends:
-    - coordinator
-    description: Handles complex workstreams, cross-team risks, escalation planning, and stakeholder-level synthesis.
-    model: xai/grok-4.7
-    instructions: ''
+    runtime:
+      kind: runner
+      executors:
+      - verdandi/claude/main
+      - verdandi/claude/reviewer
   counsel-fast:
     extends:
     - counsel
@@ -901,7 +882,7 @@ agents:
     extends:
     - counsel
     description: Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
-    model: openai/gpt-6.2-astra
+    model: openai/gpt-6.3-astra
     instructions: ''
   guide-fast:
     extends:
@@ -1063,19 +1044,9 @@ channels:
     token: ${TELEGRAM_ASSISTANT_TOKEN}
     secret_token: ${TELEGRAM_ASSISTANT_SECRET}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+    agent: assistant
     agents:
-    - assistant-fast
-    - assistant-balanced
-    - assistant-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: assistant-balanced
-      allowed:
-      - assistant-fast
-      - assistant-balanced
-      - assistant-advanced
+    - assistant
   coach:
     kind: telegram
     token: ${TELEGRAM_COACH_TOKEN}
@@ -1117,19 +1088,9 @@ channels:
     token: ${TELEGRAM_COORDINATOR_TOKEN}
     secret_token: ${TELEGRAM_COORDINATOR_SECRET}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+    agent: coordinator
     agents:
-    - coordinator-fast
-    - coordinator-balanced
-    - coordinator-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: coordinator-balanced
-      allowed:
-      - coordinator-fast
-      - coordinator-balanced
-      - coordinator-advanced
+    - coordinator
   counsel:
     kind: telegram
     token: ${TELEGRAM_COUNSEL_TOKEN}
@@ -1294,27 +1255,15 @@ api_keys:
     token:
       value_from:
         env: HUGINN_GUNGNIR_API_KEY
+    agent: assistant
     agents:
-    - assistant-fast
-    - assistant-balanced
-    - assistant-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: assistant-balanced
-      allowed:
-      - assistant-fast
-      - assistant-balanced
-      - assistant-advanced
+    - assistant
   sleipnir_urd:
     token:
       value_from:
         env: HUGINN_SLEIPNIR_URD_API_KEY
     agents:
-    - assistant-fast
-    - assistant-balanced
-    - assistant-advanced
+    - assistant
     messages:
       channel: assistant
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
@@ -1323,9 +1272,7 @@ api_keys:
       value_from:
         env: HUGINN_SLEIPNIR_VERDANDI_API_KEY
     agents:
-    - coordinator-fast
-    - coordinator-balanced
-    - coordinator-advanced
+    - coordinator
     messages:
       channel: coordinator
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
@@ -1336,7 +1283,7 @@ triggers:
     token:
       value_from:
         env: HUGINN_SLEIPNIR_URD_TRIGGER_TOKEN
-    agent: assistant-balanced
+    agent: assistant
     channel: assistant
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
@@ -1347,7 +1294,7 @@ triggers:
     token:
       value_from:
         env: HUGINN_SLEIPNIR_VERDANDI_TRIGGER_TOKEN
-    agent: coordinator-balanced
+    agent: coordinator
     channel: coordinator
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
