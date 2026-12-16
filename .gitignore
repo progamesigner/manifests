@@ -2,6 +2,7 @@ components/cloudflare.env
 components/cloudflared/cloudflared.env
 components/gloomhaven/server.json
 components/huginn/huginn.env
+components/muninn/channels.json
 components/muninn/muninn.env
 components/muninn/tokens.json
 components/rsshub/rsshub.env

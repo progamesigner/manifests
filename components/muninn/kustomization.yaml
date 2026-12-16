@@ -13,4 +13,5 @@ secretGenerator:
   envs:
   - muninn.env
   files:
+  - channels.json
   - tokens.json

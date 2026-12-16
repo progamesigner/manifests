@@ -28,6 +28,8 @@ spec:
       - name: muninn
         image: muninn/muninn:latest
         env:
+        - name: MUNINN_CHANNELS_FILE
+          value: /etc/muninn/channels.json
         - name: MUNINN_HTTP_ALLOWED_HOSTS
           valueFrom:
             secretKeyRef:
@@ -83,6 +85,10 @@ spec:
           mountPath: /var/lib/muninn
         - name: data
           mountPath: /vault
+        - name: cred
+          mountPath: /etc/muninn/channels.json
+          subPath: channels.json
+          readOnly: true
         - name: cred
           mountPath: /etc/muninn/tokens.json
           subPath: tokens.json
