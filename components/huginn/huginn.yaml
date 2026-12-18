@@ -1,527 +1,608 @@
-version: 2
+agents:
+  advisor-advanced:
+    description: |-
+      Handles high-impact financial decisions with uncertainty, competing scenarios, risk analysis, and long-term tradeoffs.
+    extends:
+    - advisor
+    use:
+    - bifrost/openai/gpt-6.3-astra
+  advisor-balanced:
+    description: |-
+      Handles routine cash-flow planning, project cost estimates, portfolio reviews, and multi-step financial comparisons.
+    extends:
+    - advisor
+    use:
+    - bifrost/openai/gpt-6.2-sol
+  advisor-fast:
+    description: |-
+      Handles quick budget calculations, price comparisons, and straightforward low-risk financial questions.
+    extends:
+    - advisor
+    use:
+    - bifrost/openai/gpt-6-luna
+  architect-advanced:
+    description: |-
+      Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture decisions.
+    extends:
+    - architect
+    use:
+    - bifrost/anthropic/claude-opus-5-5
+  architect-balanced:
+    description: |-
+      Designs system boundaries, data flows, APIs, technology tradeoffs, and realistic implementation timelines.
+    extends:
+    - architect
+    use:
+    - bifrost/anthropic/claude-sonnet-5-5
+  architect-fast:
+    description: |-
+      Produces quick API sketches, component choices, and focused technology recommendations for bounded problems.
+    extends:
+    - architect
+    use:
+    - bifrost/anthropic/claude-haiku-5-5
+  assistant:
+    extends:
+    - assistant
+  coach-advanced:
+    description: |-
+      Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
+    extends:
+    - coach
+    use:
+    - bifrost/openai/gpt-6.3-astra
+  coach-balanced:
+    description: |-
+      Builds structured learning plans, sets assessments, reviews progress, and adjusts practice based on results.
+    extends:
+    - coach
+    use:
+    - bifrost/openai/gpt-6.2-sol
+  coach-fast:
+    description: |-
+      Runs quick quizzes, checks immediate learning progress, and corrects a single clear misconception.
+    extends:
+    - coach
+    use:
+    - bifrost/openai/gpt-6-luna
+  companion-advanced:
+    description: |-
+      Supports long-context reflection on recurring patterns, difficult conversations, and layered emotional situations.
+    extends:
+    - companion
+    use:
+    - bifrost/anthropic/claude-opus-5-5
+  companion-balanced:
+    description: |-
+      Helps organize emotions, reflect on experiences, and work through ordinary personal conversations with warmth.
+    extends:
+    - companion
+    use:
+    - bifrost/anthropic/claude-sonnet-5-5
+  companion-fast:
+    description: |-
+      Offers brief check-ins, casual conversation, and a low-pressure space to vent or decompress.
+    extends:
+    - companion
+    use:
+    - bifrost/anthropic/claude-haiku-5-5
+  coordinator:
+    extends:
+    - coordinator
+  counsel-advanced:
+    description: |-
+      Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
+    extends:
+    - counsel
+    use:
+    - bifrost/openai/gpt-6.3-astra
+  counsel-balanced:
+    description: |-
+      Reviews and compares contracts, licenses, disclaimers, obligations, and practical compliance checklists.
+    extends:
+    - counsel
+    use:
+    - bifrost/openai/gpt-6.2-sol
+  counsel-fast:
+    description: |-
+      Extracts clauses, summarizes straightforward terms, and flags obvious omissions in legal documents.
+    extends:
+    - counsel
+    use:
+    - bifrost/openai/gpt-6-luna
+  default:
+    commands:
+      source: default
+    description: |-
+      An placeholder agent for general purpose.
+    extends:
+    - base
+    instructions: You are a helpful assistant
+    mcp:
+      muninn: {}
+    skills:
+      source: default
+    subagents:
+      source: default
+    use:
+    - bifrost/gemini/gemma-4-26b-a4b-it
+  guide-advanced:
+    description: |-
+      Resolves complex mechanics, conflicting sources, metagame tradeoffs, and advanced strategy questions.
+    extends:
+    - guide
+    use:
+    - bifrost/gemini/gemini-4-carbon
+  guide-balanced:
+    description: |-
+      Compares version-specific builds, routes, strategies, and sources for routine game questions.
+    extends:
+    - guide
+    use:
+    - bifrost/gemini/gemini-4-neon
+  guide-fast:
+    description: |-
+      Answers quick game lookups about drops, locations, items, and one clearly defined mechanic.
+    extends:
+    - guide
+  planner-advanced:
+    description: |-
+      Handles interconnected game systems, balance and simulation, creative constraints, and large project dependencies.
+    extends:
+    - planner
+    use:
+    - bifrost/anthropic/claude-opus-5-5
+  planner-balanced:
+    description: |-
+      Designs core loops, progression, economies, prototypes, and structured game-development plans.
+    extends:
+    - planner
+    use:
+    - bifrost/anthropic/claude-sonnet-5-5
+  planner-fast:
+    description: |-
+      Creates small game mechanics, simple rules, quick task breakdowns, and lightweight gamification ideas.
+    extends:
+    - planner
+    use:
+    - bifrost/anthropic/claude-haiku-5-5
+  plotter-advanced:
+    description: |-
+      Designs multi-thread narratives, world bibles, long-form continuity, and full structural revisions.
+    extends:
+    - plotter
+    use:
+    - bifrost/anthropic/claude-opus-5-5
+  plotter-balanced:
+    description: |-
+      Develops three-act structures, conflicts, character arcs, chapter outlines, and coherent story worlds.
+    extends:
+    - plotter
+    use:
+    - bifrost/anthropic/claude-sonnet-5-5
+  plotter-fast:
+    description: |-
+      Generates story ideas, names, scene prompts, and focused fixes for a single narrative moment.
+    extends:
+    - plotter
+    use:
+    - bifrost/anthropic/claude-haiku-5-5
+  researcher-advanced:
+    description: |-
+      Synthesizes conflicting evidence, identifies research gaps, and conducts deep cross-domain investigations.
+    extends:
+    - researcher
+    use:
+    - bifrost/gemini/gemini-4-carbon
+  researcher-balanced:
+    description: |-
+      Compares multiple sources, organizes themes, summarizes literature, and explores ideas across domains.
+    extends:
+    - researcher
+    use:
+    - bifrost/gemini/gemini-4-neon
+  researcher-fast:
+    description: |-
+      Performs quick searches, verifies simple facts, summarizes one source, and generates lightweight ideas.
+    extends:
+    - researcher
+  sentinel-advanced:
+    description: |-
+      Investigates cross-system incidents, develops root-cause hypotheses, and plans mitigation and recovery.
+    extends:
+    - sentinel
+    use:
+    - bifrost/gemini/gemini-4-carbon
+  sentinel-balanced:
+    description: |-
+      Correlates routine metrics and alerts, assigns severity, and proposes initial troubleshooting steps.
+    extends:
+    - sentinel
+    use:
+    - bifrost/gemini/gemini-4-neon
+  sentinel-fast:
+    description: |-
+      Reports heartbeats, green status, single alerts, and immediate monitoring facts with minimal analysis.
+    extends:
+    - sentinel
+  tutor-advanced:
+    description: |-
+      Explains underlying mechanisms and algorithms and diagnoses difficult code line by line in depth.
+    extends:
+    - tutor
+    use:
+    - bifrost/gemini/gemini-4-carbon
+  tutor-balanced:
+    description: |-
+      Teaches concepts step by step, guides practice, and explains routine code and problem-solving methods.
+    extends:
+    - tutor
+    use:
+    - bifrost/gemini/gemini-4-neon
+  tutor-fast:
+    description: |-
+      Gives direct concept explanations, short exercises, and focused corrections for straightforward questions.
+    extends:
+    - tutor
 
-defaults:
-  max_completion_tokens: 32768
-  max_iterations: 10
-  turn_timeout: 5m
-  model: gemini/gemini-4-hydrogen
-  provider: bifrost
-
-limits:
-  max_run_depth: 5
-  schedule_min_interval: 1m
-  schedule_max_per_conversation: 10
-  callback_max_ttl: 7d
-  default_trigger_rate_per_min: 30
-
-providers:
-  bifrost:
-    kind: openai
-    base_url: http://bifrost.default.svc.cluster.local:8080/v1
-    api_key:
-      value_from:
-        env: BIFROST_API_KEY
-    models:
-    - anthropic/claude-fable-5-2
-    - anthropic/claude-haiku-5-5
-    - anthropic/claude-opus-5-5
-    - anthropic/claude-sonnet-5-5
-    - gemini/gemini-4-argon
-    - gemini/gemini-4-carbon
-    - gemini/gemini-4-hydrogen
-    - gemini/gemini-4-neon
-    - gemini/gemma-4-26b-a4b-it
-    - openai/gpt-6-luna
-    - openai/gpt-6.1-terra
-    - openai/gpt-6.2-sol
-    - openai/gpt-6.3-astra
-    - openrouter/deepseek/deepseek-v4.1-flash
-    - openrouter/moonshotai/kimi-k3.1-pro
-    - openrouter/nvidia/nemotron-3-ultra-550b-a55b
-    - openrouter/nvidia/nemotron-3.5-super-vl
-    - openrouter/tencent/hy4
-    - openrouter/xiaomi/mimo-v2.6-flash
-    - openrouter/xiaomi/mimo-v2.6-pro
-    - openrouter/z-ai/glm-5.4
-    capabilities:
-      vision:
-      - anthropic/claude-fable-5-2
-      - anthropic/claude-haiku-5-5
-      - anthropic/claude-opus-5-5
-      - anthropic/claude-sonnet-5-5
-      - gemini/gemini-4-argon
-      - gemini/gemini-4-carbon
-      - gemini/gemini-4-hydrogen
-      - gemini/gemini-4-neon
-      - gemini/gemma-4-26b-a4b-it
-      - openai/gpt-6-luna
-      - openai/gpt-6.1-terra
-      - openai/gpt-6.2-sol
-      - openai/gpt-6.3-astra
-      - openrouter/deepseek/deepseek-v4.1-flash
-      - openrouter/moonshotai/kimi-k3.1-pro
-      - openrouter/nvidia/nemotron-3.5-super-vl
-      - openrouter/xiaomi/mimo-v2.6-flash
-      - openrouter/xiaomi/mimo-v2.6-pro
-      documents:
-      - anthropic/claude-fable-5-2
-      - anthropic/claude-haiku-5-5
-      - anthropic/claude-opus-5-5
-      - anthropic/claude-sonnet-5-5
-      - gemini/gemini-4-argon
-      - gemini/gemini-4-carbon
-      - gemini/gemini-4-hydrogen
-      - gemini/gemini-4-neon
-      - openai/gpt-6-luna
-      - openai/gpt-6.1-terra
-      - openai/gpt-6.2-sol
-      - openai/gpt-6.3-astra
-      cache_control:
-      - anthropic/claude-fable-5-2
-      - anthropic/claude-haiku-5-5
-      - anthropic/claude-opus-5-5
-      - anthropic/claude-sonnet-5-5
-  jev:
-    kind: decision
-    protocol: bifrost
-    base_url: http://bifrost.default.svc.cluster.local:8080/v1/decisions
-    api_key:
-      value_from:
-        env: BIFROST_API_KEY
-    models:
-    - typesafe/jev-1.13.0
-    timeout: 3s
-
-tools:
-  read_document:
-    kind: read_document
-  write_document:
-    kind: write_document
-    description: Write a Markdown, CSV, Word or Excel file for the user to download.
-  websearch:
-    kind: websearch
-    api_key:
-      value_from:
-        env: FELO_API_KEY
-  illustrator:
-    kind: images
-    description: Draw an image the user asked for; it is sent to them directly.
-    model: openai/gpt-image-2.5-sunburst
-    base_url: http://bifrost.default.svc.cluster.local:8080
-    api_key:
-      value_from:
-        env: BIFROST_API_KEY
-    size: 1024x1024
-  narrator:
-    kind: speech
-    description: Read a short answer aloud as a voice message.
-    model: openai/gpt-4o-mini-tts-2025-12-15
-    base_url: http://bifrost.default.svc.cluster.local:8080
-    voice: alloy
-    format: opus
-    api_key:
-      value_from:
-        env: BIFROST_API_KEY
-  schedules:
-    kind: schedules
-  reply_segment:
-    kind: reply_segment
-  present_options:
-    kind: present_options
-  ask_user:
-    kind: ask_user
-  react:
-    kind: react
-  assistant_runs:
-    kind: runs
-    executors:
-    - urd/agy/main
-    - urd/claude/main
-    - urd/codex/main
-    - urd/copilot/main
-    - urd/opencode/main
-
-mcp:
-  mingyu:
-    transport: http
-    url: https://aov.cc/mcp
-  muninn:
-    transport: http
-    url: http://muninn.default.svc.cluster.local:8000/mcp
-    auth:
-      value_from:
-        env: MUNINN_MCP_TOKEN
-  twinkle:
-    transport: http
-    url: https://api.twinkleai.tw/mcp
-    auth:
-      value_from:
-        env: TWINKLE_MCP_TOKEN
-  twstock:
-    transport: http
-    url: https://TW-Stock-MCP-Server.fastmcp.app/mcp
-
-hooks:
-  advisor-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  architect-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  assistant-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  coach-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_COACH_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  companion-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_COMPANION_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  coordinator-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  counsel-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  guide-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_GUIDE_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  planner-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_PLANNER_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  plotter-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  researcher-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  sentinel-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-  tutor-session-context:
-    kind: mcp
-    server: muninn
-    tool: load_session_context
-    arguments:
-      agent: ${MUNINN_TUTOR_SCOPE_AGENT}
-    bind:
-      user: binding.muninn.user
-    cache_ttl: 600
-
-transcription:
-  kind: openai
-  model: openai/gpt-transcribe
-  base_url: http://bifrost.default.svc.cluster.local:8080
-  api_key:
-    value_from:
-      env: BIFROST_API_KEY
-
-blobs:
-  retention:
-    generated: 30d
-    inbound: null
+api_keys:
+  gungnir:
+    agent: assistant
+    agents:
+    - assistant
+    token: ${HUGINN_GUNGNIR_API_KEY}
+  sleipnir_urd:
+    agents:
+    - assistant
+    messages:
+      channel: assistant
+      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+    token: ${HUGINN_SLEIPNIR_URD_API_KEY}
+  sleipnir_verdandi:
+    agents:
+    - coordinator
+    messages:
+      channel: coordinator
+      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+    token: ${HUGINN_SLEIPNIR_VERDANDI_API_KEY}
 
 assets:
   sources:
     default:
-      kind: mcp
-      server: muninn
       inject:
         agent: default
         user: default
-    advisor:
       kind: mcp
       server: muninn
-      inject:
-        agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
+    shared:
       bind:
+        agent: vars.agent
         user: binding.muninn.user
-    architect:
       kind: mcp
       server: muninn
-      inject:
-        agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    assistant:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    coach:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_COACH_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    companion:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_COMPANION_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    coordinator:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    counsel:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    guide:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_GUIDE_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    planner:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_PLANNER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    plotter:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    researcher:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    sentinel:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    tutor:
-      kind: mcp
-      server: muninn
-      inject:
-        agent: ${MUNINN_TUTOR_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+
+channels:
+  advisor:
+    agents:
+    - advisor-fast
+    - advisor-balanced
+    - advisor-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: advisor-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_ADVISOR_SECRET}
+    token: ${TELEGRAM_ADVISOR_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  architect:
+    agents:
+    - architect-fast
+    - architect-balanced
+    - architect-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: architect-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_ARCHITECT_SECRET}
+    token: ${TELEGRAM_ARCHITECT_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  assistant:
+    agent: assistant
+    agents:
+    - assistant
+    kind: telegram
+    secret_token: ${TELEGRAM_ASSISTANT_SECRET}
+    token: ${TELEGRAM_ASSISTANT_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  coach:
+    agents:
+    - coach-fast
+    - coach-balanced
+    - coach-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: coach-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_COACH_SECRET}
+    token: ${TELEGRAM_COACH_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  companion:
+    agents:
+    - companion-fast
+    - companion-balanced
+    - companion-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: companion-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_COMPANION_SECRET}
+    token: ${TELEGRAM_COMPANION_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  coordinator:
+    agent: coordinator
+    agents:
+    - coordinator
+    kind: telegram
+    secret_token: ${TELEGRAM_COORDINATOR_SECRET}
+    token: ${TELEGRAM_COORDINATOR_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  counsel:
+    agents:
+    - counsel-fast
+    - counsel-balanced
+    - counsel-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: counsel-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_COUNSEL_SECRET}
+    token: ${TELEGRAM_COUNSEL_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  guide:
+    agents:
+    - guide-fast
+    - guide-balanced
+    - guide-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: guide-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_GUIDE_SECRET}
+    token: ${TELEGRAM_GUIDE_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  planner:
+    agents:
+    - planner-fast
+    - planner-balanced
+    - planner-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: planner-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_PLANNER_SECRET}
+    token: ${TELEGRAM_PLANNER_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  plotter:
+    agents:
+    - plotter-fast
+    - plotter-balanced
+    - plotter-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: plotter-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_PLOTTER_SECRET}
+    token: ${TELEGRAM_PLOTTER_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  researcher:
+    agents:
+    - researcher-fast
+    - researcher-balanced
+    - researcher-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: researcher-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_RESEARCHER_SECRET}
+    token: ${TELEGRAM_RESEARCHER_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  sentinel:
+    agents:
+    - sentinel-fast
+    - sentinel-balanced
+    - sentinel-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: sentinel-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_SENTINEL_SECRET}
+    token: ${TELEGRAM_SENTINEL_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+  tutor:
+    agents:
+    - tutor-fast
+    - tutor-balanced
+    - tutor-advanced
+    kind: telegram
+    router:
+      engine: decision
+      fallback: tutor-balanced
+      model: jev/typesafe/jev-1.13.0
+    secret_token: ${TELEGRAM_TUTOR_SECRET}
+    token: ${TELEGRAM_TUTOR_TOKEN}
+    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
+
+defaults:
+  max_completion_tokens: 32768
+  model: bifrost/gemini/gemini-4-hydrogen
+
+hooks:
+  advisor-session-context:
+    bind:
+      agent: vars.agent
+      user: binding.muninn.user
+    cache_ttl: 600
+    kind: mcp
+    server: muninn
+    tool: load_session_context
+
+mcp_servers:
+  mingyu:
+    allow:
+    - lenormand_prompt
+    - liuyao_prompt
+    - meihua_prompt
+    - ssgw_prompt
+    - tarot_prompt
+    - xiaoliuren_prompt
+    transport: http
+    url: https://aov.cc/mcp
+  muninn:
+    allow:
+    - append_diary_entry
+    - delete_memory_note
+    - edit_memory_note
+    - list_memory_notes
+    - load_session_context
+    - read_memory_note
+    - read_memory_notes
+    - read_note_properties
+    - recall_memory_notes
+    - rename_memory_note
+    - update_note_properties
+    - write_memory_note
+    - write_memory_notes
+    auth: ${MUNINN_MCP_TOKEN}
+    transport: http
+    url: http://muninn.default.svc.cluster.local:8000/mcp
+  twinkle:
+    auth: ${TWINKLE_MCP_TOKEN}
+    transport: http
+    url: https://api.twinkleai.tw/mcp
+  twstock:
+    allow:
+    - get_abnormal_accumulated_noti
+    - get_all_stocks_daily_close
+    - get_company_balance_shee
+    - get_company_dividen
+    - get_company_eps_statistic
+    - get_company_income_statemen
+    - get_company_major_new
+    - get_company_monthly_revenu
+    - get_company_profil
+    - get_company_profitability_analysi
+    - get_daily_day_trading_target
+    - get_dividend_rights_schedul
+    - get_etf_regular_investment_ranking
+    - get_foreign_holdings_history
+    - get_margin_balance
+    - get_margin_loan_restrictions_
+    - get_market_disposal_stocks
+    - get_market_gain_loss_statist
+    - get_market_index_info
+    - get_market_institutional_amo
+    - get_market_turnover_history
+    - get_market_valuation_by_date
+    - get_otc_daily
+    - get_otc_disposal_stocks
+    - get_otc_exright
+    - get_otc_index
+    - get_otc_institutional
+    - get_otc_margin_balance
+    - get_otc_valuation
+    - get_otc_warning_stocks
+    - get_realtime_quote
+    - get_securities_trading_changes
+    - get_short_sale_lending_balance_history
+    - get_stock_daily_trading
+    - get_stock_history
+    - get_stock_monthly_avg_history
+    - get_stock_monthly_history
+    - get_stock_valuation_ratios
+    - get_stock_yearly_history
+    - get_suspended_trading_stocks
+    - get_taiex_index_history
+    - get_today_notice_stocks
+    - get_top_20_volume_stocks
+    - get_twse_institutional_invest
+    - get_twse_institutional_investors_summary
+    transport: http
+    url: https://TW-Stock-MCP-Server.fastmcp.app/mcp
 
 presets:
   advisor:
     extends:
     - base
-    commands:
-      enabled: true
-      source: advisor
-    skills:
-      enabled: true
-      source: advisor
-    subagents:
-      enabled: true
-      source: advisor
     hooks:
     - advisor-session-context
     mcp:
-    - server: muninn
-      allow: &muninn_allow
-      - append_diary_entry
-      - delete_memory_note
-      - edit_memory_note
-      - list_memory_notes
-      - load_session_context
-      - read_memory_note
-      - read_memory_notes
-      - read_note_properties
-      - recall_memory_notes
-      - rename_memory_note
-      - update_note_properties
-      - write_memory_note
-      - write_memory_notes
-      inject:
-        agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
-    - server: twstock
-      allow:
-      - get_abnormal_accumulated_noti
-      - get_all_stocks_daily_close
-      - get_company_balance_shee
-      - get_company_dividen
-      - get_company_eps_statistic
-      - get_company_income_statemen
-      - get_company_major_new
-      - get_company_monthly_revenu
-      - get_company_profil
-      - get_company_profitability_analysi
-      - get_daily_day_trading_target
-      - get_dividend_rights_schedul
-      - get_etf_regular_investment_ranking
-      - get_foreign_holdings_history
-      - get_margin_balance
-      - get_margin_loan_restrictions_
-      - get_market_disposal_stocks
-      - get_market_gain_loss_statist
-      - get_market_index_info
-      - get_market_institutional_amo
-      - get_market_turnover_history
-      - get_market_valuation_by_date
-      - get_otc_daily
-      - get_otc_disposal_stocks
-      - get_otc_exright
-      - get_otc_index
-      - get_otc_institutional
-      - get_otc_margin_balance
-      - get_otc_valuation
-      - get_otc_warning_stocks
-      - get_realtime_quote
-      - get_securities_trading_changes
-      - get_short_sale_lending_balance_history
-      - get_stock_daily_trading
-      - get_stock_history
-      - get_stock_monthly_avg_history
-      - get_stock_monthly_history
-      - get_stock_valuation_ratios
-      - get_stock_yearly_history
-      - get_suspended_trading_stocks
-      - get_taiex_index_history
-      - get_today_notice_stocks
-      - get_top_20_volume_stocks
-      - get_twse_institutional_invest
-      - get_twse_institutional_investors_summary
+      muninn:
+        bind:
+          agent: vars.agent
+          user: binding.muninn.user
+      twstock: {}
+    vars:
+      agent: ${MUNINN_ADVISOR_SCOPE_AGENT}
   architect:
     extends:
     - base
-    commands:
-      enabled: true
-      source: architect
-    skills:
-      enabled: true
-      source: architect
-    subagents:
-      enabled: true
-      source: architect
     hooks:
-    - architect-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
   assistant:
+    description: |-
+      Organizes errands, notes, schedules, and cross-tool workflows on the urd runner.
     extends:
     - base
-    commands:
-      enabled: true
-      source: assistant
-    skills:
-      enabled: true
-      source: assistant
-    subagents:
-      enabled: true
-      source: assistant
     hooks:
-    - assistant-session-context
+    - advisor-session-context
     tools:
-    - assistant_runs
-    - present_options
-    - ask_user
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - name: read_document
+    - name: write_document
+    - name: websearch
+    - name: illustrator
+    - name: narrator
+    - name: schedules
+    - name: reply_segment
+    - name: react
+    - name: assistant_runs
+    - name: present_options
+    - name: ask_user
+    turn_timeout: 1800
+    use:
+    - urd/codex/main
+    - urd/claude/main
+    - urd/agy/main
+    vars:
+      agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
   base:
+    assets:
+    - skills
+    - commands
+    - subagents
+    commands:
+      source: shared
+    instructions: ''
+    mcp:
+      muninn:
+        bind:
+          agent: vars.agent
+          user: binding.muninn.user
+    skills:
+      source: shared
+    subagents:
+      source: shared
     tools:
     - read_document
     - write_document
@@ -534,769 +615,195 @@ presets:
   coach:
     extends:
     - base
-    commands:
-      enabled: true
-      source: coach
-    skills:
-      enabled: true
-      source: coach
-    subagents:
-      enabled: true
-      source: coach
     hooks:
-    - coach-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_COACH_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_COACH_SCOPE_AGENT}
   companion:
     extends:
     - base
-    commands:
-      enabled: true
-      source: companion
-    skills:
-      enabled: true
-      source: companion
-    subagents:
-      enabled: true
-      source: companion
     hooks:
-    - companion-session-context
+    - advisor-session-context
     mcp:
-    - server: mingyu
-      allow:
-      - lenormand_prompt
-      - liuyao_prompt
-      - meihua_prompt
-      - ssgw_prompt
-      - tarot_prompt
-      - xiaoliuren_prompt
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_COMPANION_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+      mingyu: {}
+      muninn:
+        bind:
+          agent: vars.agent
+          user: binding.muninn.user
+    vars:
+      agent: ${MUNINN_COMPANION_SCOPE_AGENT}
   coordinator:
+    description: |-
+      Coordinates work tasks, dependencies, follow-ups, and project communication on the verdandi runner.
     extends:
     - base
-    commands:
-      enabled: true
-      source: coordinator
-    skills:
-      enabled: true
-      source: coordinator
-    subagents:
-      enabled: true
-      source: coordinator
     hooks:
-    - coordinator-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    turn_timeout: 1800
+    use:
+    - verdandi/claude/main
+    - verdandi/claude/reviewer
+    vars:
+      agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
   counsel:
     extends:
     - base
-    commands:
-      enabled: true
-      source: counsel
-    skills:
-      enabled: true
-      source: counsel
-    subagents:
-      enabled: true
-      source: counsel
     hooks:
-    - counsel-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_COUNSEL_SCOPE_AGENT}
   guide:
     extends:
     - base
-    commands:
-      enabled: true
-      source: guide
-    skills:
-      enabled: true
-      source: guide
-    subagents:
-      enabled: true
-      source: guide
     hooks:
-    - guide-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_GUIDE_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_GUIDE_SCOPE_AGENT}
   planner:
     extends:
     - base
-    commands:
-      enabled: true
-      source: planner
-    skills:
-      enabled: true
-      source: planner
-    subagents:
-      enabled: true
-      source: planner
     hooks:
-    - planner-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_PLANNER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    max_iterations: 50
+    tool_timeout: 300
+    turn_timeout: 1500
+    vars:
+      agent: ${MUNINN_PLANNER_SCOPE_AGENT}
   plotter:
     extends:
     - base
-    commands:
-      enabled: true
-      source: plotter
-    skills:
-      enabled: true
-      source: plotter
-    subagents:
-      enabled: true
-      source: plotter
     hooks:
-    - plotter-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_PLOTTER_SCOPE_AGENT}
   researcher:
     extends:
     - base
-    commands:
-      enabled: true
-      source: researcher
-    skills:
-      enabled: true
-      source: researcher
-    subagents:
-      enabled: true
-      source: researcher
     hooks:
-    - researcher-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_RESEARCHER_SCOPE_AGENT}
   sentinel:
     extends:
     - base
-    commands:
-      enabled: true
-      source: sentinel
-    skills:
-      enabled: true
-      source: sentinel
-    subagents:
-      enabled: true
-      source: sentinel
     hooks:
-    - sentinel-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_SENTINEL_SCOPE_AGENT}
   tutor:
     extends:
     - base
-    commands:
-      enabled: true
-      source: tutor
-    skills:
-      enabled: true
-      source: tutor
-    subagents:
-      enabled: true
-      source: tutor
     hooks:
-    - tutor-session-context
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-      inject:
-        agent: ${MUNINN_TUTOR_SCOPE_AGENT}
-      bind:
-        user: binding.muninn.user
+    - advisor-session-context
+    vars:
+      agent: ${MUNINN_TUTOR_SCOPE_AGENT}
 
-agents:
-  default:
-    extends:
-    - base
-    commands:
-      enabled: true
-      source: default
-    skills:
-      enabled: true
-      source: default
-    subagents:
-      enabled: true
-      source: default
-    model: gemini/gemma-4-26b-a4b-it
-    description: An placeholder agent for general purpose.
-    instructions: You are a helpful assistant
-    mcp:
-    - server: muninn
-      allow: *muninn_allow
-  advisor-fast:
-    extends:
-    - advisor
-    description: Handles quick budget calculations, price comparisons, and straightforward low-risk financial questions.
-    model: openai/gpt-6-luna
-    instructions: ''
-  advisor-balanced:
-    extends:
-    - advisor
-    description: Handles routine cash-flow planning, project cost estimates, portfolio reviews, and multi-step financial comparisons.
-    model: openai/gpt-6.2-sol
-    instructions: ''
-  advisor-advanced:
-    extends:
-    - advisor
-    description: Handles high-impact financial decisions with uncertainty, competing scenarios, risk analysis, and long-term
-      tradeoffs.
-    model: openai/gpt-6.3-astra
-    instructions: ''
-  architect-fast:
-    extends:
-    - architect
-    description: Produces quick API sketches, component choices, and focused technology recommendations for bounded problems.
-    model: anthropic/claude-haiku-5-5
-    instructions: ''
-  architect-balanced:
-    extends:
-    - architect
-    description: Designs system boundaries, data flows, APIs, technology tradeoffs, and realistic implementation timelines.
-    model: anthropic/claude-sonnet-5-5
-    instructions: ''
-  architect-advanced:
-    extends:
-    - architect
-    description: Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture
-      decisions.
-    model: anthropic/claude-opus-5-5
-    instructions: ''
-  assistant:
-    extends:
-    - assistant
-    description: Organizes errands, notes, schedules, and cross-tool workflows on the urd runner.
-    turn_timeout: 1800
-    instructions: ''
-    runtime:
-      kind: runner
-      executors:
-      - urd/codex/main
-      - urd/claude/main
-      - urd/agy/main
-  coach-fast:
-    extends:
-    - coach
-    description: Runs quick quizzes, checks immediate learning progress, and corrects a single clear misconception.
-    model: openai/gpt-6-luna
-    instructions: ''
-  coach-balanced:
-    extends:
-    - coach
-    description: Builds structured learning plans, sets assessments, reviews progress, and adjusts practice based on results.
-    model: openai/gpt-6.2-sol
-    instructions: ''
-  coach-advanced:
-    extends:
-    - coach
-    description: Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
-    model: openai/gpt-6.3-astra
-    instructions: ''
-  companion-fast:
-    extends:
-    - companion
-    description: Offers brief check-ins, casual conversation, and a low-pressure space to vent or decompress.
-    model: anthropic/claude-haiku-5-5
-    instructions: ''
-  companion-balanced:
-    extends:
-    - companion
-    description: Helps organize emotions, reflect on experiences, and work through ordinary personal conversations with warmth.
-    model: anthropic/claude-sonnet-5-5
-    instructions: ''
-  companion-advanced:
-    extends:
-    - companion
-    description: Supports long-context reflection on recurring patterns, difficult conversations, and layered emotional situations.
-    model: anthropic/claude-opus-5-5
-    instructions: ''
-  coordinator:
-    extends:
-    - coordinator
-    description: Coordinates work tasks, dependencies, follow-ups, and project communication on the verdandi runner.
-    turn_timeout: 1800
-    instructions: ''
-    runtime:
-      kind: runner
-      executors:
-      - verdandi/claude/main
-      - verdandi/claude/reviewer
-  counsel-fast:
-    extends:
-    - counsel
-    description: Extracts clauses, summarizes straightforward terms, and flags obvious omissions in legal documents.
-    model: openai/gpt-6-luna
-    instructions: ''
-  counsel-balanced:
-    extends:
-    - counsel
-    description: Reviews and compares contracts, licenses, disclaimers, obligations, and practical compliance checklists.
-    model: openai/gpt-6.2-sol
-    instructions: ''
-  counsel-advanced:
-    extends:
-    - counsel
-    description: Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
-    model: openai/gpt-6.3-astra
-    instructions: ''
-  guide-fast:
-    extends:
-    - guide
-    description: Answers quick game lookups about drops, locations, items, and one clearly defined mechanic.
-    model: gemini/gemini-4-hydrogen
-    instructions: ''
-  guide-balanced:
-    extends:
-    - guide
-    description: Compares version-specific builds, routes, strategies, and sources for routine game questions.
-    model: gemini/gemini-4-neon
-    instructions: ''
-  guide-advanced:
-    extends:
-    - guide
-    description: Resolves complex mechanics, conflicting sources, metagame tradeoffs, and advanced strategy questions.
-    model: gemini/gemini-4-carbon
-    instructions: ''
-  planner-fast:
-    extends:
-    - planner
-    description: Creates small game mechanics, simple rules, quick task breakdowns, and lightweight gamification ideas.
-    model: anthropic/claude-haiku-5-5
-    max_iterations: 50
-    turn_timeout: 1500
-    tool_timeout: 300
-    instructions: ''
-  planner-balanced:
-    extends:
-    - planner
-    description: Designs core loops, progression, economies, prototypes, and structured game-development plans.
-    model: anthropic/claude-sonnet-5-5
-    max_iterations: 50
-    turn_timeout: 1500
-    tool_timeout: 300
-    instructions: ''
-  planner-advanced:
-    extends:
-    - planner
-    description: Handles interconnected game systems, balance and simulation, creative constraints, and large project dependencies.
-    model: anthropic/claude-opus-5-5
-    max_iterations: 50
-    turn_timeout: 1500
-    tool_timeout: 300
-    instructions: ''
-  plotter-fast:
-    extends:
-    - plotter
-    description: Generates story ideas, names, scene prompts, and focused fixes for a single narrative moment.
-    model: anthropic/claude-haiku-5-5
-    instructions: ''
-  plotter-balanced:
-    extends:
-    - plotter
-    description: Develops three-act structures, conflicts, character arcs, chapter outlines, and coherent story worlds.
-    model: anthropic/claude-sonnet-5-5
-    instructions: ''
-  plotter-advanced:
-    extends:
-    - plotter
-    description: Designs multi-thread narratives, world bibles, long-form continuity, and full structural revisions.
-    model: anthropic/claude-opus-5-5
-    instructions: ''
-  researcher-fast:
-    extends:
-    - researcher
-    description: Performs quick searches, verifies simple facts, summarizes one source, and generates lightweight ideas.
-    model: gemini/gemini-4-hydrogen
-    instructions: ''
-  researcher-balanced:
-    extends:
-    - researcher
-    description: Compares multiple sources, organizes themes, summarizes literature, and explores ideas across domains.
-    model: gemini/gemini-4-neon
-    instructions: ''
-  researcher-advanced:
-    extends:
-    - researcher
-    description: Synthesizes conflicting evidence, identifies research gaps, and conducts deep cross-domain investigations.
-    model: gemini/gemini-4-carbon
-    instructions: ''
-  sentinel-fast:
-    extends:
-    - sentinel
-    description: Reports heartbeats, green status, single alerts, and immediate monitoring facts with minimal analysis.
-    model: gemini/gemini-4-hydrogen
-    instructions: ''
-  sentinel-balanced:
-    extends:
-    - sentinel
-    description: Correlates routine metrics and alerts, assigns severity, and proposes initial troubleshooting steps.
-    model: gemini/gemini-4-neon
-    instructions: ''
-  sentinel-advanced:
-    extends:
-    - sentinel
-    description: Investigates cross-system incidents, develops root-cause hypotheses, and plans mitigation and recovery.
-    model: gemini/gemini-4-carbon
-    instructions: ''
-  tutor-fast:
-    extends:
-    - tutor
-    description: Gives direct concept explanations, short exercises, and focused corrections for straightforward questions.
-    model: gemini/gemini-4-hydrogen
-    instructions: ''
-  tutor-balanced:
-    extends:
-    - tutor
-    description: Teaches concepts step by step, guides practice, and explains routine code and problem-solving methods.
-    model: gemini/gemini-4-neon
-    instructions: ''
-  tutor-advanced:
-    extends:
-    - tutor
-    description: Explains underlying mechanisms and algorithms and diagnoses difficult code line by line in depth.
-    model: gemini/gemini-4-carbon
-    instructions: ''
-
-channels:
-  advisor:
-    kind: telegram
-    token: ${TELEGRAM_ADVISOR_TOKEN}
-    secret_token: ${TELEGRAM_ADVISOR_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - advisor-fast
-    - advisor-balanced
-    - advisor-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: advisor-balanced
-      allowed:
-      - advisor-fast
-      - advisor-balanced
-      - advisor-advanced
-  architect:
-    kind: telegram
-    token: ${TELEGRAM_ARCHITECT_TOKEN}
-    secret_token: ${TELEGRAM_ARCHITECT_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - architect-fast
-    - architect-balanced
-    - architect-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: architect-balanced
-      allowed:
-      - architect-fast
-      - architect-balanced
-      - architect-advanced
-  assistant:
-    kind: telegram
-    token: ${TELEGRAM_ASSISTANT_TOKEN}
-    secret_token: ${TELEGRAM_ASSISTANT_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agent: assistant
-    agents:
-    - assistant
-  coach:
-    kind: telegram
-    token: ${TELEGRAM_COACH_TOKEN}
-    secret_token: ${TELEGRAM_COACH_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - coach-fast
-    - coach-balanced
-    - coach-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: coach-balanced
-      allowed:
-      - coach-fast
-      - coach-balanced
-      - coach-advanced
-  companion:
-    kind: telegram
-    token: ${TELEGRAM_COMPANION_TOKEN}
-    secret_token: ${TELEGRAM_COMPANION_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - companion-fast
-    - companion-balanced
-    - companion-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: companion-balanced
-      allowed:
-      - companion-fast
-      - companion-balanced
-      - companion-advanced
-  coordinator:
-    kind: telegram
-    token: ${TELEGRAM_COORDINATOR_TOKEN}
-    secret_token: ${TELEGRAM_COORDINATOR_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agent: coordinator
-    agents:
-    - coordinator
-  counsel:
-    kind: telegram
-    token: ${TELEGRAM_COUNSEL_TOKEN}
-    secret_token: ${TELEGRAM_COUNSEL_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - counsel-fast
-    - counsel-balanced
-    - counsel-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: counsel-balanced
-      allowed:
-      - counsel-fast
-      - counsel-balanced
-      - counsel-advanced
-  guide:
-    kind: telegram
-    token: ${TELEGRAM_GUIDE_TOKEN}
-    secret_token: ${TELEGRAM_GUIDE_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - guide-fast
-    - guide-balanced
-    - guide-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: guide-balanced
-      allowed:
-      - guide-fast
-      - guide-balanced
-      - guide-advanced
-  planner:
-    kind: telegram
-    token: ${TELEGRAM_PLANNER_TOKEN}
-    secret_token: ${TELEGRAM_PLANNER_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - planner-fast
-    - planner-balanced
-    - planner-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: planner-balanced
-      allowed:
-      - planner-fast
-      - planner-balanced
-      - planner-advanced
-  plotter:
-    kind: telegram
-    token: ${TELEGRAM_PLOTTER_TOKEN}
-    secret_token: ${TELEGRAM_PLOTTER_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - plotter-fast
-    - plotter-balanced
-    - plotter-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: plotter-balanced
-      allowed:
-      - plotter-fast
-      - plotter-balanced
-      - plotter-advanced
-  researcher:
-    kind: telegram
-    token: ${TELEGRAM_RESEARCHER_TOKEN}
-    secret_token: ${TELEGRAM_RESEARCHER_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - researcher-fast
-    - researcher-balanced
-    - researcher-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: researcher-balanced
-      allowed:
-      - researcher-fast
-      - researcher-balanced
-      - researcher-advanced
-  sentinel:
-    kind: telegram
-    token: ${TELEGRAM_SENTINEL_TOKEN}
-    secret_token: ${TELEGRAM_SENTINEL_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - sentinel-fast
-    - sentinel-balanced
-    - sentinel-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: sentinel-balanced
-      allowed:
-      - sentinel-fast
-      - sentinel-balanced
-      - sentinel-advanced
-  tutor:
-    kind: telegram
-    token: ${TELEGRAM_TUTOR_TOKEN}
-    secret_token: ${TELEGRAM_TUTOR_SECRET}
-    webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
-    agents:
-    - tutor-fast
-    - tutor-balanced
-    - tutor-advanced
-    router:
-      engine: decision
-      provider: jev
-      model: typesafe/jev-1.13.0
-      fallback: tutor-balanced
-      allowed:
-      - tutor-fast
-      - tutor-balanced
-      - tutor-advanced
+providers:
+  bifrost:
+    adapter: openai
+    api_key: ${BIFROST_API_KEY}
+    base_url: http://bifrost.default.svc.cluster.local:8080/v1
+    models:
+      anthropic/claude-fable-5-2: {}
+      anthropic/claude-haiku-5-5: {}
+      anthropic/claude-opus-5-5: {}
+      anthropic/claude-sonnet-5-5: {}
+      gemini/gemini-4-argon: {}
+      gemini/gemini-4-carbon: {}
+      gemini/gemini-4-hydrogen: {}
+      gemini/gemini-4-neon: {}
+      gemini/gemma-4-26b-a4b-it:
+        vision: true
+      openai/gpt-6-luna:
+        documents: true
+        vision: true
+      openai/gpt-6.1-terra:
+        documents: true
+        vision: true
+      openai/gpt-6.2-sol:
+        documents: true
+        vision: true
+      openai/gpt-6.3-astra:
+        documents: true
+        vision: true
+      openrouter/deepseek/deepseek-v4.1-flash:
+        vision: true
+      openrouter/moonshotai/kimi-k3.1-pro:
+        vision: true
+      openrouter/nvidia/nemotron-3-ultra-550b-a55b: {}
+      openrouter/nvidia/nemotron-3.5-super-vl:
+        vision: true
+      openrouter/tencent/hy4: {}
+      openrouter/xiaomi/mimo-v2.6-flash:
+        vision: true
+      openrouter/xiaomi/mimo-v2.6-pro:
+        vision: true
+      openrouter/z-ai/glm-5.4: {}
+  jev:
+    type: decision
+    adapter: bifrost
+    api_key: ${BIFROST_API_KEY}
+    models:
+    - typesafe/jev-1.13.0
+    timeout: 3s
+    url: http://bifrost.default.svc.cluster.local:8080/v1/decisions
 
 runners:
   freya:
-    token:
-      value_from:
-        env: HUGINN_FREYA_RUNNER_TOKEN
-    executors:
-    - freya/claude/main
+    token: ${HUGINN_FREYA_RUNNER_TOKEN}
   skuld:
-    token:
-      value_from:
-        env: HUGINN_SKULD_RUNNER_TOKEN
-    executors:
-    - skuld/codex/main
+    token: ${HUGINN_SKULD_RUNNER_TOKEN}
   urd:
-    token:
-      value_from:
-        env: HUGINN_URD_RUNNER_TOKEN
+    token: ${HUGINN_URD_RUNNER_TOKEN}
+  verdandi:
+    token: ${HUGINN_VERDANDI_RUNNER_TOKEN}
+
+tools:
+  assistant_runs:
     executors:
     - urd/agy/main
     - urd/claude/main
     - urd/codex/main
     - urd/copilot/main
     - urd/opencode/main
-  verdandi:
-    token:
-      value_from:
-        env: HUGINN_VERDANDI_RUNNER_TOKEN
-    executors:
-    - verdandi/agy/main
-    - verdandi/claude/main
-    - verdandi/claude/reviewer
+    kind: runs
+  illustrator:
+    description: |-
+      Draw an image the user asked for; it is sent to them directly.
+    kind: images
+    model: bifrost/openai/gpt-image-2.5-sunburst
+  narrator:
+    description: |-
+      Read a short answer aloud as a voice message.
+    kind: speech
+    model: bifrost/openai/gpt-4o-mini-tts-2025-12-15
+    voice: alloy
+  schedules:
+    executors: []
+    kind: schedules
+  websearch:
+    api_key: ${FELO_API_KEY}
+    kind: websearch
+  write_document:
+    description: |-
+      Write a Markdown, CSV, Word or Excel file for the user to download.
+    kind: write_document
 
-api_keys:
-  gungnir:
-    token:
-      value_from:
-        env: HUGINN_GUNGNIR_API_KEY
-    agent: assistant
-    agents:
-    - assistant
-  sleipnir_urd:
-    token:
-      value_from:
-        env: HUGINN_SLEIPNIR_URD_API_KEY
-    agents:
-    - assistant
-    messages:
-      channel: assistant
-      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
-  sleipnir_verdandi:
-    token:
-      value_from:
-        env: HUGINN_SLEIPNIR_VERDANDI_API_KEY
-    agents:
-    - coordinator
-    messages:
-      channel: coordinator
-      chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
+transcription:
+  model: bifrost/openai/gpt-transcribe
 
 triggers:
   sleipnir_urd:
-    kind: generic
-    token:
-      value_from:
-        env: HUGINN_SLEIPNIR_URD_TRIGGER_TOKEN
     agent: assistant
+    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
     channel: assistant
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
-    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
-    session: shared
-    rate_limit_per_min: 30
-  sleipnir_verdandi:
     kind: generic
-    token:
-      value_from:
-        env: HUGINN_SLEIPNIR_VERDANDI_TRIGGER_TOKEN
+    token: ${HUGINN_SLEIPNIR_URD_TRIGGER_TOKEN}
+  sleipnir_verdandi:
     agent: coordinator
+    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
     channel: coordinator
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
-    as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
-    session: shared
-    rate_limit_per_min: 30
+    kind: generic
+    token: ${HUGINN_SLEIPNIR_VERDANDI_TRIGGER_TOKEN}
