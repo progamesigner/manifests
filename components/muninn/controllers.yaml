@@ -81,6 +81,8 @@ spec:
           runAsNonRoot: true
           runAsUser: 1000
         volumeMounts:
+        - name: locks
+          mountPath: /run/muninn/locks
         - name: cache
           mountPath: /var/lib/muninn
         - name: data
@@ -176,6 +178,10 @@ spec:
         fsGroup: 1000
       serviceAccountName: default
       volumes:
+      - name: locks
+        emptyDir:
+          medium: Memory
+          sizeLimit: 4Mi
       - name: cache
         persistentVolumeClaim:
           claimName: muninn-index

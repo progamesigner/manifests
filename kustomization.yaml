@@ -34,7 +34,7 @@ images:
   newTag: 0.14.1
 - name: muninn/muninn
   newName: ghcr.io/progamesigner/muninn
-  newTag: 1.6.1
+  newTag: 1.7.0
 - name: network/cloudflare-warp
   newName: caomingjun/warp
   newTag: 2026.9.3927.0-2.12.0
