@@ -81,12 +81,8 @@ spec:
           runAsNonRoot: true
           runAsUser: 1000
         volumeMounts:
-        - name: locks
-          mountPath: /run/muninn/locks
         - name: cache
           mountPath: /var/lib/muninn
-        - name: data
-          mountPath: /vault
         - name: cred
           mountPath: /etc/muninn/channels.json
           subPath: channels.json
@@ -95,6 +91,10 @@ spec:
           mountPath: /etc/muninn/tokens.json
           subPath: tokens.json
           readOnly: true
+        - name: data
+          mountPath: /vault
+        - name: locks
+          mountPath: /run/muninn/locks
       - name: obsidian
         image: obsidian/obsidian-sync:latest
         env:
@@ -178,10 +178,6 @@ spec:
         fsGroup: 1000
       serviceAccountName: default
       volumes:
-      - name: locks
-        emptyDir:
-          medium: Memory
-          sizeLimit: 4Mi
       - name: cache
         persistentVolumeClaim:
           claimName: muninn-index
@@ -194,3 +190,7 @@ spec:
       - name: data
         persistentVolumeClaim:
           claimName: obsidian
+      - name: locks
+        emptyDir:
+          medium: Memory
+          sizeLimit: 4Mi
