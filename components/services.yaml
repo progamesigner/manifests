@@ -164,12 +164,8 @@ spec:
     port: 8000
     protocol: TCP
     targetPort: mcp
-  - name: webdav
-    port: 8080
-    protocol: TCP
-    targetPort: webdav
   selector:
-    # The API and Vault pods expose different named ports.
+    app.kubernetes.io/component: muninn-api
     app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
 ---

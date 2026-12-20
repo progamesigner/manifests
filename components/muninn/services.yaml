@@ -26,6 +26,10 @@ spec:
     port: 8443
     protocol: TCP
     targetPort: grpc
+  - name: webdav
+    port: 8080
+    protocol: TCP
+    targetPort: webdav
   selector:
     app.kubernetes.io/component: muninn
     app.kubernetes.io/name: muninn

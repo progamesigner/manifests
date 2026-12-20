@@ -4,13 +4,13 @@ kind: Component
 configMapGenerator:
 - name: muninn
   literals:
-  - OBSIDIAN_DEVICE_NAME=Obsidian
   - MUNINN_SEARCH_PEERS=https://muninn-search-0.muninn-search.default.svc.cluster.local:8443,https://muninn-search-1.muninn-search.default.svc.cluster.local:8443,https://muninn-search-2.muninn-search.default.svc.cluster.local:8443
   - MUNINN_VAULT_URL=https://muninn-vault.default.svc.cluster.local:8443
+  - OBSIDIAN_DEVICE_NAME=Obsidian
 resources:
 - certificates.yaml
 - controllers.yaml
-- disruption-budgets.yaml
+- policies.yaml
 - services.yaml
 - storages.yaml
 secretGenerator:
