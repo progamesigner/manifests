@@ -35,10 +35,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: muninn-vault
+  name: muninn-api
 spec:
-  secretName: muninn-vault-tls
-  commonName: muninn-vault.default.svc.cluster.local
+  secretName: muninn-api-tls
+  commonName: muninn-api.default.svc.cluster.local
   duration: 2160h
   renewBefore: 360h
   privateKey:
@@ -47,10 +47,9 @@ spec:
     rotationPolicy: Always
   usages:
   - digital signature
-  - server auth
   - client auth
   dnsNames:
-  - muninn-vault.default.svc.cluster.local
+  - muninn-api.default.svc.cluster.local
   issuerRef:
     name: muninn-issuer
     kind: Issuer
@@ -84,10 +83,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: muninn-api
+  name: muninn-vault
 spec:
-  secretName: muninn-api-tls
-  commonName: muninn-api.default.svc.cluster.local
+  secretName: muninn-vault-tls
+  commonName: muninn-vault.default.svc.cluster.local
   duration: 2160h
   renewBefore: 360h
   privateKey:
@@ -96,9 +95,10 @@ spec:
     rotationPolicy: Always
   usages:
   - digital signature
+  - server auth
   - client auth
   dnsNames:
-  - muninn-api.default.svc.cluster.local
+  - muninn-vault.default.svc.cluster.local
   issuerRef:
     name: muninn-issuer
     kind: Issuer
