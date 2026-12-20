@@ -26,6 +26,15 @@ spec:
         app.kubernetes.io/name: muninn
         app.kubernetes.io/part-of: components
     spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: muninn-api
+            app.kubernetes.io/name: muninn
+            app.kubernetes.io/part-of: components
       automountServiceAccountToken: false
       containers:
       - name: muninn-api
@@ -134,19 +143,6 @@ spec:
       - name: tmp
         emptyDir:
           sizeLimit: 256Mi
-      topologySpreadConstraints:
-      - maxSkew: 1
-        topologyKey: kubernetes.io/hostname
-        whenUnsatisfiable: ScheduleAnyway
-        labelSelector:
-          matchLabels:
-            app.kubernetes.io/component: muninn-api
-            app.kubernetes.io/name: muninn
-            app.kubernetes.io/part-of: components
-      dnsConfig:
-        options:
-        - name: ndots
-          value: '1'
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -362,10 +358,6 @@ spec:
       - name: tmp
         emptyDir:
           sizeLimit: 256Mi
-      dnsConfig:
-        options:
-        - name: ndots
-          value: '1'
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -389,6 +381,15 @@ spec:
         app.kubernetes.io/name: muninn-search
         app.kubernetes.io/part-of: components
     spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: muninn-search
+            app.kubernetes.io/name: muninn-search
+            app.kubernetes.io/part-of: components
       automountServiceAccountToken: false
       containers:
       - name: muninn-search
@@ -500,21 +501,7 @@ spec:
           secretName: muninn-search-tls
       - name: tmp
         emptyDir: {}
-      topologySpreadConstraints:
-      - maxSkew: 1
-        topologyKey: kubernetes.io/hostname
-        whenUnsatisfiable: ScheduleAnyway
-        labelSelector:
-          matchLabels:
-            app.kubernetes.io/component: muninn-search
-            app.kubernetes.io/name: muninn-search
-            app.kubernetes.io/part-of: components
-      dnsConfig:
-        options:
-        - name: ndots
-          value: '1'
   serviceName: muninn-search
-  podManagementPolicy: Parallel
   volumeClaimTemplates:
   - metadata:
       name: cache
