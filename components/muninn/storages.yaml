@@ -5,11 +5,11 @@ metadata:
   name: obsidian
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 256Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -17,11 +17,11 @@ metadata:
   name: obsidian-config
 spec:
   accessModes:
-  - ReadWriteMany
+  - ReadWriteOnce
   resources:
     requests:
       storage: 4Gi
-  storageClassName: ceph-cephfs
+  storageClassName: ceph-rbd
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

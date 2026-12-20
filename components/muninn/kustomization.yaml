@@ -4,9 +4,13 @@ kind: Component
 configMapGenerator:
 - name: muninn
   literals:
+  - MUNINN_SEARCH_PEERS=https://muninn-search-0.muninn-search.default.svc.cluster.local:8443,https://muninn-search-1.muninn-search.default.svc.cluster.local:8443,https://muninn-search-2.muninn-search.default.svc.cluster.local:8443
+  - MUNINN_VAULT_URL=https://muninn-vault.default.svc.cluster.local:8443
   - OBSIDIAN_DEVICE_NAME=Obsidian
 resources:
+- certificates.yaml
 - controllers.yaml
+- policies.yaml
 - storages.yaml
 secretGenerator:
 - name: muninn
@@ -15,3 +19,6 @@ secretGenerator:
   files:
   - channels.json
   - tokens.json
+- name: muninn-rpc
+  envs:
+  - rpc.env

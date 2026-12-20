@@ -164,12 +164,44 @@ spec:
     port: 8000
     protocol: TCP
     targetPort: mcp
+  selector:
+    app.kubernetes.io/component: muninn-api
+    app.kubernetes.io/name: muninn
+    app.kubernetes.io/part-of: components
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: muninn-search
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  ports:
+  - name: grpc
+    port: 8443
+    protocol: TCP
+    targetPort: grpc
+  selector:
+    app.kubernetes.io/component: muninn-search
+    app.kubernetes.io/name: muninn-search
+    app.kubernetes.io/part-of: components
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: muninn-vault
+spec:
+  ports:
+  - name: grpc
+    port: 8443
+    protocol: TCP
+    targetPort: grpc
   - name: webdav
     port: 8080
     protocol: TCP
     targetPort: webdav
   selector:
-    app.kubernetes.io/component: muninn
+    app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
 ---

@@ -1,0 +1,105 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: muninn-ca
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: muninn-ca
+spec:
+  isCA: true
+  commonName: muninn-internal-ca
+  secretName: muninn-ca
+  duration: 87600h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: muninn-ca
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: muninn-issuer
+spec:
+  ca:
+    secretName: muninn-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: muninn-api
+spec:
+  secretName: muninn-api-tls
+  commonName: muninn-api.default.svc.cluster.local
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+  - digital signature
+  - client auth
+  dnsNames:
+  - muninn-api.default.svc.cluster.local
+  issuerRef:
+    name: muninn-issuer
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: muninn-search
+spec:
+  secretName: muninn-search-tls
+  commonName: muninn-search.default.svc.cluster.local
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+  - digital signature
+  - server auth
+  - client auth
+  dnsNames:
+  - muninn-search.default.svc.cluster.local
+  - '*.muninn-search.default.svc.cluster.local'
+  issuerRef:
+    name: muninn-issuer
+    kind: Issuer
+    group: cert-manager.io
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: muninn-vault
+spec:
+  secretName: muninn-vault-tls
+  commonName: muninn-vault.default.svc.cluster.local
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always
+  usages:
+  - digital signature
+  - server auth
+  - client auth
+  dnsNames:
+  - muninn-vault.default.svc.cluster.local
+  issuerRef:
+    name: muninn-issuer
+    kind: Issuer
+    group: cert-manager.io
