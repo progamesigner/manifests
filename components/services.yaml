@@ -169,7 +169,7 @@ spec:
     protocol: TCP
     targetPort: webdav
   selector:
-    app.kubernetes.io/component: muninn
+    # The API and Vault pods expose different named ports.
     app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
 ---

@@ -32,9 +32,15 @@ images:
 - name: huginn/huginn
   newName: ghcr.io/progamesigner/huginn
   newTag: 0.14.1
-- name: muninn/muninn
-  newName: ghcr.io/progamesigner/muninn
-  newTag: 1.8.2
+- name: muninn/muninn-api
+  newName: ghcr.io/progamesigner/muninn-api
+  newTag: 1.9.0
+- name: muninn/muninn-search
+  newName: ghcr.io/progamesigner/muninn-search
+  newTag: 1.9.0
+- name: muninn/muninn-vault
+  newName: ghcr.io/progamesigner/muninn-vault
+  newTag: 1.9.0
 - name: network/cloudflare-warp
   newName: caomingjun/warp
   newTag: 2026.9.3927.0-2.12.0

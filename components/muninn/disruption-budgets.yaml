@@ -1,0 +1,24 @@
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: muninn-api
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: muninn-api
+      app.kubernetes.io/name: muninn
+      app.kubernetes.io/part-of: components
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: muninn-search
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: muninn-search
+      app.kubernetes.io/name: muninn-search
+      app.kubernetes.io/part-of: components
