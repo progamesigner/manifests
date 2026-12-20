@@ -22,15 +22,3 @@ spec:
     requests:
       storage: 4Gi
   storageClassName: ceph-rbd
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: muninn-index
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 4Gi
-  storageClassName: ceph-rbd
