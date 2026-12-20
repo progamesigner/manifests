@@ -201,7 +201,7 @@ spec:
     protocol: TCP
     targetPort: webdav
   selector:
-    app.kubernetes.io/component: muninn
+    app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
 ---

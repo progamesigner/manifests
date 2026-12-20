@@ -3,15 +3,164 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app.kubernetes.io/component: muninn
+    app.kubernetes.io/component: muninn-api
     app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
-  name: muninn
+  name: muninn-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: muninn-api
+      app.kubernetes.io/name: muninn
+      app.kubernetes.io/part-of: components
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: muninn-api
+        app.kubernetes.io/name: muninn
+        app.kubernetes.io/part-of: components
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: muninn-api
+        image: muninn/muninn-api:latest
+        env:
+        - name: MUNINN_CHANNELS_FILE
+          value: /etc/muninn/config/channels.json
+        - name: MUNINN_HTTP_ALLOWED_HOSTS
+          valueFrom:
+            secretKeyRef:
+              name: muninn
+              key: MUNINN_HTTP_ALLOWED_HOSTS
+        - name: MUNINN_HTTP_TOKENS_FILE
+          value: /etc/muninn/config/tokens.json
+        - name: MUNINN_VAULT_URL
+          valueFrom:
+            configMapKeyRef:
+              name: muninn
+              key: MUNINN_VAULT_URL
+        - name: MUNINN_SEARCH_URL
+          valueFrom:
+            configMapKeyRef:
+              name: muninn
+              key: MUNINN_SEARCH_PEERS
+        - name: MUNINN_RPC_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: muninn-rpc
+              key: MUNINN_RPC_API_TOKEN
+        - name: MUNINN_RPC_TLS_CA
+          value: /etc/muninn/tls/ca.crt
+        - name: MUNINN_RPC_TLS_CERT
+          value: /etc/muninn/tls/tls.crt
+        - name: MUNINN_RPC_TLS_KEY
+          value: /etc/muninn/tls/tls.key
+        ports:
+        - name: mcp
+          containerPort: 8000
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8000
+          periodSeconds: 5
+          timeoutSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          failureThreshold: 120
+          periodSeconds: 5
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: cred
+          mountPath: /etc/muninn/config
+          readOnly: true
+        - name: locks
+          mountPath: /run/muninn/locks
+        - name: tls
+          mountPath: /etc/muninn/tls
+          readOnly: true
+        - name: tmp
+          mountPath: /tmp
+      enableServiceLinks: false
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      serviceAccountName: default
+      volumes:
+      - name: cred
+        secret:
+          secretName: muninn
+          items:
+          - key: channels.json
+            path: channels.json
+          - key: tokens.json
+            path: tokens.json
+      - name: locks
+        emptyDir:
+          medium: Memory
+          sizeLimit: 4Mi
+      - name: tls
+        secret:
+          secretName: muninn-api-tls
+      - name: tmp
+        emptyDir:
+          sizeLimit: 256Mi
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: muninn-api
+            app.kubernetes.io/name: muninn
+            app.kubernetes.io/part-of: components
+      dnsConfig:
+        options:
+        - name: ndots
+          value: '1'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: muninn-vault
+    app.kubernetes.io/name: muninn
+    app.kubernetes.io/part-of: components
+  name: muninn-vault
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/component: muninn
+      app.kubernetes.io/component: muninn-vault
       app.kubernetes.io/name: muninn
       app.kubernetes.io/part-of: components
   strategy:
@@ -19,7 +168,7 @@ spec:
   template:
     metadata:
       labels:
-        app.kubernetes.io/component: muninn
+        app.kubernetes.io/component: muninn-vault
         app.kubernetes.io/name: muninn
         app.kubernetes.io/part-of: components
     spec:
@@ -213,155 +362,6 @@ spec:
       - name: tmp
         emptyDir:
           sizeLimit: 256Mi
-      dnsConfig:
-        options:
-        - name: ndots
-          value: '1'
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels:
-    app.kubernetes.io/component: muninn-api
-    app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
-  name: muninn-api
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app.kubernetes.io/component: muninn-api
-      app.kubernetes.io/name: muninn
-      app.kubernetes.io/part-of: components
-  strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 1
-      maxUnavailable: 0
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/component: muninn-api
-        app.kubernetes.io/name: muninn
-        app.kubernetes.io/part-of: components
-    spec:
-      automountServiceAccountToken: false
-      containers:
-      - name: muninn-api
-        image: muninn/muninn-api:latest
-        env:
-        - name: MUNINN_CHANNELS_FILE
-          value: /etc/muninn/config/channels.json
-        - name: MUNINN_HTTP_ALLOWED_HOSTS
-          valueFrom:
-            secretKeyRef:
-              name: muninn
-              key: MUNINN_HTTP_ALLOWED_HOSTS
-        - name: MUNINN_HTTP_TOKENS_FILE
-          value: /etc/muninn/config/tokens.json
-        - name: MUNINN_VAULT_URL
-          valueFrom:
-            configMapKeyRef:
-              name: muninn
-              key: MUNINN_VAULT_URL
-        - name: MUNINN_SEARCH_URL
-          valueFrom:
-            configMapKeyRef:
-              name: muninn
-              key: MUNINN_SEARCH_PEERS
-        - name: MUNINN_RPC_API_TOKEN
-          valueFrom:
-            secretKeyRef:
-              name: muninn-rpc
-              key: MUNINN_RPC_API_TOKEN
-        - name: MUNINN_RPC_TLS_CA
-          value: /etc/muninn/tls/ca.crt
-        - name: MUNINN_RPC_TLS_CERT
-          value: /etc/muninn/tls/tls.crt
-        - name: MUNINN_RPC_TLS_KEY
-          value: /etc/muninn/tls/tls.key
-        ports:
-        - name: mcp
-          containerPort: 8000
-          protocol: TCP
-        livenessProbe:
-          httpGet:
-            path: /healthz
-            port: 8000
-          timeoutSeconds: 5
-        readinessProbe:
-          httpGet:
-            path: /readyz
-            port: 8000
-          periodSeconds: 5
-          timeoutSeconds: 5
-        startupProbe:
-          httpGet:
-            path: /healthz
-            port: 8000
-          failureThreshold: 120
-          periodSeconds: 5
-          timeoutSeconds: 5
-        resources:
-          limits:
-            cpu: 1000m
-            memory: 1Gi
-          requests:
-            cpu: 100m
-            memory: 128Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          runAsGroup: 1000
-          runAsNonRoot: true
-          runAsUser: 1000
-          readOnlyRootFilesystem: true
-        volumeMounts:
-        - name: cred
-          mountPath: /etc/muninn/config
-          readOnly: true
-        - name: locks
-          mountPath: /run/muninn/locks
-        - name: tls
-          mountPath: /etc/muninn/tls
-          readOnly: true
-        - name: tmp
-          mountPath: /tmp
-      enableServiceLinks: false
-      securityContext:
-        fsGroup: 1000
-        fsGroupChangePolicy: OnRootMismatch
-      serviceAccountName: default
-      volumes:
-      - name: cred
-        secret:
-          secretName: muninn
-          items:
-          - key: channels.json
-            path: channels.json
-          - key: tokens.json
-            path: tokens.json
-      - name: locks
-        emptyDir:
-          medium: Memory
-          sizeLimit: 4Mi
-      - name: tls
-        secret:
-          secretName: muninn-api-tls
-      - name: tmp
-        emptyDir:
-          sizeLimit: 256Mi
-      topologySpreadConstraints:
-      - maxSkew: 1
-        topologyKey: kubernetes.io/hostname
-        whenUnsatisfiable: ScheduleAnyway
-        labelSelector:
-          matchLabels:
-            app.kubernetes.io/component: muninn-api
-            app.kubernetes.io/name: muninn
-            app.kubernetes.io/part-of: components
       dnsConfig:
         options:
         - name: ndots
