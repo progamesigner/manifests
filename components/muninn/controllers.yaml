@@ -457,7 +457,7 @@ spec:
             memory: 8Gi
           requests:
             cpu: 300m
-            memory: 512Mi
+            memory: 1536Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -500,7 +500,9 @@ spec:
         secret:
           secretName: muninn-search-tls
       - name: tmp
-        emptyDir: {}
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
   serviceName: muninn-search
   volumeClaimTemplates:
   - metadata:
