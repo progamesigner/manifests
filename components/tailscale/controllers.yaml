@@ -102,18 +102,32 @@ spec:
         - sh
         - -c
         - |
-          # Remove state left in the shared netns by a previous run of the entrypoint
           ip link del wg0 2>/dev/null
           gw=$(ip route | awk '/^default/ {print $3; exit}')
-          for t in iptables ip6tables; do
-            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
-              $t $(echo "$r" | sed 's/^-A/-D/')
-            done
-          done
-          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+          subnets=$(echo "$LOCAL_SUBNETS" | tr , ' ')
+          for s in $subnets; do
             ip route del $s via $gw 2>/dev/null
-            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
           done
+          rules='-m mark ! --mark .* -j REJECT|^-A OUTPUT -d [^ ]* -j ACCEPT$'
+          old4=$(iptables -S OUTPUT 2>/dev/null | grep -E -- "$rules")
+          old6=$(ip6tables -S OUTPUT 2>/dev/null | grep -E -- '-m mark ! --mark .* -j REJECT')
+          n4=$(echo "$old4" | grep -c .)
+          n6=$(echo "$old6" | grep -c .)
+          n=$(echo $subnets | wc -w)
+          sweep() {
+            [ "$3" -gt 0 ] || return 0
+            i=0
+            while [ "$($1 -S OUTPUT 2>/dev/null | grep -cE -- "$4")" -lt "$2" ]; do
+              i=$((i + 1))
+              [ $i -lt 120 ] || return 0
+              sleep 1
+            done
+            echo "$5" | while read -r r; do
+              $1 $(echo "$r" | sed 's/^-A/-D/')
+            done
+          }
+          sweep iptables $((n4 + 1 + n)) $n4 "$rules" "$old4" &
+          sweep ip6tables $((n6 + 1)) $n6 '-m mark ! --mark .* -j REJECT' "$old6" &
           exec /entrypoint.sh
         envFrom:
         - configMapRef:
@@ -274,18 +288,32 @@ spec:
         - sh
         - -c
         - |
-          # Remove state left in the shared netns by a previous run of the entrypoint
           ip link del wg0 2>/dev/null
           gw=$(ip route | awk '/^default/ {print $3; exit}')
-          for t in iptables ip6tables; do
-            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
-              $t $(echo "$r" | sed 's/^-A/-D/')
-            done
-          done
-          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+          subnets=$(echo "$LOCAL_SUBNETS" | tr , ' ')
+          for s in $subnets; do
             ip route del $s via $gw 2>/dev/null
-            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
           done
+          rules='-m mark ! --mark .* -j REJECT|^-A OUTPUT -d [^ ]* -j ACCEPT$'
+          old4=$(iptables -S OUTPUT 2>/dev/null | grep -E -- "$rules")
+          old6=$(ip6tables -S OUTPUT 2>/dev/null | grep -E -- '-m mark ! --mark .* -j REJECT')
+          n4=$(echo "$old4" | grep -c .)
+          n6=$(echo "$old6" | grep -c .)
+          n=$(echo $subnets | wc -w)
+          sweep() {
+            [ "$3" -gt 0 ] || return 0
+            i=0
+            while [ "$($1 -S OUTPUT 2>/dev/null | grep -cE -- "$4")" -lt "$2" ]; do
+              i=$((i + 1))
+              [ $i -lt 120 ] || return 0
+              sleep 1
+            done
+            echo "$5" | while read -r r; do
+              $1 $(echo "$r" | sed 's/^-A/-D/')
+            done
+          }
+          sweep iptables $((n4 + 1 + n)) $n4 "$rules" "$old4" &
+          sweep ip6tables $((n6 + 1)) $n6 '-m mark ! --mark .* -j REJECT' "$old6" &
           exec /entrypoint.sh
         envFrom:
         - configMapRef:
@@ -446,18 +474,32 @@ spec:
         - sh
         - -c
         - |
-          # Remove state left in the shared netns by a previous run of the entrypoint
           ip link del wg0 2>/dev/null
           gw=$(ip route | awk '/^default/ {print $3; exit}')
-          for t in iptables ip6tables; do
-            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
-              $t $(echo "$r" | sed 's/^-A/-D/')
-            done
-          done
-          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+          subnets=$(echo "$LOCAL_SUBNETS" | tr , ' ')
+          for s in $subnets; do
             ip route del $s via $gw 2>/dev/null
-            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
           done
+          rules='-m mark ! --mark .* -j REJECT|^-A OUTPUT -d [^ ]* -j ACCEPT$'
+          old4=$(iptables -S OUTPUT 2>/dev/null | grep -E -- "$rules")
+          old6=$(ip6tables -S OUTPUT 2>/dev/null | grep -E -- '-m mark ! --mark .* -j REJECT')
+          n4=$(echo "$old4" | grep -c .)
+          n6=$(echo "$old6" | grep -c .)
+          n=$(echo $subnets | wc -w)
+          sweep() {
+            [ "$3" -gt 0 ] || return 0
+            i=0
+            while [ "$($1 -S OUTPUT 2>/dev/null | grep -cE -- "$4")" -lt "$2" ]; do
+              i=$((i + 1))
+              [ $i -lt 120 ] || return 0
+              sleep 1
+            done
+            echo "$5" | while read -r r; do
+              $1 $(echo "$r" | sed 's/^-A/-D/')
+            done
+          }
+          sweep iptables $((n4 + 1 + n)) $n4 "$rules" "$old4" &
+          sweep ip6tables $((n6 + 1)) $n6 '-m mark ! --mark .* -j REJECT' "$old6" &
           exec /entrypoint.sh
         envFrom:
         - configMapRef:
@@ -618,18 +660,32 @@ spec:
         - sh
         - -c
         - |
-          # Remove state left in the shared netns by a previous run of the entrypoint
           ip link del wg0 2>/dev/null
           gw=$(ip route | awk '/^default/ {print $3; exit}')
-          for t in iptables ip6tables; do
-            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
-              $t $(echo "$r" | sed 's/^-A/-D/')
-            done
-          done
-          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+          subnets=$(echo "$LOCAL_SUBNETS" | tr , ' ')
+          for s in $subnets; do
             ip route del $s via $gw 2>/dev/null
-            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
           done
+          rules='-m mark ! --mark .* -j REJECT|^-A OUTPUT -d [^ ]* -j ACCEPT$'
+          old4=$(iptables -S OUTPUT 2>/dev/null | grep -E -- "$rules")
+          old6=$(ip6tables -S OUTPUT 2>/dev/null | grep -E -- '-m mark ! --mark .* -j REJECT')
+          n4=$(echo "$old4" | grep -c .)
+          n6=$(echo "$old6" | grep -c .)
+          n=$(echo $subnets | wc -w)
+          sweep() {
+            [ "$3" -gt 0 ] || return 0
+            i=0
+            while [ "$($1 -S OUTPUT 2>/dev/null | grep -cE -- "$4")" -lt "$2" ]; do
+              i=$((i + 1))
+              [ $i -lt 120 ] || return 0
+              sleep 1
+            done
+            echo "$5" | while read -r r; do
+              $1 $(echo "$r" | sed 's/^-A/-D/')
+            done
+          }
+          sweep iptables $((n4 + 1 + n)) $n4 "$rules" "$old4" &
+          sweep ip6tables $((n6 + 1)) $n6 '-m mark ! --mark .* -j REJECT' "$old6" &
           exec /entrypoint.sh
         envFrom:
         - configMapRef:
@@ -790,18 +846,32 @@ spec:
         - sh
         - -c
         - |
-          # Remove state left in the shared netns by a previous run of the entrypoint
           ip link del wg0 2>/dev/null
           gw=$(ip route | awk '/^default/ {print $3; exit}')
-          for t in iptables ip6tables; do
-            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
-              $t $(echo "$r" | sed 's/^-A/-D/')
-            done
-          done
-          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+          subnets=$(echo "$LOCAL_SUBNETS" | tr , ' ')
+          for s in $subnets; do
             ip route del $s via $gw 2>/dev/null
-            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
           done
+          rules='-m mark ! --mark .* -j REJECT|^-A OUTPUT -d [^ ]* -j ACCEPT$'
+          old4=$(iptables -S OUTPUT 2>/dev/null | grep -E -- "$rules")
+          old6=$(ip6tables -S OUTPUT 2>/dev/null | grep -E -- '-m mark ! --mark .* -j REJECT')
+          n4=$(echo "$old4" | grep -c .)
+          n6=$(echo "$old6" | grep -c .)
+          n=$(echo $subnets | wc -w)
+          sweep() {
+            [ "$3" -gt 0 ] || return 0
+            i=0
+            while [ "$($1 -S OUTPUT 2>/dev/null | grep -cE -- "$4")" -lt "$2" ]; do
+              i=$((i + 1))
+              [ $i -lt 120 ] || return 0
+              sleep 1
+            done
+            echo "$5" | while read -r r; do
+              $1 $(echo "$r" | sed 's/^-A/-D/')
+            done
+          }
+          sweep iptables $((n4 + 1 + n)) $n4 "$rules" "$old4" &
+          sweep ip6tables $((n6 + 1)) $n6 '-m mark ! --mark .* -j REJECT' "$old6" &
           exec /entrypoint.sh
         envFrom:
         - configMapRef:
