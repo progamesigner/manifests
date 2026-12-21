@@ -1,0 +1,12 @@
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: kubelet-csr-approver
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: kubelet-csr-approver
+      app.kubernetes.io/name: kubelet-csr-approver
+      app.kubernetes.io/part-of: kubernetes

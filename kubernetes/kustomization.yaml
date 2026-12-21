@@ -7,6 +7,7 @@ components:
 - coredns
 - generic-device-plugin
 - kube-router
+- kubelet-csr-approver
 - metallb
 - metrics-server
 - multus
