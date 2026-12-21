@@ -98,6 +98,23 @@ spec:
           subPath: ch
       - name: wireguard
         image: network/wireguard:latest
+        command:
+        - sh
+        - -c
+        - |
+          # Remove state left in the shared netns by a previous run of the entrypoint
+          ip link del wg0 2>/dev/null
+          gw=$(ip route | awk '/^default/ {print $3; exit}')
+          for t in iptables ip6tables; do
+            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
+              $t $(echo "$r" | sed 's/^-A/-D/')
+            done
+          done
+          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+            ip route del $s via $gw 2>/dev/null
+            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
+          done
+          exec /entrypoint.sh
         envFrom:
         - configMapRef:
             name: wireguard
@@ -253,6 +270,23 @@ spec:
           subPath: de
       - name: wireguard
         image: network/wireguard:latest
+        command:
+        - sh
+        - -c
+        - |
+          # Remove state left in the shared netns by a previous run of the entrypoint
+          ip link del wg0 2>/dev/null
+          gw=$(ip route | awk '/^default/ {print $3; exit}')
+          for t in iptables ip6tables; do
+            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
+              $t $(echo "$r" | sed 's/^-A/-D/')
+            done
+          done
+          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+            ip route del $s via $gw 2>/dev/null
+            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
+          done
+          exec /entrypoint.sh
         envFrom:
         - configMapRef:
             name: wireguard
@@ -408,6 +442,23 @@ spec:
           subPath: jp
       - name: wireguard
         image: network/wireguard:latest
+        command:
+        - sh
+        - -c
+        - |
+          # Remove state left in the shared netns by a previous run of the entrypoint
+          ip link del wg0 2>/dev/null
+          gw=$(ip route | awk '/^default/ {print $3; exit}')
+          for t in iptables ip6tables; do
+            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
+              $t $(echo "$r" | sed 's/^-A/-D/')
+            done
+          done
+          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+            ip route del $s via $gw 2>/dev/null
+            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
+          done
+          exec /entrypoint.sh
         envFrom:
         - configMapRef:
             name: wireguard
@@ -563,6 +614,23 @@ spec:
           subPath: tw
       - name: wireguard
         image: network/wireguard:latest
+        command:
+        - sh
+        - -c
+        - |
+          # Remove state left in the shared netns by a previous run of the entrypoint
+          ip link del wg0 2>/dev/null
+          gw=$(ip route | awk '/^default/ {print $3; exit}')
+          for t in iptables ip6tables; do
+            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
+              $t $(echo "$r" | sed 's/^-A/-D/')
+            done
+          done
+          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+            ip route del $s via $gw 2>/dev/null
+            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
+          done
+          exec /entrypoint.sh
         envFrom:
         - configMapRef:
             name: wireguard
@@ -718,6 +786,23 @@ spec:
           subPath: us
       - name: wireguard
         image: network/wireguard:latest
+        command:
+        - sh
+        - -c
+        - |
+          # Remove state left in the shared netns by a previous run of the entrypoint
+          ip link del wg0 2>/dev/null
+          gw=$(ip route | awk '/^default/ {print $3; exit}')
+          for t in iptables ip6tables; do
+            $t -S OUTPUT 2>/dev/null | grep -- '-m mark ! --mark .* -j REJECT' | while read -r r; do
+              $t $(echo "$r" | sed 's/^-A/-D/')
+            done
+          done
+          for s in $(echo "$LOCAL_SUBNETS" | tr , ' '); do
+            ip route del $s via $gw 2>/dev/null
+            while iptables -D OUTPUT -d $s -j ACCEPT 2>/dev/null; do :; done
+          done
+          exec /entrypoint.sh
         envFrom:
         - configMapRef:
             name: wireguard
