@@ -40,7 +40,7 @@ images:
   newTag: 1.9.0
 - name: muninn/muninn-vault
   newName: ghcr.io/progamesigner/muninn-vault
-  newTag: 1.9.0
+  newTag: 1.10.1
 - name: network/cloudflare-warp
   newName: caomingjun/warp
   newTag: 2026.9.3927.0-2.12.0
