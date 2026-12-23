@@ -31,7 +31,7 @@ images:
   newTag: 2026.12.3
 - name: huginn/huginn
   newName: ghcr.io/progamesigner/huginn
-  newTag: 0.16.0
+  newTag: 0.17.0
 - name: muninn/muninn-api
   newName: ghcr.io/progamesigner/muninn-api
   newTag: 1.10.4
