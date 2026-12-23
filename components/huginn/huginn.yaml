@@ -681,6 +681,7 @@ presets:
     - name: illustrator
     - name: narrator
     - name: schedules
+    - name: tasks
     - name: reply_segment
     - name: react
     - name: assistant_runs
@@ -712,6 +713,7 @@ presets:
     - illustrator
     - narrator
     - schedules
+    - tasks
     - reply_segment
     - react
   coach:
@@ -867,6 +869,8 @@ tools:
   schedules:
     executors: []
     kind: schedules
+  tasks:
+    kind: tasks
   websearch:
     api_key: ${FELO_API_KEY}
     kind: websearch
