@@ -387,6 +387,7 @@ spec:
         command:
         - dockerd
         args:
+        - --exec-root=/run/docker-exec
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -743,6 +744,7 @@ spec:
         command:
         - dockerd
         args:
+        - --exec-root=/run/docker-exec
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -1099,6 +1101,7 @@ spec:
         command:
         - dockerd
         args:
+        - --exec-root=/run/docker-exec
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
@@ -1455,6 +1458,7 @@ spec:
         command:
         - dockerd
         args:
+        - --exec-root=/run/docker-exec
         - --group=docker
         - --host=unix:///run/docker/docker.sock
         livenessProbe:
