@@ -343,16 +343,38 @@ api_keys:
 assets:
   sources:
     default:
+      brief_path: Agents/@/AGENTS.md
+      globs:
+        command: Agents/@/commands/*.md
+        skill: Agents/@/skills/**/SKILL.md
+        subagent: Agents/@/agents/*/PROMPT.md
       inject:
         agent: default
         user: default
       kind: mcp
+      list_tool: list_memory_notes
+      read_only_tools:
+      - recall_memory_notes
+      - read_memory_notes
+      - read_note_properties
+      read_tool: read_memory_note
       server: muninn
     shared:
       bind:
         agent: vars.agent
         user: binding.muninn.user
+      brief_path: Agents/@/AGENTS.md
+      globs:
+        command: Agents/@/commands/*.md
+        skill: Agents/@/skills/**/SKILL.md
+        subagent: Agents/@/agents/*/PROMPT.md
       kind: mcp
+      list_tool: list_memory_notes
+      read_only_tools:
+      - recall_memory_notes
+      - read_memory_notes
+      - read_note_properties
+      read_tool: read_memory_note
       server: muninn
 
 channels:
