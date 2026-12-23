@@ -191,6 +191,7 @@ kind: Service
 metadata:
   name: muninn-vault
 spec:
+  publishNotReadyAddresses: true
   ports:
   - name: grpc
     port: 8443
