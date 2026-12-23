@@ -1,5 +1,106 @@
 # Kubernetes Manifests
 
+These are the manifests for one personal Kubernetes cluster, written as plain
+YAML and assembled with [kustomize](https://kustomize.io). The whole tree only
+fits the cluster it was written for, but each application is a separate kustomize
+component, so you can read how one is set up or pull a single one into your own
+cluster.
+
+## How it is organized
+
+The root `kustomization.yaml` builds three trees:
+
+| Tree | Namespace | What is in it |
+|---|---|---|
+| `kubernetes/` | `kube-system` | What the cluster itself needs: networking, DNS, storage drivers, certificates, ingress |
+| `services/` | `default` | Databases and other services that several applications share |
+| `components/` | `default` | The applications |
+
+Each directory under a tree is a kustomize
+[component](https://kubectl.docs.kubernetes.io/guides/config_management/components/).
+Files are named after what they hold: `controllers.yaml` has the Deployments,
+StatefulSets and DaemonSets, `storages.yaml` the volume claims, `rbac.yaml` the
+accounts and roles, and `policies.yaml` the disruption budgets. Configuration
+files sit next to them and become ConfigMaps through `configMapGenerator`.
+
+Three things live outside the component directory, and you will miss them if
+you only read that directory:
+
+- Most Services, Ingresses and Certificates are in `services.yaml`,
+  `ingresses.yaml` and `certificates.yaml` at the top of the tree.
+- Image versions. A manifest names an image by a placeholder such as
+  `apprise/apprise:latest`, and an `images` entry in a `kustomization.yaml`
+  replaces it with the real name and a fixed tag. The entries for `components/`
+  are in the root file, those for `services/` in `services/kustomization.yaml`,
+  and those for `kubernetes/` in each component.
+- Addresses, replica counts and other values that belong to this one cluster are
+  patches in the tree's `kustomization.yaml`.
+
+## Render one component
+
+You need `kubectl` 1.21 or newer, or `kustomize`, and access to GitHub. Nothing
+here talks to a cluster. Make an empty directory with this `kustomization.yaml`:
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+components:
+- https://github.com/progamesigner/manifests//components/apprise?ref=master
+images:
+- name: apprise/apprise
+  newName: caronc/apprise
+  newTag: 1.1.8
+namespace: demo
+```
+
+Then render it:
+
+```sh
+kubectl kustomize .
+```
+
+It prints one Deployment named `apprise` in the namespace `demo`, with the image
+`caronc/apprise:1.1.8`. `kustomize build .` does the same.
+
+## Reuse a component
+
+That file is also how you use a component in your own cluster. Before you apply
+the result, adapt it:
+
+- Replace `master` with a commit ID. The branch changes often and without notice.
+- Give every placeholder image an `images` entry. A placeholder you leave out is
+  pulled as `latest` from a name that may not exist.
+- Add the Service, and the Ingress if you want one. Copy them from the tree's
+  `services.yaml` and `ingresses.yaml`.
+- Check `storages.yaml`. The claims ask for the storage classes `ceph-cephfs`
+  and `ceph-rbd`, so patch them to a class your cluster has.
+- Some components read `.env` and other files that `.gitignore` keeps out of the
+  repository, and a remote reference cannot supply them. For those, copy the
+  directory and write the files yourself.
+
+## Development
+
+To render the whole tree from a checkout, first create empty stand-ins for the
+ignored files. This fetches upstream resource definitions from GitHub and
+prints about 400 objects.
+
+```sh
+xargs touch < .gitignore
+kubectl kustomize . > /tmp/rendered.yaml
+```
+
+To check a change, render before and after it and read the `diff` of the two
+files. A generated ConfigMap or Secret gets a new name when its content
+changes, so every workload that uses it shows up in the diff and will restart.
+
+Every target in the `Makefile` runs `kubectl apply` against the cluster your
+`kubectl` currently points at. That includes `dry-run` and `validate`, which
+change nothing but still connect, and `deploy`, which applies the whole tree.
+Rendering is enough to review a change.
+
+Working with a coding agent? It reads [AGENTS.md](AGENTS.md), which also
+describes the conventions the manifests follow.
+
 ## License
 
 The [MIT License](LICENSE) covers the original Kubernetes manifests, configuration
