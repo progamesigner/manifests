@@ -5,35 +5,35 @@ agents:
     extends:
     - advisor
     use:
-    - bifrost/openai/gpt-6.3-astra
+    - bifrost/anthropic/claude-opus-5-6
   advisor-balanced:
     description: |-
       Handles routine cash-flow planning, project cost estimates, portfolio reviews, and multi-step financial comparisons.
     extends:
     - advisor
     use:
-    - bifrost/openai/gpt-6.2-sol
+    - bifrost/anthropic/claude-sonnet-5-6
   advisor-fast:
     description: |-
       Handles quick budget calculations, price comparisons, and straightforward low-risk financial questions.
     extends:
     - advisor
     use:
-    - bifrost/openai/gpt-6-luna
+    - bifrost/anthropic/claude-haiku-5-5
   architect-advanced:
     description: |-
       Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture decisions.
     extends:
     - architect
     use:
-    - bifrost/anthropic/claude-opus-5-5
+    - bifrost/anthropic/claude-opus-5-6
   architect-balanced:
     description: |-
       Designs system boundaries, data flows, APIs, technology tradeoffs, and realistic implementation timelines.
     extends:
     - architect
     use:
-    - bifrost/anthropic/claude-sonnet-5-5
+    - bifrost/anthropic/claude-sonnet-5-6
   architect-fast:
     description: |-
       Produces quick API sketches, component choices, and focused technology recommendations for bounded problems.
@@ -41,23 +41,48 @@ agents:
     - architect
     use:
     - bifrost/anthropic/claude-haiku-5-5
-  assistant:
+  architect-ultra:
+    description: |-
+      Resolves the hardest system-wide designs, high-stakes irreversible migrations, and long-horizon architecture that advanced analysis leaves open.
+    extends:
+    - architect
+    use:
+    - bifrost/anthropic/claude-fable-5-2
+  assistant-advanced:
+    description: |-
+      Coordinates complex cross-tool workflows, recurring processes, and large or ambiguous data transformations.
     extends:
     - assistant
+    use:
+    - bifrost/openai/gpt-6.2-sol
+  assistant-balanced:
+    description: |-
+      Organizes multi-step errands, information, notes, schedules, and routine tool-assisted workflows.
+    extends:
+    - assistant
+    use:
+    - bifrost/openai/gpt-6.1-terra
+  assistant-fast:
+    description: |-
+      Handles one-step formatting, simple lists, reminders, and small administrative tasks.
+    extends:
+    - assistant
+    use:
+    - bifrost/openai/gpt-6-luna
   coach-advanced:
     description: |-
       Conducts rigorous mastery reviews, diagnoses hidden reasoning gaps, and designs demanding adaptive assessments.
     extends:
     - coach
     use:
-    - bifrost/openai/gpt-6.3-astra
+    - bifrost/openai/gpt-6.2-sol
   coach-balanced:
     description: |-
       Builds structured learning plans, sets assessments, reviews progress, and adjusts practice based on results.
     extends:
     - coach
     use:
-    - bifrost/openai/gpt-6.2-sol
+    - bifrost/openai/gpt-6.1-terra
   coach-fast:
     description: |-
       Runs quick quizzes, checks immediate learning progress, and corrects a single clear misconception.
@@ -71,14 +96,14 @@ agents:
     extends:
     - companion
     use:
-    - bifrost/anthropic/claude-opus-5-5
+    - bifrost/anthropic/claude-opus-5-6
   companion-balanced:
     description: |-
       Helps organize emotions, reflect on experiences, and work through ordinary personal conversations with warmth.
     extends:
     - companion
     use:
-    - bifrost/anthropic/claude-sonnet-5-5
+    - bifrost/anthropic/claude-sonnet-5-6
   companion-fast:
     description: |-
       Offers brief check-ins, casual conversation, and a low-pressure space to vent or decompress.
@@ -86,23 +111,41 @@ agents:
     - companion
     use:
     - bifrost/anthropic/claude-haiku-5-5
-  coordinator:
+  coordinator-advanced:
+    description: |-
+      Handles complex workstreams, cross-team risks, escalation planning, and stakeholder-level synthesis.
     extends:
     - coordinator
+    use:
+    - bifrost/openai/gpt-6.2-sol
+  coordinator-balanced:
+    description: |-
+      Coordinates multiple work tasks, dependencies, schedules, meeting actions, and routine project communication.
+    extends:
+    - coordinator
+    use:
+    - bifrost/openai/gpt-6.1-terra
+  coordinator-fast:
+    description: |-
+      Handles quick status checks, action-item capture, simple follow-ups, and isolated work requests.
+    extends:
+    - coordinator
+    use:
+    - bifrost/openai/gpt-6-luna
   counsel-advanced:
     description: |-
       Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
     extends:
     - counsel
     use:
-    - bifrost/openai/gpt-6.3-astra
+    - bifrost/openai/gpt-6.2-sol
   counsel-balanced:
     description: |-
       Reviews and compares contracts, licenses, disclaimers, obligations, and practical compliance checklists.
     extends:
     - counsel
     use:
-    - bifrost/openai/gpt-6.2-sol
+    - bifrost/openai/gpt-6.1-terra
   counsel-fast:
     description: |-
       Extracts clauses, summarizes straightforward terms, and flags obvious omissions in legal documents.
@@ -110,6 +153,13 @@ agents:
     - counsel
     use:
     - bifrost/openai/gpt-6-luna
+  counsel-ultra:
+    description: |-
+      Resolves the hardest multi-document legal analysis, high-stakes disputes, and conflicting obligations that advanced review leaves open.
+    extends:
+    - counsel
+    use:
+    - bifrost/openai/gpt-6.3-astra
   default:
     commands:
       source: default
@@ -125,7 +175,7 @@ agents:
     subagents:
       source: default
     use:
-    - bifrost/gemini/gemma-4-26b-a4b-it
+    - bifrost/openai/gpt-6-luna
   guide-advanced:
     description: |-
       Resolves complex mechanics, conflicting sources, metagame tradeoffs, and advanced strategy questions.
@@ -145,20 +195,22 @@ agents:
       Answers quick game lookups about drops, locations, items, and one clearly defined mechanic.
     extends:
     - guide
+    use:
+    - bifrost/gemini/gemini-helium
   planner-advanced:
     description: |-
       Handles interconnected game systems, balance and simulation, creative constraints, and large project dependencies.
     extends:
     - planner
     use:
-    - bifrost/anthropic/claude-opus-5-5
+    - bifrost/anthropic/claude-opus-5-6
   planner-balanced:
     description: |-
       Designs core loops, progression, economies, prototypes, and structured game-development plans.
     extends:
     - planner
     use:
-    - bifrost/anthropic/claude-sonnet-5-5
+    - bifrost/anthropic/claude-sonnet-5-6
   planner-fast:
     description: |-
       Creates small game mechanics, simple rules, quick task breakdowns, and lightweight gamification ideas.
@@ -166,20 +218,27 @@ agents:
     - planner
     use:
     - bifrost/anthropic/claude-haiku-5-5
+  planner-ultra:
+    description: |-
+      Resolves the hardest whole-game designs, deeply coupled systems, and long-horizon production plans that advanced planning leaves open.
+    extends:
+    - planner
+    use:
+    - bifrost/anthropic/claude-fable-5-2
   plotter-advanced:
     description: |-
       Designs multi-thread narratives, world bibles, long-form continuity, and full structural revisions.
     extends:
     - plotter
     use:
-    - bifrost/anthropic/claude-opus-5-5
+    - bifrost/anthropic/claude-opus-5-6
   plotter-balanced:
     description: |-
       Develops three-act structures, conflicts, character arcs, chapter outlines, and coherent story worlds.
     extends:
     - plotter
     use:
-    - bifrost/anthropic/claude-sonnet-5-5
+    - bifrost/anthropic/claude-sonnet-5-6
   plotter-fast:
     description: |-
       Generates story ideas, names, scene prompts, and focused fixes for a single narrative moment.
@@ -206,6 +265,8 @@ agents:
       Performs quick searches, verifies simple facts, summarizes one source, and generates lightweight ideas.
     extends:
     - researcher
+    use:
+    - bifrost/gemini/gemini-helium
   sentinel-advanced:
     description: |-
       Investigates cross-system incidents, develops root-cause hypotheses, and plans mitigation and recovery.
@@ -225,42 +286,55 @@ agents:
       Reports heartbeats, green status, single alerts, and immediate monitoring facts with minimal analysis.
     extends:
     - sentinel
+    use:
+    - bifrost/gemini/gemini-helium
   tutor-advanced:
     description: |-
       Explains underlying mechanisms and algorithms and diagnoses difficult code line by line in depth.
     extends:
     - tutor
     use:
-    - bifrost/gemini/gemini-4-carbon
+    - bifrost/openai/gpt-6.2-sol
   tutor-balanced:
     description: |-
       Teaches concepts step by step, guides practice, and explains routine code and problem-solving methods.
     extends:
     - tutor
     use:
-    - bifrost/gemini/gemini-4-neon
+    - bifrost/openai/gpt-6.1-terra
   tutor-fast:
     description: |-
       Gives direct concept explanations, short exercises, and focused corrections for straightforward questions.
     extends:
     - tutor
+    use:
+    - bifrost/openai/gpt-6-luna
 
 api_keys:
   gungnir:
-    agent: assistant
     agents:
-    - assistant
+    - assistant-fast
+    - assistant-balanced
+    - assistant-advanced
+    router:
+      engine: decision
+      fallback: assistant-balanced
+      model: jev/typesafe/jev-1.16.0
     token: ${HUGINN_GUNGNIR_API_KEY}
   sleipnir_urd:
     agents:
-    - assistant
+    - assistant-fast
+    - assistant-balanced
+    - assistant-advanced
     messages:
       channel: assistant
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     token: ${HUGINN_SLEIPNIR_URD_API_KEY}
   sleipnir_verdandi:
     agents:
-    - coordinator
+    - coordinator-fast
+    - coordinator-balanced
+    - coordinator-advanced
     messages:
       channel: coordinator
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
@@ -291,7 +365,7 @@ channels:
     router:
       engine: decision
       fallback: advisor-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_ADVISOR_SECRET}
     token: ${TELEGRAM_ADVISOR_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -300,19 +374,25 @@ channels:
     - architect-fast
     - architect-balanced
     - architect-advanced
+    - architect-ultra
     kind: telegram
     router:
       engine: decision
       fallback: architect-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_ARCHITECT_SECRET}
     token: ${TELEGRAM_ARCHITECT_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   assistant:
-    agent: assistant
     agents:
-    - assistant
+    - assistant-fast
+    - assistant-balanced
+    - assistant-advanced
     kind: telegram
+    router:
+      engine: decision
+      fallback: assistant-balanced
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_ASSISTANT_SECRET}
     token: ${TELEGRAM_ASSISTANT_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -325,7 +405,7 @@ channels:
     router:
       engine: decision
       fallback: coach-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_COACH_SECRET}
     token: ${TELEGRAM_COACH_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -338,15 +418,20 @@ channels:
     router:
       engine: decision
       fallback: companion-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_COMPANION_SECRET}
     token: ${TELEGRAM_COMPANION_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   coordinator:
-    agent: coordinator
     agents:
-    - coordinator
+    - coordinator-fast
+    - coordinator-balanced
+    - coordinator-advanced
     kind: telegram
+    router:
+      engine: decision
+      fallback: coordinator-balanced
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_COORDINATOR_SECRET}
     token: ${TELEGRAM_COORDINATOR_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -355,11 +440,12 @@ channels:
     - counsel-fast
     - counsel-balanced
     - counsel-advanced
+    - counsel-ultra
     kind: telegram
     router:
       engine: decision
       fallback: counsel-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_COUNSEL_SECRET}
     token: ${TELEGRAM_COUNSEL_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -372,7 +458,7 @@ channels:
     router:
       engine: decision
       fallback: guide-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_GUIDE_SECRET}
     token: ${TELEGRAM_GUIDE_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -381,11 +467,12 @@ channels:
     - planner-fast
     - planner-balanced
     - planner-advanced
+    - planner-ultra
     kind: telegram
     router:
       engine: decision
       fallback: planner-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_PLANNER_SECRET}
     token: ${TELEGRAM_PLANNER_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -398,7 +485,7 @@ channels:
     router:
       engine: decision
       fallback: plotter-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_PLOTTER_SECRET}
     token: ${TELEGRAM_PLOTTER_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -411,7 +498,7 @@ channels:
     router:
       engine: decision
       fallback: researcher-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_RESEARCHER_SECRET}
     token: ${TELEGRAM_RESEARCHER_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -424,7 +511,7 @@ channels:
     router:
       engine: decision
       fallback: sentinel-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_SENTINEL_SECRET}
     token: ${TELEGRAM_SENTINEL_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
@@ -437,14 +524,14 @@ channels:
     router:
       engine: decision
       fallback: tutor-balanced
-      model: jev/typesafe/jev-1.13.0
+      model: jev/typesafe/jev-1.16.0
     secret_token: ${TELEGRAM_TUTOR_SECRET}
     token: ${TELEGRAM_TUTOR_TOKEN}
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
 
 defaults:
   max_completion_tokens: 32768
-  model: bifrost/gemini/gemini-4-hydrogen
+  model: bifrost/openai/gpt-6-luna
 
 hooks:
   advisor-session-context:
@@ -561,8 +648,6 @@ presets:
     vars:
       agent: ${MUNINN_ARCHITECT_SCOPE_AGENT}
   assistant:
-    description: |-
-      Organizes errands, notes, schedules, and cross-tool workflows on the urd runner.
     extends:
     - base
     hooks:
@@ -579,11 +664,6 @@ presets:
     - name: assistant_runs
     - name: present_options
     - name: ask_user
-    turn_timeout: 1800
-    use:
-    - urd/codex/main
-    - urd/claude/main
-    - urd/agy/main
     vars:
       agent: ${MUNINN_ASSISTANT_SCOPE_AGENT}
   base:
@@ -633,16 +713,10 @@ presets:
     vars:
       agent: ${MUNINN_COMPANION_SCOPE_AGENT}
   coordinator:
-    description: |-
-      Coordinates work tasks, dependencies, follow-ups, and project communication on the verdandi runner.
     extends:
     - base
     hooks:
     - advisor-session-context
-    turn_timeout: 1800
-    use:
-    - verdandi/claude/main
-    - verdandi/claude/reviewer
     vars:
       agent: ${MUNINN_COORDINATOR_SCOPE_AGENT}
   counsel:
@@ -706,12 +780,13 @@ providers:
     models:
       anthropic/claude-fable-5-2: {}
       anthropic/claude-haiku-5-5: {}
-      anthropic/claude-opus-5-5: {}
-      anthropic/claude-sonnet-5-5: {}
+      anthropic/claude-opus-5-6: {}
+      anthropic/claude-sonnet-5-6: {}
       gemini/gemini-4-argon: {}
       gemini/gemini-4-carbon: {}
       gemini/gemini-4-hydrogen: {}
       gemini/gemini-4-neon: {}
+      gemini/gemini-helium: {}
       gemini/gemma-4-26b-a4b-it:
         vision: true
       openai/gpt-6-luna:
@@ -726,25 +801,12 @@ providers:
       openai/gpt-6.3-astra:
         documents: true
         vision: true
-      openrouter/deepseek/deepseek-v4.1-flash:
-        vision: true
-      openrouter/moonshotai/kimi-k3.1-pro:
-        vision: true
-      openrouter/nvidia/nemotron-3-ultra-550b-a55b: {}
-      openrouter/nvidia/nemotron-3.5-super-vl:
-        vision: true
-      openrouter/tencent/hy4: {}
-      openrouter/xiaomi/mimo-v2.6-flash:
-        vision: true
-      openrouter/xiaomi/mimo-v2.6-pro:
-        vision: true
-      openrouter/z-ai/glm-5.4: {}
   jev:
     type: decision
     adapter: bifrost
     api_key: ${BIFROST_API_KEY}
     models:
-    - typesafe/jev-1.13.0
+    - typesafe/jev-1.16.0
     timeout: 3s
     url: http://bifrost.default.svc.cluster.local:8080/v1/decisions
 
@@ -771,7 +833,7 @@ tools:
     description: |-
       Draw an image the user asked for; it is sent to them directly.
     kind: images
-    model: bifrost/openai/gpt-image-2.5-sunburst
+    model: bifrost/openai/gpt-image-2.6-sunburst
   narrator:
     description: |-
       Read a short answer aloud as a voice message.
@@ -794,14 +856,14 @@ transcription:
 
 triggers:
   sleipnir_urd:
-    agent: assistant
+    agent: assistant-balanced
     as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
     channel: assistant
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     kind: generic
     token: ${HUGINN_SLEIPNIR_URD_TRIGGER_TOKEN}
   sleipnir_verdandi:
-    agent: coordinator
+    agent: coordinator-balanced
     as_handle: ${HUGINN_SLEIPNIR_TRIGGER_HANDLE}
     channel: coordinator
     chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
