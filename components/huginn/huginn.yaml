@@ -20,6 +20,13 @@ agents:
     - advisor
     use:
     - bifrost/anthropic/claude-haiku-5-5
+  architect-ultra:
+    description: |-
+      Resolves the hardest system-wide designs, high-stakes irreversible migrations, and long-horizon architecture that advanced analysis leaves open.
+    extends:
+    - architect
+    use:
+    - bifrost/anthropic/claude-fable-5-2
   architect-advanced:
     description: |-
       Handles distributed architecture, migrations, failure and threat models, complex tradeoffs, and architecture decisions.
@@ -41,13 +48,6 @@ agents:
     - architect
     use:
     - bifrost/anthropic/claude-haiku-5-5
-  architect-ultra:
-    description: |-
-      Resolves the hardest system-wide designs, high-stakes irreversible migrations, and long-horizon architecture that advanced analysis leaves open.
-    extends:
-    - architect
-    use:
-    - bifrost/anthropic/claude-fable-5-2
   assistant-advanced:
     description: |-
       Coordinates complex cross-tool workflows, recurring processes, and large or ambiguous data transformations.
@@ -132,6 +132,13 @@ agents:
     - coordinator
     use:
     - bifrost/openai/gpt-6-luna
+  counsel-ultra:
+    description: |-
+      Resolves the hardest multi-document legal analysis, high-stakes disputes, and conflicting obligations that advanced review leaves open.
+    extends:
+    - counsel
+    use:
+    - bifrost/openai/gpt-6.3-astra
   counsel-advanced:
     description: |-
       Analyzes conflicting clauses, edge-case risks, nuanced implications, and questions for legal negotiation.
@@ -153,13 +160,6 @@ agents:
     - counsel
     use:
     - bifrost/openai/gpt-6-luna
-  counsel-ultra:
-    description: |-
-      Resolves the hardest multi-document legal analysis, high-stakes disputes, and conflicting obligations that advanced review leaves open.
-    extends:
-    - counsel
-    use:
-    - bifrost/openai/gpt-6.3-astra
   default:
     commands:
       source: default
@@ -197,6 +197,13 @@ agents:
     - guide
     use:
     - bifrost/gemini/gemini-helium
+  planner-ultra:
+    description: |-
+      Resolves the hardest whole-game designs, deeply coupled systems, and long-horizon production plans that advanced planning leaves open.
+    extends:
+    - planner
+    use:
+    - bifrost/anthropic/claude-fable-5-2
   planner-advanced:
     description: |-
       Handles interconnected game systems, balance and simulation, creative constraints, and large project dependencies.
@@ -218,13 +225,6 @@ agents:
     - planner
     use:
     - bifrost/anthropic/claude-haiku-5-5
-  planner-ultra:
-    description: |-
-      Resolves the hardest whole-game designs, deeply coupled systems, and long-horizon production plans that advanced planning leaves open.
-    extends:
-    - planner
-    use:
-    - bifrost/anthropic/claude-fable-5-2
   plotter-advanced:
     description: |-
       Designs multi-thread narratives, world bibles, long-form continuity, and full structural revisions.
@@ -313,9 +313,9 @@ agents:
 api_keys:
   gungnir:
     agents:
-    - assistant-fast
-    - assistant-balanced
     - assistant-advanced
+    - assistant-balanced
+    - assistant-fast
     router:
       engine: decision
       fallback: assistant-balanced
@@ -323,18 +323,18 @@ api_keys:
     token: ${HUGINN_GUNGNIR_API_KEY}
   sleipnir_urd:
     agents:
-    - assistant-fast
-    - assistant-balanced
     - assistant-advanced
+    - assistant-balanced
+    - assistant-fast
     messages:
       channel: assistant
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
     token: ${HUGINN_SLEIPNIR_URD_API_KEY}
   sleipnir_verdandi:
     agents:
-    - coordinator-fast
-    - coordinator-balanced
     - coordinator-advanced
+    - coordinator-balanced
+    - coordinator-fast
     messages:
       channel: coordinator
       chat: ${HUGINN_SLEIPNIR_TRIGGER_CHAT}
@@ -358,9 +358,9 @@ assets:
 channels:
   advisor:
     agents:
-    - advisor-fast
-    - advisor-balanced
     - advisor-advanced
+    - advisor-balanced
+    - advisor-fast
     kind: telegram
     router:
       engine: decision
@@ -371,10 +371,10 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   architect:
     agents:
-    - architect-fast
-    - architect-balanced
-    - architect-advanced
     - architect-ultra
+    - architect-advanced
+    - architect-balanced
+    - architect-fast
     kind: telegram
     router:
       engine: decision
@@ -385,9 +385,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   assistant:
     agents:
-    - assistant-fast
-    - assistant-balanced
     - assistant-advanced
+    - assistant-balanced
+    - assistant-fast
     kind: telegram
     router:
       engine: decision
@@ -398,9 +398,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   coach:
     agents:
-    - coach-fast
-    - coach-balanced
     - coach-advanced
+    - coach-balanced
+    - coach-fast
     kind: telegram
     router:
       engine: decision
@@ -411,9 +411,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   companion:
     agents:
-    - companion-fast
-    - companion-balanced
     - companion-advanced
+    - companion-balanced
+    - companion-fast
     kind: telegram
     router:
       engine: decision
@@ -424,9 +424,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   coordinator:
     agents:
-    - coordinator-fast
-    - coordinator-balanced
     - coordinator-advanced
+    - coordinator-balanced
+    - coordinator-fast
     kind: telegram
     router:
       engine: decision
@@ -437,10 +437,10 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   counsel:
     agents:
-    - counsel-fast
-    - counsel-balanced
-    - counsel-advanced
     - counsel-ultra
+    - counsel-advanced
+    - counsel-balanced
+    - counsel-fast
     kind: telegram
     router:
       engine: decision
@@ -451,9 +451,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   guide:
     agents:
-    - guide-fast
-    - guide-balanced
     - guide-advanced
+    - guide-balanced
+    - guide-fast
     kind: telegram
     router:
       engine: decision
@@ -464,10 +464,10 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   planner:
     agents:
-    - planner-fast
-    - planner-balanced
-    - planner-advanced
     - planner-ultra
+    - planner-advanced
+    - planner-balanced
+    - planner-fast
     kind: telegram
     router:
       engine: decision
@@ -478,9 +478,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   plotter:
     agents:
-    - plotter-fast
-    - plotter-balanced
     - plotter-advanced
+    - plotter-balanced
+    - plotter-fast
     kind: telegram
     router:
       engine: decision
@@ -491,9 +491,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   researcher:
     agents:
-    - researcher-fast
-    - researcher-balanced
     - researcher-advanced
+    - researcher-balanced
+    - researcher-fast
     kind: telegram
     router:
       engine: decision
@@ -504,9 +504,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   sentinel:
     agents:
-    - sentinel-fast
-    - sentinel-balanced
     - sentinel-advanced
+    - sentinel-balanced
+    - sentinel-fast
     kind: telegram
     router:
       engine: decision
@@ -517,9 +517,9 @@ channels:
     webhook_base_url: ${HUGINN_WEBHOOK_BASE_URL}/huginn
   tutor:
     agents:
-    - tutor-fast
-    - tutor-balanced
     - tutor-advanced
+    - tutor-balanced
+    - tutor-fast
     kind: telegram
     router:
       engine: decision
@@ -782,7 +782,6 @@ providers:
       anthropic/claude-haiku-5-5: {}
       anthropic/claude-opus-5-6: {}
       anthropic/claude-sonnet-5-6: {}
-      gemini/gemini-4-argon: {}
       gemini/gemini-4-carbon: {}
       gemini/gemini-4-hydrogen: {}
       gemini/gemini-4-neon: {}
