@@ -836,6 +836,8 @@ tools:
   narrator:
     description: |-
       Read a short answer aloud as a voice message.
+      The voice misreads digits and symbols, so write every number, percentage, time, date, price, unit and version in `text` as the words to be spoken, in the language of the sentence.
+      Chinese: 99.9% → 百分之九十九點九, 3:30 → 三點半, 12/26 → 十二月二十六日, 1,280 元 → 一千兩百八十元, $20 → 二十美元, -5 度 → 零下五度. English: 25% → twenty-five percent.
     kind: speech
     model: bifrost/openai/gpt-realtime-2.1-mini
     transport: realtime
