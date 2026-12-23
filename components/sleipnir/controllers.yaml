@@ -414,7 +414,7 @@ spec:
           limits:
             cpu: 4000m
             ephemeral-storage: 4Gi
-            memory: 8Gi
+            memory: 32Gi
           requests:
             cpu: 100m
             ephemeral-storage: 256Mi
@@ -771,7 +771,7 @@ spec:
           limits:
             cpu: 4000m
             ephemeral-storage: 4Gi
-            memory: 8Gi
+            memory: 32Gi
           requests:
             cpu: 100m
             ephemeral-storage: 256Mi
@@ -1128,7 +1128,7 @@ spec:
           limits:
             cpu: 4000m
             ephemeral-storage: 4Gi
-            memory: 8Gi
+            memory: 32Gi
           requests:
             cpu: 100m
             ephemeral-storage: 256Mi
@@ -1485,7 +1485,7 @@ spec:
           limits:
             cpu: 4000m
             ephemeral-storage: 4Gi
-            memory: 8Gi
+            memory: 32Gi
           requests:
             cpu: 100m
             ephemeral-storage: 256Mi
