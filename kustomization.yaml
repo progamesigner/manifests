@@ -34,10 +34,10 @@ images:
   newTag: 0.15.0
 - name: muninn/muninn-api
   newName: ghcr.io/progamesigner/muninn-api
-  newTag: 1.10.3
+  newTag: 1.10.4
 - name: muninn/muninn-search
   newName: ghcr.io/progamesigner/muninn-search
-  newTag: 1.10.3
+  newTag: 1.10.4
 - name: muninn/muninn-vault
   newName: ghcr.io/progamesigner/muninn-vault
   newTag: 1.10.4
