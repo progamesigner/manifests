@@ -335,6 +335,7 @@ spec:
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
       serviceAccountName: default
+      terminationGracePeriodSeconds: 120
       volumes:
       - name: conf
         persistentVolumeClaim:
