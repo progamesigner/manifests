@@ -716,6 +716,8 @@ presets:
     - tasks
     - reply_segment
     - react
+    - present_options
+    - ask_user
   coach:
     extends:
     - base
