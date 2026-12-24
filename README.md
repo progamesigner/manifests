@@ -20,8 +20,9 @@ Each directory under a tree is a kustomize
 [component](https://kubectl.docs.kubernetes.io/guides/config_management/components/).
 Files are named after what they hold: `controllers.yaml` has the Deployments,
 StatefulSets and DaemonSets, `storages.yaml` the volume claims, `rbac.yaml` the
-accounts and roles, and `policies.yaml` the disruption budgets. Configuration
-files sit next to them and become ConfigMaps through `configMapGenerator`.
+accounts and roles, and `policies.yaml` the disruption budgets and network
+policies. Configuration files sit next to them and become ConfigMaps through
+`configMapGenerator`.
 
 Three things live outside the component directory, and you will miss them if
 you only read that directory:

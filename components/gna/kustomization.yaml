@@ -1,0 +1,12 @@
+---
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+- controllers.yaml
+- policies.yaml
+secretGenerator:
+- name: gna
+  envs:
+  - gna.env
+  literals:
+  - GNA_DATABASE_URL=postgresql://default:password@postgresql.default.svc.cluster.local:5432/gna

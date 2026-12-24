@@ -1,0 +1,60 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: gna
+    app.kubernetes.io/name: gna
+    app.kubernetes.io/part-of: components
+  name: gna
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: gna
+      app.kubernetes.io/name: gna
+      app.kubernetes.io/part-of: components
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: gna
+        app.kubernetes.io/name: gna
+        app.kubernetes.io/part-of: components
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: gna
+        image: gna/gna:latest
+        args:
+        - serve
+        env:
+        - name: GNA_DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: gna
+              key: GNA_DATABASE_URL
+        - name: GNA_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gna
+              key: GNA_SECRET_KEY
+        resources:
+          limits:
+            cpu: 300m
+            memory: 256Mi
+          requests:
+            cpu: 20m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 65532
+          runAsNonRoot: true
+          runAsUser: 65532
+      enableServiceLinks: false
+      serviceAccountName: default
