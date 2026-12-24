@@ -50,7 +50,7 @@ spec:
         - --health-probe-bind-address=:8081
         - --leader-election
         - --metrics-bind-address=:8080
-        - --provider-ip-prefixes=192.168.0.0/16
+        - --provider-ip-prefixes=192.168.0.0/16,100.67.224.114/32,100.106.66.85/32
         - --provider-regex=^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
         ports:
         - name: metrics
