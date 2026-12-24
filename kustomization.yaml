@@ -22,10 +22,10 @@ images:
   newTag: 29.8.1-dind
 - name: gloomhaven/client
   newName: gloomhavensecretariat/ghs
-  newTag: v0.171.2
+  newTag: v1.7.4
 - name: gloomhaven/server
   newName: gloomhavensecretariat/ghs-server-postgresql
-  newTag: v0.171.0
+  newTag: v1.7.4
 - name: gna/gna
   newName: ghcr.io/progamesigner/gna
   newTag: 0.2.0
