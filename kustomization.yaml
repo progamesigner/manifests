@@ -37,13 +37,13 @@ images:
   newTag: 0.18.4
 - name: muninn/muninn-api
   newName: ghcr.io/progamesigner/muninn-api
-  newTag: 1.10.10
+  newTag: 1.10.11
 - name: muninn/muninn-search
   newName: ghcr.io/progamesigner/muninn-search
-  newTag: 1.10.10
+  newTag: 1.10.11
 - name: muninn/muninn-vault
   newName: ghcr.io/progamesigner/muninn-vault
-  newTag: 1.10.10
+  newTag: 1.10.11
 - name: network/cloudflare-warp
   newName: caomingjun/warp
   newTag: 2026.9.3927.0-2.12.0
