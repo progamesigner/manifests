@@ -103,6 +103,9 @@ spec:
           mountPath: /opt/adguardhome/work
           subPath: work
       enableServiceLinks: false
+      securityContext:
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
       serviceAccountName: default
       volumes:
       - name: cert
