@@ -160,7 +160,7 @@ spec:
         image: prepull/kafka:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -178,7 +178,7 @@ spec:
         image: prepull/mongo-6:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -196,7 +196,7 @@ spec:
         image: prepull/mongo-7:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -214,7 +214,7 @@ spec:
         image: prepull/postgres-15:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -232,7 +232,7 @@ spec:
         image: prepull/postgres-16:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -250,7 +250,7 @@ spec:
         image: prepull/postgres-19:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -268,7 +268,7 @@ spec:
         image: prepull/redis:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -286,7 +286,7 @@ spec:
         image: mitmproxy/mitmproxy:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -304,7 +304,7 @@ spec:
         image: prepull/opensearch:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -322,7 +322,7 @@ spec:
         image: prepull/redis-stack-server:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -340,7 +340,7 @@ spec:
         image: sleipnir/sleipnir:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -358,7 +358,7 @@ spec:
         image: prepull/valkey:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
@@ -376,7 +376,7 @@ spec:
         image: prepull/google-cloud-cli:latest
         command:
         - sleep
-        - '2147483647'
+        - infinity
         resources:
           limits:
             cpu: 10m
