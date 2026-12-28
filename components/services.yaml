@@ -52,21 +52,6 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: bifrost
-spec:
-  ports:
-  - name: http
-    port: 8080
-    protocol: TCP
-    targetPort: http
-  selector:
-    app.kubernetes.io/component: bifrost
-    app.kubernetes.io/name: bifrost
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
   name: clamav
 spec:
   ports:
@@ -137,73 +122,6 @@ spec:
   selector:
     app.kubernetes.io/component: home-assistant
     app.kubernetes.io/name: home-assistant
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: huginn
-spec:
-  ports:
-  - name: http
-    port: 8000
-    protocol: TCP
-    targetPort: http
-  selector:
-    app.kubernetes.io/component: huginn
-    app.kubernetes.io/name: huginn
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: muninn
-spec:
-  ports:
-  - name: mcp
-    port: 8000
-    protocol: TCP
-    targetPort: mcp
-  selector:
-    app.kubernetes.io/component: muninn-api
-    app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: muninn-search
-spec:
-  clusterIP: None
-  publishNotReadyAddresses: true
-  ports:
-  - name: grpc
-    port: 8443
-    protocol: TCP
-    targetPort: grpc
-  selector:
-    app.kubernetes.io/component: muninn-search
-    app.kubernetes.io/name: muninn-search
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: muninn-vault
-spec:
-  publishNotReadyAddresses: true
-  ports:
-  - name: grpc
-    port: 8443
-    protocol: TCP
-    targetPort: grpc
-  - name: webdav
-    port: 8080
-    protocol: TCP
-    targetPort: webdav
-  selector:
-    app.kubernetes.io/component: muninn-vault
-    app.kubernetes.io/name: muninn
     app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
@@ -466,21 +384,6 @@ spec:
   selector:
     app.kubernetes.io/component: searxng
     app.kubernetes.io/name: searxng
-    app.kubernetes.io/part-of: components
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: sleipnir
-spec:
-  ports:
-  - name: moshi
-    port: 24544
-    protocol: TCP
-    targetPort: moshi
-  selector:
-    app.kubernetes.io/component: sleipnir
-    app.kubernetes.io/name: sleipnir
     app.kubernetes.io/part-of: components
 ---
 apiVersion: v1

@@ -147,6 +147,7 @@ patches:
     spec:
       replicas: 0
 resources:
+- agents
 - components
 - kubernetes
 - services

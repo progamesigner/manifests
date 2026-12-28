@@ -28,31 +28,6 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
-    kubernetes.progamesigner.dev/hostname: ai
-    nginx.org/websocket-services: bifrost
-  name: bifrost
-spec:
-  ingressClassName: nginx-ingress
-  rules:
-  - host: ai.progamesigner.dev
-    http:
-      paths:
-      - backend:
-          service:
-            name: bifrost
-            port:
-              name: http
-        path: /
-        pathType: Prefix
-  tls:
-  - hosts:
-    - ai.progamesigner.dev
-    secretName: tls-dev-progamesigner
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  annotations:
     kubernetes.progamesigner.dev/hostname: dashboard
     nginx.org/websocket-services: dashboard
   name: dashboard
@@ -149,31 +124,6 @@ spec:
   tls:
   - hosts:
     - media.progamesigner.dev
-    secretName: tls-dev-progamesigner
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  annotations:
-    kubernetes.progamesigner.dev/hostname: memory
-    nginx.org/websocket-services: muninn
-  name: muninn
-spec:
-  ingressClassName: nginx-ingress
-  rules:
-  - host: memory.progamesigner.dev
-    http:
-      paths:
-      - backend:
-          service:
-            name: muninn
-            port:
-              name: mcp
-        path: /
-        pathType: Prefix
-  tls:
-  - hosts:
-    - memory.progamesigner.dev
     secretName: tls-dev-progamesigner
 ---
 apiVersion: networking.k8s.io/v1
@@ -296,33 +246,6 @@ spec:
   tls:
   - hosts:
     - searxng.progamesigner.dev
-    secretName: tls-dev-progamesigner
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  annotations:
-    kubernetes.progamesigner.dev/hostname: code
-    nginx.org/proxy-read-timeout: 24h
-    nginx.org/proxy-send-timeout: 24h
-    nginx.org/websocket-services: sleipnir
-  name: sleipnir
-spec:
-  ingressClassName: nginx-ingress
-  rules:
-  - host: code.progamesigner.dev
-    http:
-      paths:
-      - backend:
-          service:
-            name: sleipnir
-            port:
-              name: moshi
-        path: /
-        pathType: Prefix
-  tls:
-  - hosts:
-    - code.progamesigner.dev
     secretName: tls-dev-progamesigner
 ---
 apiVersion: networking.k8s.io/v1

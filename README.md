@@ -8,13 +8,14 @@ cluster.
 
 ## How it is organized
 
-The root `kustomization.yaml` builds three trees:
+The root `kustomization.yaml` builds four trees:
 
 | Tree | Namespace | What is in it |
 |---|---|---|
 | `kubernetes/` | `kube-system` | What the cluster itself needs: networking, DNS, storage drivers, certificates, ingress |
 | `services/` | `default` | Databases and other services that several applications share |
-| `components/` | `default` | The applications |
+| `components/` | `default` | Ready-made applications |
+| `agents/` | `default` | The services the owner of the cluster wrote, together called Odin, and Bifrost, the gateway to the language models |
 
 Each directory under a tree is a kustomize
 [component](https://kubectl.docs.kubernetes.io/guides/config_management/components/).
@@ -31,11 +32,16 @@ you only read that directory:
   `ingresses.yaml` and `certificates.yaml` at the top of the tree.
 - Image versions. A manifest names an image by a placeholder such as
   `apprise/apprise:latest`, and an `images` entry in a `kustomization.yaml`
-  replaces it with the real name and a fixed tag. The entries for `components/`
-  are in the root file, those for `services/` in `services/kustomization.yaml`,
-  and those for `kubernetes/` in each component.
+  replaces it with the real name and a fixed tag. The entries for `agents/`
+  and `components/` are in the root file, those for `services/` in
+  `services/kustomization.yaml`, and those for `kubernetes/` in each component.
 - Addresses, replica counts and other values that belong to this one cluster are
   patches in the tree's `kustomization.yaml`.
+
+The workloads in `agents/` came from `components/` and still carry the label
+`app.kubernetes.io/part-of: components`, because Kubernetes does not let you
+change the selector of an existing workload. Their Ingresses use a TLS Secret
+that `components/certificates.yaml` requests.
 
 ## Render one component
 
