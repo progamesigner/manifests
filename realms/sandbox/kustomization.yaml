@@ -67,6 +67,7 @@ resources:
 - certificates.yaml
 - configs.yaml
 - controllers.yaml
+- gleipnir-admission.yaml
 - namespaces.yaml
 - policies.yaml
 - quotas.yaml

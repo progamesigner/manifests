@@ -1,0 +1,374 @@
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: gleipnir-run-jobs
+spec:
+  failurePolicy: Fail
+  matchConditions:
+  - name: new-control-identity
+    expression: request.userInfo.username == 'system:serviceaccount:default:gleipnir-control'
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - batch
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - jobs
+  paramKind:
+    apiVersion: v1
+    kind: ConfigMap
+  validations:
+  - expression: >-
+      variables.obj.metadata.name.matches('^gpr-[0-9a-f]{48}$') && size(variables.obj.metadata.ownerReferences)
+      == 1 && variables.obj.metadata.ownerReferences.all(o, o.apiVersion == 'v1' && o.kind == 'ConfigMap' && o.name
+      == variables.obj.metadata.name && size(o.uid) > 0 && o.controller)
+    message: Job is named and owned by its run receipt
+  - expression: >-
+      request.operation == 'DELETE' || (variables.obj.spec.parallelism == 1 && variables.obj.spec.completions
+      == 1 && variables.obj.spec.backoffLimit == 0 && variables.obj.spec.podReplacementPolicy == 'Failed' && variables.obj.spec.ttlSecondsAfterFinished
+      == 300 && variables.obj.spec.activeDeadlineSeconds == variables.pod.activeDeadlineSeconds && (!has(variables.obj.spec.suspend)
+      || !variables.obj.spec.suspend) && !has(variables.obj.spec.podFailurePolicy) && !has(variables.obj.spec.successPolicy)
+      && (!has(variables.obj.spec.completionMode) || variables.obj.spec.completionMode == 'NonIndexed') && (!has(variables.obj.spec.managedBy)
+      || variables.obj.spec.managedBy == 'kubernetes.io/job-controller'))
+    message: one non-retrying bounded Job with fixed TTL
+  - expression: >-
+      request.operation == 'DELETE' || (variables.obj.metadata.labels['gleipnir.progamesigner.dev/execution']
+      == variables.obj.metadata.name && variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by']
+      == 'gleipnir' && !('gleipnir.progamesigner.dev/run' in variables.obj.metadata.labels) && !('gleipnir.progamesigner.dev/lane'
+      in variables.obj.metadata.labels))
+    message: Job execution labels match the run
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.pod.runtimeClassName) && variables.pod.runtimeClassName
+      == 'gvisor' && variables.pod.serviceAccountName == 'gleipnir-run' && has(variables.pod.automountServiceAccountToken)
+      && !variables.pod.automountServiceAccountToken && variables.pod.restartPolicy == 'Never' && has(variables.pod.enableServiceLinks)
+      && !variables.pod.enableServiceLinks)
+    message: run isolation and account are fixed
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.pod.activeDeadlineSeconds) && variables.pod.activeDeadlineSeconds
+      >= 1 && variables.pod.activeDeadlineSeconds <= 300 && variables.pod.terminationGracePeriodSeconds == 5)
+    message: Pod deadline is at most 300 seconds
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.pod.affinity) &&
+      has(variables.pod.affinity.nodeAffinity) &&
+      has(variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution) &&
+      size(variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms)
+      > 0 &&
+      variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms.all(t,
+      has(t.matchExpressions) && t.matchExpressions.exists(e, e.key ==
+      'workload.kubernetes.progamesigner.dev/kvm' && e.operator == 'Exists')))
+    message: every required node-affinity term must require the KVM label
+  - expression: >-
+      request.operation == 'DELETE' || ((!has(variables.pod.hostNetwork) || !variables.pod.hostNetwork) && (!has(variables.pod.hostPID)
+      || !variables.pod.hostPID) && (!has(variables.pod.hostIPC) || !variables.pod.hostIPC) && (!has(variables.pod.shareProcessNamespace)
+      || !variables.pod.shareProcessNamespace))
+    message: no host namespaces or shared processes
+  - expression: >-
+      request.operation == 'DELETE' || ((!has(variables.pod.initContainers) || size(variables.pod.initContainers)
+      == 0) && (!has(variables.pod.ephemeralContainers) || size(variables.pod.ephemeralContainers) == 0) && (!has(variables.pod.imagePullSecrets)
+      || size(variables.pod.imagePullSecrets) == 0) && (!has(variables.pod.resourceClaims) || size(variables.pod.resourceClaims)
+      == 0) && (!has(variables.pod.schedulingGates) || size(variables.pod.schedulingGates) == 0))
+    message: no extra containers, image credentials or resource claims
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.pod.securityContext) && variables.pod.securityContext.runAsNonRoot
+      && variables.pod.securityContext.runAsUser == 1000 && variables.pod.securityContext.runAsGroup == 1000 &&
+      variables.pod.securityContext.fsGroup == 1000 && variables.pod.securityContext.seccompProfile.type == 'RuntimeDefault'
+      && (!has(variables.pod.securityContext.sysctls) || size(variables.pod.securityContext.sysctls) == 0) &&
+      !has(variables.pod.securityContext.seLinuxOptions))
+    message: fixed nonroot sandbox identity and seccomp
+  - expression: >-
+      request.operation == 'DELETE' || (size(variables.pod.containers) == 1 && variables.pod.containers.all(c,
+      c.name == 'worker' && c.image == params.data['runtime-image'] && c.workingDir == '/workspace' && has(c.command)
+      && size(c.command) >= 1 && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) && (!has(c.args)
+      || size(c.args) == 0)))
+    message: exactly one worker using the configured runtime image
+  - expression: >-
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      && !c.securityContext.allowPrivilegeEscalation && c.securityContext.readOnlyRootFilesystem && (!has(c.securityContext.privileged)
+      || !c.securityContext.privileged) && c.securityContext.capabilities.drop == ['ALL'] && (!has(c.securityContext.capabilities.add)
+      || size(c.securityContext.capabilities.add) == 0) && (!has(c.securityContext.runAsUser) || c.securityContext.runAsUser
+      == 1000) && (!has(c.securityContext.runAsGroup) || c.securityContext.runAsGroup == 1000) && (!has(c.securityContext.runAsNonRoot)
+      || c.securityContext.runAsNonRoot) && (!has(c.securityContext.seccompProfile) || c.securityContext.seccompProfile.type
+      == 'RuntimeDefault') && !has(c.securityContext.procMount) && !has(c.securityContext.seLinuxOptions)))
+    message: no privilege, capabilities or security overrides
+  - expression: >-
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, (!has(c.envFrom) || size(c.envFrom) ==
+      0) && has(c.env) && size(c.env) == 2 && c.env.all(e, !has(e.valueFrom) && ((e.name == 'HOME' && e.value
+      == '/workspace') || (e.name == 'TMPDIR' && e.value == '/tmp'))) && (!has(c.ports) || size(c.ports) == 0)
+      && !has(c.lifecycle)))
+    message: fixed environment with no external references or ports
+  - expression: >-
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.resources) && has(c.resources.limits)
+      && has(c.resources.requests) && ['cpu', 'memory', 'ephemeral-storage'].all(k, k in c.resources.limits &&
+      k in c.resources.requests) && size(c.resources.limits) == 3 && size(c.resources.requests) == 3 && quantity(c.resources.limits['cpu']).compareTo(quantity('1000m'))
+      == 0 && quantity(c.resources.limits['memory']).compareTo(quantity('1Gi')) == 0 && quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('1Gi'))
+      == 0 && quantity(c.resources.requests['cpu']).compareTo(quantity('100m')) == 0 && quantity(c.resources.requests['memory']).compareTo(quantity('128Mi'))
+      == 0 && quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0))
+    message: fixed resource requests and limits
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.pod.volumes) && size(variables.pod.volumes) == 3 && variables.pod.volumes.all(v,
+      (v.name == 'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('768Mi'))
+      == 0 && (!has(v.emptyDir.medium) || v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) &&
+      has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('128Mi')) == 0 && (!has(v.emptyDir.medium)
+      || v.emptyDir.medium == '')) || (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode ==
+      288 && size(v.projected.sources) == 1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
+      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 && v.projected.sources[0].serviceAccountToken.path
+      == 'token')))
+    message: only bounded emptyDirs and the single audience-bound token projection
+  - expression: >-
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m,
+      !has(m.subPath) && !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath
+      == '/workspace') || (m.name == 'tmp' && m.mountPath == '/tmp') || (m.name == 'run-token' && m.mountPath
+      == '/var/run/gleipnir' && m.readOnly))) && (!has(c.volumeDevices) || size(c.volumeDevices) == 0)))
+    message: only the three fixed mounts
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.meta.labels) && variables.meta.labels['gleipnir.progamesigner.dev/managed-by']
+      == 'gleipnir' && variables.meta.labels['gleipnir.progamesigner.dev/execution'] == variables.runID && !('gleipnir.progamesigner.dev/run'
+      in variables.meta.labels) && !('gleipnir.progamesigner.dev/lane' in variables.meta.labels))
+    message: execution label must not inherit legacy egress permissions
+  variables:
+  - name: obj
+    expression: 'request.operation == ''DELETE'' ? oldObject : object'
+  - name: pod
+    expression: variables.obj.spec.template.spec
+  - name: meta
+    expression: variables.obj.spec.template.metadata
+  - name: runID
+    expression: variables.obj.metadata.name
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: gleipnir-run-jobs
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: lyngvi
+  paramRef:
+    name: gleipnir
+    namespace: lyngvi
+    parameterNotFoundAction: Deny
+  policyName: gleipnir-run-jobs
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: gleipnir-run-pods
+spec:
+  failurePolicy: Fail
+  matchConditions:
+  - name: run-account
+    expression: has(object.spec.serviceAccountName) && object.spec.serviceAccountName == 'gleipnir-run'
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+      - pods/ephemeralcontainers
+  validations:
+  - expression: >-
+      size(object.metadata.ownerReferences) == 1 && object.metadata.ownerReferences.all(o, o.apiVersion == 'batch/v1'
+      && o.kind == 'Job' && o.controller && o.name.matches('^gpr-[0-9a-f]{48}$') && size(o.uid) > 0)
+    message: run Pod is owned by one Job
+  - expression: >-
+      has(variables.pod.runtimeClassName) && variables.pod.runtimeClassName == 'gvisor' && variables.pod.serviceAccountName
+      == 'gleipnir-run' && has(variables.pod.automountServiceAccountToken) && !variables.pod.automountServiceAccountToken
+      && variables.pod.restartPolicy == 'Never' && has(variables.pod.enableServiceLinks) && !variables.pod.enableServiceLinks
+    message: run isolation and account are fixed
+  - expression: >-
+      has(variables.pod.activeDeadlineSeconds) && variables.pod.activeDeadlineSeconds >= 1 && variables.pod.activeDeadlineSeconds
+      <= 300 && variables.pod.terminationGracePeriodSeconds == 5
+    message: Pod deadline is at most 300 seconds
+  - expression: >-
+      has(variables.pod.affinity) && has(variables.pod.affinity.nodeAffinity) &&
+      has(variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution) &&
+      size(variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms)
+      > 0 &&
+      variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms.all(t,
+      has(t.matchExpressions) && t.matchExpressions.exists(e, e.key ==
+      'workload.kubernetes.progamesigner.dev/kvm' && e.operator == 'Exists'))
+    message: every required node-affinity term must require the KVM label
+  - expression: >-
+      (!has(variables.pod.hostNetwork) || !variables.pod.hostNetwork) && (!has(variables.pod.hostPID) || !variables.pod.hostPID)
+      && (!has(variables.pod.hostIPC) || !variables.pod.hostIPC) && (!has(variables.pod.shareProcessNamespace)
+      || !variables.pod.shareProcessNamespace)
+    message: no host namespaces or shared processes
+  - expression: >-
+      (!has(variables.pod.initContainers) || size(variables.pod.initContainers) == 0) && (!has(variables.pod.ephemeralContainers)
+      || size(variables.pod.ephemeralContainers) == 0) && (!has(variables.pod.imagePullSecrets) || size(variables.pod.imagePullSecrets)
+      == 0) && (!has(variables.pod.resourceClaims) || size(variables.pod.resourceClaims) == 0) && (!has(variables.pod.schedulingGates)
+      || size(variables.pod.schedulingGates) == 0)
+    message: no extra containers, image credentials or resource claims
+  - expression: >-
+      has(variables.pod.securityContext) && variables.pod.securityContext.runAsNonRoot && variables.pod.securityContext.runAsUser
+      == 1000 && variables.pod.securityContext.runAsGroup == 1000 && variables.pod.securityContext.fsGroup ==
+      1000 && variables.pod.securityContext.seccompProfile.type == 'RuntimeDefault' && (!has(variables.pod.securityContext.sysctls)
+      || size(variables.pod.securityContext.sysctls) == 0) && !has(variables.pod.securityContext.seLinuxOptions)
+    message: fixed nonroot sandbox identity and seccomp
+  - expression: >-
+      size(variables.pod.containers) == 1 && variables.pod.containers.all(c, c.name == 'worker' && size(c.image)
+      > 0 && !c.image.endsWith(':latest') && c.workingDir == '/workspace' && has(c.command) && size(c.command)
+      >= 1 && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) && (!has(c.args) || size(c.args) ==
+      0))
+    message: exactly one worker with a nonempty image that does not end in :latest
+  - expression: >-
+      variables.pod.containers.all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      && !c.securityContext.allowPrivilegeEscalation && c.securityContext.readOnlyRootFilesystem && (!has(c.securityContext.privileged)
+      || !c.securityContext.privileged) && c.securityContext.capabilities.drop == ['ALL'] && (!has(c.securityContext.capabilities.add)
+      || size(c.securityContext.capabilities.add) == 0) && (!has(c.securityContext.runAsUser) || c.securityContext.runAsUser
+      == 1000) && (!has(c.securityContext.runAsGroup) || c.securityContext.runAsGroup == 1000) && (!has(c.securityContext.runAsNonRoot)
+      || c.securityContext.runAsNonRoot) && (!has(c.securityContext.seccompProfile) || c.securityContext.seccompProfile.type
+      == 'RuntimeDefault') && !has(c.securityContext.procMount) && !has(c.securityContext.seLinuxOptions))
+    message: no privilege, capabilities or security overrides
+  - expression: >-
+      variables.pod.containers.all(c, (!has(c.envFrom) || size(c.envFrom) == 0) && has(c.env) && size(c.env) ==
+      2 && c.env.all(e, !has(e.valueFrom) && ((e.name == 'HOME' && e.value == '/workspace') || (e.name == 'TMPDIR'
+      && e.value == '/tmp'))) && (!has(c.ports) || size(c.ports) == 0) && !has(c.lifecycle))
+    message: fixed environment with no external references or ports
+  - expression: >-
+      variables.pod.containers.all(c, has(c.resources) && has(c.resources.limits) && has(c.resources.requests)
+      && ['cpu', 'memory', 'ephemeral-storage'].all(k, k in c.resources.limits && k in c.resources.requests) &&
+      size(c.resources.limits) == 3 && size(c.resources.requests) == 3 && quantity(c.resources.limits['cpu']).compareTo(quantity('1000m'))
+      == 0 && quantity(c.resources.limits['memory']).compareTo(quantity('1Gi')) == 0 && quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('1Gi'))
+      == 0 && quantity(c.resources.requests['cpu']).compareTo(quantity('100m')) == 0 && quantity(c.resources.requests['memory']).compareTo(quantity('128Mi'))
+      == 0 && quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0)
+    message: fixed resource requests and limits
+  - expression: >-
+      has(variables.pod.volumes) && size(variables.pod.volumes) == 3 && variables.pod.volumes.all(v, (v.name ==
+      'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('768Mi'))
+      == 0 && (!has(v.emptyDir.medium) || v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) &&
+      has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('128Mi')) == 0 && (!has(v.emptyDir.medium)
+      || v.emptyDir.medium == '')) || (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode ==
+      288 && size(v.projected.sources) == 1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
+      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 && v.projected.sources[0].serviceAccountToken.path
+      == 'token'))
+    message: only bounded emptyDirs and the single audience-bound token projection
+  - expression: >-
+      variables.pod.containers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m, !has(m.subPath) && !has(m.subPathExpr)
+      && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath == '/workspace') || (m.name == 'tmp'
+      && m.mountPath == '/tmp') || (m.name == 'run-token' && m.mountPath == '/var/run/gleipnir' && m.readOnly)))
+      && (!has(c.volumeDevices) || size(c.volumeDevices) == 0))
+    message: only the three fixed mounts
+  - expression: >-
+      has(variables.meta.labels) && variables.meta.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir'
+      && variables.meta.labels['gleipnir.progamesigner.dev/execution'] == variables.runID && !('gleipnir.progamesigner.dev/run'
+      in variables.meta.labels) && !('gleipnir.progamesigner.dev/lane' in variables.meta.labels)
+    message: execution label must not inherit legacy egress permissions
+  variables:
+  - name: pod
+    expression: object.spec
+  - name: meta
+    expression: object.metadata
+  - name: runID
+    expression: object.metadata.ownerReferences.filter(o, o.kind == 'Job' && o.controller)[0].name
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: gleipnir-run-pods
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: lyngvi
+  policyName: gleipnir-run-pods
+  validationActions:
+  - Deny
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: gleipnir-run-configmaps
+spec:
+  failurePolicy: Fail
+  matchConditions:
+  - name: new-control-identity
+    expression: request.userInfo.username == 'system:serviceaccount:default:gleipnir-control'
+  matchConstraints:
+    resourceRules:
+    - apiGroups:
+      - ''
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - configmaps
+  validations:
+  - expression: >-
+      variables.obj.metadata.name.matches('^gpr-[0-9a-f]{48}(-output)?$') && (!has(variables.obj.binaryData) ||
+      size(variables.obj.binaryData) == 0) && (!has(variables.obj.immutable) || !variables.obj.immutable)
+    message: control may only mutate structured gpr receipts and output
+  - expression: >-
+      request.operation == 'DELETE' || (has(variables.obj.data) && (variables.output ? (size(variables.obj.data)
+      >= 3 && size(variables.obj.data) <= 4 && variables.obj.data.all(k, k in ['log', 'truncated', 'job-uid',
+      'exit-code']) && ['log','truncated','job-uid'].all(k, k in variables.obj.data) && size(variables.obj.data['log'])
+      <= 65536 && variables.obj.data['truncated'] in ['true','false'] && size(variables.obj.data['job-uid']) >
+      0 && size(variables.obj.metadata.ownerReferences) == 1 && variables.obj.metadata.ownerReferences.all(o,
+      o.apiVersion == 'v1' && o.kind == 'ConfigMap' && variables.obj.metadata.name == o.name + '-output' && size(o.uid)
+      > 0 && o.controller) && variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir-output')
+      : (['owner', 'fingerprint', 'deadline', 'retain_until', 'state', 'job_uid', 'logs_truncated', 'output_available',
+      'cancel_requested', 'job_terminal_observed', 'output_pending', 'reason', 'output_reason'].all(k, k in variables.obj.data)
+      && variables.obj.data.all(k, k in ['owner', 'fingerprint', 'deadline', 'retain_until', 'state', 'job_uid',
+      'logs_truncated', 'output_available', 'cancel_requested', 'job_terminal_observed', 'output_pending', 'reason',
+      'output_reason', 'exit_code']) && size(variables.obj.data['owner']) > 0 && size(variables.obj.data['owner'])
+      <= 256 && variables.obj.data['fingerprint'].matches('^[0-9a-f]{64}$') && variables.obj.data['state'] in
+      ['Dispatching','Running','Cancelling','TimingOut','Succeeded','Failed','Cancelled','TimedOut','Unknown']
+      && ['logs_truncated','output_available','cancel_requested','job_terminal_observed','output_pending'].all(k,
+      variables.obj.data[k] in ['true','false']) && size(variables.obj.data['reason']) <= 128 && size(variables.obj.data['output_reason'])
+      <= 128 && size(variables.obj.data['job_uid']) <= 128 && variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by']
+      == 'gleipnir' && variables.obj.metadata.labels['gleipnir.progamesigner.dev/state'] == variables.obj.data['state']
+      && variables.obj.metadata.annotations['gleipnir.progamesigner.dev/retain-until'] == variables.obj.data['retain_until']
+      && variables.obj.metadata.annotations['gleipnir.progamesigner.dev/output-pending'] == variables.obj.data['output_pending']
+      && timestamp(variables.obj.data['retain_until']) > timestamp(variables.obj.data['deadline']))))
+    message: bounded named receipt fields, state hints and owned log artifacts
+  - expression: >-
+      request.operation == 'DELETE' || (variables.output || (request.operation != 'CREATE' || (variables.obj.data['state']
+      == 'Dispatching' && variables.obj.data['job_uid'] == '' && variables.obj.data['output_pending'] == 'false'
+      && variables.obj.data['cancel_requested'] == 'false' && timestamp(variables.obj.data['retain_until']) <=
+      timestamp(variables.obj.data['deadline']) + duration('86580s'))))
+    message: new receipts start unexecuted with bounded retention relative to deadline
+  - expression: >-
+      request.operation == 'DELETE' || (request.operation != 'UPDATE' || (variables.output ? variables.obj.data
+      == oldObject.data && variables.obj.metadata.ownerReferences == oldObject.metadata.ownerReferences : ['owner','fingerprint','deadline','retain_until'].all(k,
+      variables.obj.data[k] == oldObject.data[k])))
+    message: ownership, payload, deadline, retention and artifacts are immutable
+  - expression: >-
+      request.operation == 'DELETE' || variables.output || (variables.obj.data['job_terminal_observed'] == 'true'
+      && variables.obj.data['job_uid'] != '' ? variables.obj.metadata.annotations['gleipnir.progamesigner.dev/terminal-job-uid']
+      == variables.obj.data['job_uid'] : !('gleipnir.progamesigner.dev/terminal-job-uid' in variables.obj.metadata.annotations))
+    message: terminal Job hint matches the structured receipt
+  variables:
+  - name: obj
+    expression: 'request.operation == ''DELETE'' ? oldObject : object'
+  - name: output
+    expression: variables.obj.metadata.name.endsWith('-output')
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: gleipnir-run-configmaps
+spec:
+  matchResources:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: lyngvi
+  policyName: gleipnir-run-configmaps
+  validationActions:
+  - Deny
