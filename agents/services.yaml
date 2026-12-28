@@ -90,17 +90,3 @@ spec:
   selector:
     app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: sleipnir
-spec:
-  ports:
-  - name: moshi
-    port: 24544
-    protocol: TCP
-    targetPort: moshi
-  selector:
-    app.kubernetes.io/component: sleipnir
-    app.kubernetes.io/name: sleipnir

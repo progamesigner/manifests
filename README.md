@@ -67,6 +67,11 @@ workstation that mounts it.
 The entries for the images of `realms/workstation/` are in the root
 `kustomization.yaml`, because the runs and the update workflows read them there.
 
+The Ingress for Sleipnir has two parts that the ingress controller merges. The master
+in `agents/ingresses.yaml` holds the host and the TLS Secret, and the minion in
+`realms/workstation/` holds the path to the Service. So `idavoll` needs no copy of the
+certificate.
+
 The runs use the same image as Sleipnir. A `replacements` entry in the root
 `kustomization.yaml` copies it from the `sleipnir` Deployment into the key
 `runtime-image` of the ConfigMap `gleipnir`, so an image update there reaches the
