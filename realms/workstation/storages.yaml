@@ -10,7 +10,6 @@ spec:
     requests:
       storage: 64Mi
   storageClassName: ceph-cephfs
-  volumeName: pvc-7a8339cb-61f7-4a10-aa55-d1974fa12265
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -23,7 +22,6 @@ spec:
     requests:
       storage: 64Gi
   storageClassName: ceph-rbd
-  volumeName: pvc-66acfcd7-cfb1-477c-98ae-97cf05f872d4
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -36,7 +34,6 @@ spec:
     requests:
       storage: 256Gi
   storageClassName: ceph-rbd
-  volumeName: pvc-d8905342-adcc-43df-8023-e62c89c3f8d5
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -49,7 +46,6 @@ spec:
     requests:
       storage: 64Gi
   storageClassName: ceph-rbd
-  volumeName: pvc-3d81c67e-5f79-4cd4-8c30-efa46f8ec7f9
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -62,4 +58,3 @@ spec:
     requests:
       storage: 256Gi
   storageClassName: ceph-rbd
-  volumeName: pvc-7222389d-b0da-4913-8acd-62e9902ec775
