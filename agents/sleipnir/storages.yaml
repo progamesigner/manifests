@@ -38,18 +38,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: sleipnir-hvergelmir
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 64Gi
-  storageClassName: ceph-rbd
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
   name: sleipnir-mimisbrunnr
 spec:
   accessModes:
@@ -57,18 +45,6 @@ spec:
   resources:
     requests:
       storage: 64Gi
-  storageClassName: ceph-rbd
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: sleipnir-skuld
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 256Gi
   storageClassName: ceph-rbd
 ---
 apiVersion: v1

@@ -37,7 +37,7 @@ you only read that directory:
   replaces it with the real name and a fixed tag. The entries for `agents/`
   and `components/` are in the root file, those for `services/` in
   `services/kustomization.yaml`, and those for `kubernetes/` and `realms/` in
-  each directory.
+  each directory, except the ones for `realms/workstation/`.
 - Addresses, replica counts and other values that belong to this one cluster are
   patches in the tree's `kustomization.yaml`.
 
@@ -58,6 +58,14 @@ changes the objects of the realms listed before it.
 | `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 | `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
+
+Until every workstation has moved, `agents/sleipnir/` keeps its own copies of the
+files that `realms/workstation/` also has. Change both together. The names of the
+ConfigMaps contain a hash of the content, so a change in one restarts every
+workstation that mounts it.
+
+The entries for the images of `realms/workstation/` are in the root
+`kustomization.yaml`, because the runs and the update workflows read them there.
 
 The runs use the same image as Sleipnir. A `replacements` entry in the root
 `kustomization.yaml` copies it from the `sleipnir` Deployment into the key

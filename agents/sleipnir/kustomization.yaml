@@ -31,9 +31,6 @@ secretGenerator:
 - name: sleipnir-freya
   envs:
   - sleipnir-freya.env
-- name: sleipnir-skuld
-  envs:
-  - sleipnir-skuld.env
 - name: sleipnir-urd
   envs:
   - sleipnir-urd.env
