@@ -13,7 +13,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: sleipnir
       app.kubernetes.io/name: sleipnir
-      app.kubernetes.io/part-of: components
   template:
     metadata:
       labels:
@@ -153,7 +152,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: freya
       app.kubernetes.io/name: sleipnir
-      app.kubernetes.io/part-of: components
   strategy:
     type: Recreate
   template:
@@ -510,7 +508,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: skuld
       app.kubernetes.io/name: sleipnir
-      app.kubernetes.io/part-of: components
   strategy:
     type: Recreate
   template:
@@ -867,7 +864,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: urd
       app.kubernetes.io/name: sleipnir
-      app.kubernetes.io/part-of: components
   strategy:
     type: Recreate
   template:
@@ -1224,7 +1220,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: verdandi
       app.kubernetes.io/name: sleipnir
-      app.kubernetes.io/part-of: components
   strategy:
     type: Recreate
   template:

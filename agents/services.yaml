@@ -12,7 +12,6 @@ spec:
   selector:
     app.kubernetes.io/component: bifrost
     app.kubernetes.io/name: bifrost
-    app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
 kind: Service
@@ -27,7 +26,6 @@ spec:
   selector:
     app.kubernetes.io/component: huginn
     app.kubernetes.io/name: huginn
-    app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
 kind: Service
@@ -42,7 +40,6 @@ spec:
   selector:
     app.kubernetes.io/component: muninn-api
     app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
 kind: Service
@@ -59,7 +56,6 @@ spec:
   selector:
     app.kubernetes.io/component: muninn-search
     app.kubernetes.io/name: muninn-search
-    app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
 kind: Service
@@ -79,7 +75,6 @@ spec:
   selector:
     app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
 ---
 apiVersion: v1
 kind: Service
@@ -94,4 +89,3 @@ spec:
   selector:
     app.kubernetes.io/component: sleipnir
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components

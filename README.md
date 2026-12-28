@@ -41,9 +41,9 @@ you only read that directory:
   patches in the tree's `kustomization.yaml`.
 
 The workloads in `agents/` came from `components/` and still carry the label
-`app.kubernetes.io/part-of: components`, because Kubernetes does not let you
-change the selector of an existing workload. Their Ingresses use a TLS Secret
-that `components/certificates.yaml` requests.
+`app.kubernetes.io/part-of: components`. Their selectors leave it out, because
+Kubernetes does not let you change the selector of an existing workload. Their
+Ingresses use a TLS Secret that `components/certificates.yaml` requests.
 
 A directory in `realms/` is named after its purpose, and the namespace has a name
 of its own. `namespaces.yaml` creates it. The `NamespaceTransformer` in the

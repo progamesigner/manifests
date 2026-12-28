@@ -13,7 +13,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: muninn-api
       app.kubernetes.io/name: muninn
-      app.kubernetes.io/part-of: components
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -158,7 +157,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: muninn-vault
       app.kubernetes.io/name: muninn
-      app.kubernetes.io/part-of: components
   strategy:
     type: Recreate
   template:
@@ -374,7 +372,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: muninn-search
       app.kubernetes.io/name: muninn-search
-      app.kubernetes.io/part-of: components
   template:
     metadata:
       labels:

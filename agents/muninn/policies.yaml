@@ -9,7 +9,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: muninn-api
       app.kubernetes.io/name: muninn
-      app.kubernetes.io/part-of: components
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
@@ -21,4 +20,3 @@ spec:
     matchLabels:
       app.kubernetes.io/component: muninn-search
       app.kubernetes.io/name: muninn-search
-      app.kubernetes.io/part-of: components

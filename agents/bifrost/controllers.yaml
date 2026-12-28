@@ -13,7 +13,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: bifrost
       app.kubernetes.io/name: bifrost
-      app.kubernetes.io/part-of: components
   template:
     metadata:
       labels:
