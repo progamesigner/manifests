@@ -6,7 +6,6 @@ components:
 - gna
 - huginn
 - muninn
-- sleipnir
 namespace: default
 resources:
 - ingresses.yaml

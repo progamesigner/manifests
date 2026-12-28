@@ -59,11 +59,6 @@ changes the objects of the realms listed before it.
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 | `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
 
-Until every workstation has moved, `agents/sleipnir/` keeps its own copies of the
-files that `realms/workstation/` also has. Change both together. The names of the
-ConfigMaps contain a hash of the content, so a change in one restarts every
-workstation that mounts it.
-
 The entries for the images of `realms/workstation/` are in the root
 `kustomization.yaml`, because the runs and the update workflows read them there.
 
