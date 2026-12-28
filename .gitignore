@@ -5,7 +5,6 @@ agents/muninn/muninn.env
 agents/muninn/rpc.env
 agents/muninn/tokens.json
 agents/sleipnir/sleipnir-urd.env
-agents/sleipnir/sleipnir-verdandi.env
 components/cloudflare.env
 components/cloudflared/cloudflared.env
 components/gloomhaven/server.json
@@ -23,4 +22,5 @@ components/tunnels.map
 realms/sandbox/agent-tokens.env
 realms/workstation/sleipnir-freya.env
 realms/workstation/sleipnir-skuld.env
+realms/workstation/sleipnir-verdandi.env
 realms/workstation/sleipnir.env

@@ -37,6 +37,9 @@ secretGenerator:
 - name: sleipnir-skuld
   envs:
   - sleipnir-skuld.env
+- name: sleipnir-verdandi
+  envs:
+  - sleipnir-verdandi.env
 transformers:
 - |-
   apiVersion: builtin

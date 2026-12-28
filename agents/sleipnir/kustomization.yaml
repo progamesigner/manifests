@@ -26,6 +26,3 @@ secretGenerator:
 - name: sleipnir-urd
   envs:
   - sleipnir-urd.env
-- name: sleipnir-verdandi
-  envs:
-  - sleipnir-verdandi.env

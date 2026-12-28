@@ -22,27 +22,3 @@ spec:
     requests:
       storage: 256Gi
   storageClassName: ceph-rbd
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: sleipnir-urdarbrunnr
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 64Gi
-  storageClassName: ceph-rbd
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: sleipnir-verdandi
-spec:
-  accessModes:
-  - ReadWriteOnce
-  resources:
-    requests:
-      storage: 256Gi
-  storageClassName: ceph-rbd
