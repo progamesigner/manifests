@@ -5,7 +5,7 @@ metadata:
   labels:
     app.kubernetes.io/component: bifrost
     app.kubernetes.io/name: bifrost
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: bifrost
 spec:
   replicas: 1
@@ -18,7 +18,7 @@ spec:
       labels:
         app.kubernetes.io/component: bifrost
         app.kubernetes.io/name: bifrost
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       automountServiceAccountToken: false
       containers:

@@ -40,10 +40,10 @@ you only read that directory:
 - Addresses, replica counts and other values that belong to this one cluster are
   patches in the tree's `kustomization.yaml`.
 
-The workloads in `agents/` came from `components/` and still carry the label
-`app.kubernetes.io/part-of: components`. Their selectors leave it out, because
-Kubernetes does not let you change the selector of an existing workload. Their
-Ingresses use a TLS Secret that `components/certificates.yaml` requests.
+The workloads in `agents/` have no `app.kubernetes.io/part-of` in their selectors,
+because Kubernetes does not let you change the selector of an existing workload.
+Sleipnir still carries `components` as its value, and the others carry `agents`.
+Their Ingresses use a TLS Secret that `components/certificates.yaml` requests.
 
 A directory in `realms/` is named after its purpose, and the namespace has a name
 of its own. `namespaces.yaml` creates it. The `NamespaceTransformer` in the

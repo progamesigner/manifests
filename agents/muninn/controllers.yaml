@@ -5,7 +5,7 @@ metadata:
   labels:
     app.kubernetes.io/component: muninn-api
     app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: muninn-api
 spec:
   replicas: 2
@@ -23,7 +23,7 @@ spec:
       labels:
         app.kubernetes.io/component: muninn-api
         app.kubernetes.io/name: muninn
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       topologySpreadConstraints:
       - maxSkew: 1
@@ -33,7 +33,7 @@ spec:
           matchLabels:
             app.kubernetes.io/component: muninn-api
             app.kubernetes.io/name: muninn
-            app.kubernetes.io/part-of: components
+            app.kubernetes.io/part-of: agents
       automountServiceAccountToken: false
       containers:
       - name: muninn-api
@@ -149,7 +149,7 @@ metadata:
   labels:
     app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: muninn-vault
 spec:
   replicas: 1
@@ -164,7 +164,7 @@ spec:
       labels:
         app.kubernetes.io/component: muninn-vault
         app.kubernetes.io/name: muninn
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       automountServiceAccountToken: false
       containers:
@@ -364,7 +364,7 @@ metadata:
   labels:
     app.kubernetes.io/component: muninn-search
     app.kubernetes.io/name: muninn-search
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: muninn-search
 spec:
   replicas: 3
@@ -377,7 +377,7 @@ spec:
       labels:
         app.kubernetes.io/component: muninn-search
         app.kubernetes.io/name: muninn-search
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       topologySpreadConstraints:
       - maxSkew: 1
@@ -387,7 +387,7 @@ spec:
           matchLabels:
             app.kubernetes.io/component: muninn-search
             app.kubernetes.io/name: muninn-search
-            app.kubernetes.io/part-of: components
+            app.kubernetes.io/part-of: agents
       automountServiceAccountToken: false
       containers:
       - name: muninn-search
