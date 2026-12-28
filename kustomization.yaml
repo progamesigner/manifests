@@ -20,6 +20,9 @@ images:
 - name: docker/docker
   newName: docker
   newTag: 29.8.1-dind
+- name: gleipnir/gleipnir
+  newName: localhost/gleipnir
+  newTag: pending
 - name: gloomhaven/client
   newName: gloomhavensecretariat/ghs
   newTag: v1.7.4
@@ -111,6 +114,32 @@ images:
   newName: ghcr.io/windmill-labs/windmill
   newTag: 1.921.2
 patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: gleipnir
+    spec:
+      replicas: 0
+- patch: |-
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: gleipnir-control
+    spec:
+      egress:
+      - ports:
+        - port: 443
+          protocol: TCP
+        to:
+        - ipBlock:
+            cidr: 10.16.0.1/32
+      - ports:
+        - port: 6443
+          protocol: TCP
+        to:
+        - ipBlock:
+            cidr: 100.119.40.91/32
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment

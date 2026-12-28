@@ -1,0 +1,83 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: gleipnir
+    app.kubernetes.io/name: gleipnir
+    app.kubernetes.io/part-of: agents
+  name: gleipnir
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: gleipnir
+      app.kubernetes.io/name: gleipnir
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: gleipnir
+        app.kubernetes.io/name: gleipnir
+        app.kubernetes.io/part-of: agents
+    spec:
+      automountServiceAccountToken: true
+      containers:
+      - name: gleipnir
+        image: gleipnir/gleipnir:latest
+        command:
+        - /gleipnir
+        args:
+        - --bindings=/etc/gleipnir/bindings.json
+        - --namespace=lyngvi
+        - --tls-cert=/etc/gleipnir/tls/tls.crt
+        - --tls-key=/etc/gleipnir/tls/tls.key
+        ports:
+        - name: https
+          containerPort: 8443
+          protocol: TCP
+        readinessProbe:
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          tcpSocket:
+            port: https
+        resources:
+          limits:
+            cpu: 300m
+            memory: 128Mi
+          requests:
+            cpu: 20m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: bindings
+          mountPath: /etc/gleipnir
+          readOnly: true
+        - name: server-tls
+          mountPath: /etc/gleipnir/tls
+          readOnly: true
+      enableServiceLinks: false
+      nodeSelector:
+        kubernetes.io/arch: amd64
+      securityContext:
+        fsGroup: 65532
+        runAsGroup: 65532
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: gleipnir-control
+      volumes:
+      - name: bindings
+        configMap:
+          name: gleipnir-bindings
+      - name: server-tls
+        secret:
+          defaultMode: 288
+          secretName: gleipnir-tls

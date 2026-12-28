@@ -90,3 +90,18 @@ spec:
   selector:
     app.kubernetes.io/component: muninn-vault
     app.kubernetes.io/name: muninn
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gleipnir
+spec:
+  clusterIP: None
+  ports:
+  - name: https
+    port: 8443
+    protocol: TCP
+    targetPort: https
+  selector:
+    app.kubernetes.io/component: gleipnir
+    app.kubernetes.io/name: gleipnir
