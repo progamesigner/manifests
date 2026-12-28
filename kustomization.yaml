@@ -149,7 +149,7 @@ patches:
 replacements:
 - source:
     kind: Deployment
-    name: sleipnir
+    name: sleipnir-urd
     namespace: idavoll
     fieldPath: spec.template.spec.containers.[name=sleipnir].image
   targets:

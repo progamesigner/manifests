@@ -68,7 +68,7 @@ in `agents/ingresses.yaml` holds the host and the TLS Secret, and the minion in
 certificate.
 
 The runs use the same image as Sleipnir. A `replacements` entry in the root
-`kustomization.yaml` copies it from the `sleipnir` Deployment into the key
+`kustomization.yaml` copies it from the `sleipnir-urd` Deployment into the key
 `runtime-image` of the ConfigMap `gleipnir`, so an image update there reaches the
 runs with the same deploy. Rendered alone, the realm holds only a placeholder. The
 admission rules read that ConfigMap by name, so it has no hash. It also holds the

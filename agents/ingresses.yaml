@@ -48,19 +48,3 @@ spec:
   - hosts:
     - memory.progamesigner.dev
     secretName: tls-dev-progamesigner
----
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  annotations:
-    kubernetes.progamesigner.dev/hostname: code
-    nginx.org/mergeable-ingress-type: master
-  name: sleipnir
-spec:
-  ingressClassName: nginx-ingress
-  rules:
-  - host: code.progamesigner.dev
-  tls:
-  - hosts:
-    - code.progamesigner.dev
-    secretName: tls-dev-progamesigner
