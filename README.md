@@ -57,6 +57,7 @@ changes the objects of the realms listed before it.
 |---|---|---|
 | `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
+| `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
 
 The runs use the same image as Sleipnir. A `replacements` entry in the root
 `kustomization.yaml` copies it from the `sleipnir` Deployment into the key
@@ -115,13 +116,14 @@ RoleBindings in `realms/access/rbac.yaml` grant them one namespace at a time:
 
 | ClusterRole | Granted in | What it allows |
 |---|---|---|
-| `system:syn:user:viewer` | `default`, `lyngvi` | Read the workloads, events, Services and Ingresses |
+| `system:syn:user:viewer` | `default`, `idavoll`, `lyngvi` | Read the workloads, events, Services and Ingresses |
 | `system:syn:user:log-viewer` | `default` | Read the logs of Pods |
-| `system:syn:operator:pod-deleter` | `default`, `lyngvi` | Delete Pods |
+| `system:syn:operator:pod-deleter` | `default`, `idavoll`, `lyngvi` | Delete Pods |
 
 The `user` account can read no ConfigMaps or Secrets. It cannot read the logs in
-`lyngvi`, because they hold the output of private work. Never bind these roles in
-`fensalir` or with a ClusterRoleBinding, which would also cover `fensalir`.
+`idavoll` and `lyngvi`, because they hold the output of private work. Never bind
+these roles in `fensalir` or with a ClusterRoleBinding, which would also cover
+`fensalir`.
 
 ## Render one component
 
