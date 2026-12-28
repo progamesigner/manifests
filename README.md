@@ -8,7 +8,7 @@ cluster.
 
 ## How it is organized
 
-The root `kustomization.yaml` builds four trees:
+The root `kustomization.yaml` builds five trees:
 
 | Tree | Namespace | What is in it |
 |---|---|---|
@@ -16,9 +16,11 @@ The root `kustomization.yaml` builds four trees:
 | `services/` | `default` | Databases and other services that several applications share |
 | `components/` | `default` | Ready-made applications |
 | `agents/` | `default` | The services the owner of the cluster wrote, together called Odin, and Bifrost, the gateway to the language models |
+| `realms/` | one per directory | What needs a namespace of its own |
 
 Each directory under a tree is a kustomize
-[component](https://kubectl.docs.kubernetes.io/guides/config_management/components/).
+[component](https://kubectl.docs.kubernetes.io/guides/config_management/components/),
+except under `realms/`, where each one is a Kustomization of its own.
 Files are named after what they hold: `controllers.yaml` has the Deployments,
 StatefulSets and DaemonSets, `storages.yaml` the volume claims, `rbac.yaml` the
 accounts and roles, and `policies.yaml` the disruption budgets and network
@@ -42,6 +44,30 @@ The workloads in `agents/` came from `components/` and still carry the label
 `app.kubernetes.io/part-of: components`, because Kubernetes does not let you
 change the selector of an existing workload. Their Ingresses use a TLS Secret
 that `components/certificates.yaml` requests.
+
+A directory in `realms/` is named after its purpose, and the namespace has a name
+of its own. `namespaces.yaml` creates it. The `NamespaceTransformer` in the
+realm's `kustomization.yaml` puts every object that names no namespace into it.
+An object for another namespace, such as a role binding in `default`, states that
+namespace. A realm must not be a component: the transformer in a component also
+changes the objects of the realms listed before it.
+
+| Directory | Namespace | What is in it |
+|---|---|---|
+| `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
+
+The `operator` account can read most objects in every namespace, including Pod
+logs and ConfigMaps, but no Secrets. The other permissions are ClusterRoles, and
+RoleBindings in `realms/access/rbac.yaml` grant them one namespace at a time:
+
+| ClusterRole | Granted in | What it allows |
+|---|---|---|
+| `system:syn:user:viewer` | `default` | Read the workloads, events, Services and Ingresses |
+| `system:syn:user:log-viewer` | `default` | Read the logs of Pods |
+| `system:syn:operator:pod-deleter` | `default` | Delete Pods |
+
+The `user` account can read no ConfigMaps or Secrets. Never bind these roles in
+`fensalir` or with a ClusterRoleBinding, which would also cover `fensalir`.
 
 ## Render one component
 

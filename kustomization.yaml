@@ -150,4 +150,5 @@ resources:
 - agents
 - components
 - kubernetes
+- realms
 - services
