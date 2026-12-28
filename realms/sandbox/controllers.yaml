@@ -45,8 +45,6 @@ spec:
           --allow-hosts '^(api\.anthropic\.com|memory\.progamesigner\.dev)(:443)?$'
           --set connection_strategy=lazy --set termlog_verbosity=warn --set flow_detail=0 -s /addon/allowlist.py
         env:
-        - name: OLD_MUNINN_DIR
-          value: /muninn
         - name: TOKENS_DIR
           value: /secrets
         livenessProbe:
@@ -91,9 +89,6 @@ spec:
           readOnly: true
         - name: mitm
           mountPath: /mitm
-        - name: muninn
-          mountPath: /muninn
-          readOnly: true
         - name: tmp
           mountPath: /tmp
         - name: tokens
@@ -125,11 +120,6 @@ spec:
         emptyDir:
           medium: Memory
           sizeLimit: 16Mi
-      - name: muninn
-        secret:
-          defaultMode: 288
-          optional: true
-          secretName: muninn-token
       - name: tmp
         emptyDir:
           sizeLimit: 256Mi

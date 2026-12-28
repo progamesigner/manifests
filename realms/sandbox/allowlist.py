@@ -6,7 +6,6 @@ Port 8081 serves prepare Jobs: HTTPS to any public host but the API and Muninn, 
 The files in TOKENS_DIR name the seats: <seat>.claude, and <seat>.muninn for a seat with Muninn.
 A run holds only a placeholder with its seat, which becomes the token of that seat. Any other
 credential is refused, and a seat without .muninn never gets the token of another.
-OLD_MUNINN_DIR/token serves the placeholder without a seat, from before each seat had its own.
 
 mitmdump opens only the connections to the API and Muninn; the others pass unread.
 Muninn requests go to its Service in plain HTTP, since the public name is the shared ingress.
@@ -29,7 +28,6 @@ RUNS_PORT, PREPARE_PORT = 8080, 8081
 PLACEHOLDER = 'sk-ant-oat01-placeholder-'
 MUNINN, MUNINN_PATH = 'memory.progamesigner.dev', '/mcp'
 MUNINN_PLACEHOLDER = 'muninn-placeholder-'
-OLD_MUNINN_PLACEHOLDER = 'sleipnir-muninn-placeholder'
 MUNINN_METHODS = frozenset({'POST', 'GET', 'DELETE'})  # MCP streamable HTTP
 MUNINN_UPSTREAM, MUNINN_UPSTREAM_PORT = 'headless-muninn.default.svc.cluster.local', 8000
 
@@ -64,27 +62,12 @@ def log(event, **fields):
     print(json.dumps({'t': round(time.time(), 3), 'event': event, **fields}), flush=True)
 
 
-def load_old_muninn(folder):
-    """{the placeholder without a seat: its token}, or {} without the optional Secret."""
-    try:
-        with open(os.path.join(folder, 'token')) as f:
-            token = f.read().strip()
-    except FileNotFoundError:
-        return {}
-    return {OLD_MUNINN_PLACEHOLDER: token} if token else {}
-
-
-def muninn_seat(placeholder):
-    return placeholder[len(MUNINN_PLACEHOLDER):] if placeholder.startswith(MUNINN_PLACEHOLDER) else None
-
-
 try:
     TOKENS, MUNINN_TOKENS = load_tokens(os.environ.get('TOKENS_DIR', '/secrets'))
-    MUNINN_TOKENS.update(load_old_muninn(os.environ.get('OLD_MUNINN_DIR', '/muninn')))
 except Exception as e:  # or mitmdump would proxy without this addon
     log('fatal', why=str(e) if isinstance(e, BadTokens) else type(e).__name__)
     os._exit(1)
-log('start', seats=[t[len(PLACEHOLDER):] for t in TOKENS], muninn=[muninn_seat(t) for t in MUNINN_TOKENS])
+log('start', seats=[t[len(PLACEHOLDER):] for t in TOKENS], muninn=[t[len(MUNINN_PLACEHOLDER):] for t in MUNINN_TOKENS])
 
 
 def _path(req):
@@ -141,7 +124,7 @@ def muninn_request(flow):
     req.host_header = MUNINN  # setting host changed the header; Muninn expects its public name
     flow.metadata['muninn'] = True
     methods, tools = _rpc_names(req.content) if req.method == 'POST' else ([], [])
-    log('muninn', seat=muninn_seat(placeholder), method=req.method, path=_path(req), rpc=methods, tools=tools)
+    log('muninn', seat=placeholder[len(MUNINN_PLACEHOLDER):], method=req.method, path=_path(req), rpc=methods, tools=tools)
 
 
 def request(flow):
