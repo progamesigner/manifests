@@ -336,6 +336,24 @@ spec:
             drop:
             - ALL
           readOnlyRootFilesystem: true
+      - name: runtime
+        image: sleipnir/sleipnir:latest
+        command:
+        - sleep
+        - '2147483647'
+        resources:
+          limits:
+            cpu: 10m
+            memory: 16Mi
+          requests:
+            cpu: 1m
+            memory: 8Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
       - name: valkey-9-2-2-trixie
         image: prepull/valkey:latest
         command:

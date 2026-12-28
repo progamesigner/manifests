@@ -148,10 +148,10 @@ patches:
       replicas: 0
 replacements:
 - source:
-    kind: Deployment
-    name: sleipnir-urd
-    namespace: idavoll
-    fieldPath: spec.template.spec.containers.[name=sleipnir].image
+    kind: DaemonSet
+    name: prepull
+    namespace: lyngvi
+    fieldPath: spec.template.spec.containers.[name=runtime].image
   targets:
   - select:
       kind: ConfigMap
