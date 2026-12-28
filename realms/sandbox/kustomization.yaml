@@ -1,0 +1,28 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- configs.yaml
+- namespaces.yaml
+- policies.yaml
+- quotas.yaml
+- rbac.yaml
+transformers:
+- |-
+  apiVersion: builtin
+  kind: NamespaceTransformer
+  metadata:
+    name: lyngvi
+    namespace: lyngvi
+  setRoleBindingSubjects: allServiceAccounts
+  unsetOnly: true
+- |-
+  apiVersion: builtin
+  kind: PatchTransformer
+  metadata:
+    name: cluster-scoped
+  patch: |-
+    - op: remove
+      path: /metadata/namespace
+  target:
+    group: admissionregistration.k8s.io

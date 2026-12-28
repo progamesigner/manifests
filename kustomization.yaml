@@ -146,6 +146,19 @@ patches:
       name: windmill-native-worker
     spec:
       replicas: 0
+replacements:
+- source:
+    kind: Deployment
+    name: sleipnir
+    namespace: default
+    fieldPath: spec.template.spec.containers.[name=sleipnir].image
+  targets:
+  - select:
+      kind: ConfigMap
+      name: gleipnir
+      namespace: lyngvi
+    fieldPaths:
+    - data.runtime-image
 resources:
 - agents
 - components

@@ -233,6 +233,19 @@ subjects:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
+  name: system:syn:operator:pod-deleter
+  namespace: lyngvi
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:syn:operator:pod-deleter
+subjects:
+- name: operator
+  kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
   name: system:syn:user:log-viewer
   namespace: default
 roleRef:
@@ -248,6 +261,19 @@ kind: RoleBinding
 metadata:
   name: system:syn:user:viewer
   namespace: default
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:syn:user:viewer
+subjects:
+- name: user
+  kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: system:syn:user:viewer
+  namespace: lyngvi
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole

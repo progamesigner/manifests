@@ -49,12 +49,20 @@ A directory in `realms/` is named after its purpose, and the namespace has a nam
 of its own. `namespaces.yaml` creates it. The `NamespaceTransformer` in the
 realm's `kustomization.yaml` puts every object that names no namespace into it.
 An object for another namespace, such as a role binding in `default`, states that
-namespace. A realm must not be a component: the transformer in a component also
+namespace. When two objects share a kind and name across namespaces, both state
+theirs. A realm must not be a component: the transformer in a component also
 changes the objects of the realms listed before it.
 
 | Directory | Namespace | What is in it |
 |---|---|---|
 | `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
+| `realms/sandbox/` | `lyngvi` | The limits, account, admission rules and image for isolated agent runs. The workloads and their network rules are in a private repository |
+
+The runs use the same image as Sleipnir. A `replacements` entry in the root
+`kustomization.yaml` copies it from the `sleipnir` Deployment into the key
+`runtime-image` of the ConfigMap `gleipnir`, so an image update there reaches the
+runs with the same deploy. Rendered alone, the realm holds only a placeholder. The
+admission rules read that ConfigMap by name, so it has no hash.
 
 The `operator` account can read most objects in every namespace, including Pod
 logs and ConfigMaps, but no Secrets. The other permissions are ClusterRoles, and
@@ -62,12 +70,15 @@ RoleBindings in `realms/access/rbac.yaml` grant them one namespace at a time:
 
 | ClusterRole | Granted in | What it allows |
 |---|---|---|
-| `system:syn:user:viewer` | `default` | Read the workloads, events, Services and Ingresses |
+| `system:syn:user:viewer` | `default`, `lyngvi` | Read the workloads, events, Services and Ingresses |
 | `system:syn:user:log-viewer` | `default` | Read the logs of Pods |
-| `system:syn:operator:pod-deleter` | `default` | Delete Pods |
+| `system:syn:operator:pod-deleter` | `default`, `lyngvi` | Delete Pods |
 
-The `user` account can read no ConfigMaps or Secrets. Never bind these roles in
-`fensalir` or with a ClusterRoleBinding, which would also cover `fensalir`.
+The `user` account can read no ConfigMaps or Secrets. It cannot read the logs in
+`lyngvi`, because they hold the output of private work. When the namespace
+`idavoll` is created, bind all three roles there, because `user` may read its logs.
+Never bind these roles in `fensalir` or with a ClusterRoleBinding, which would
+also cover `fensalir`.
 
 ## Render one component
 
