@@ -42,7 +42,6 @@ you only read that directory:
 
 The workloads in `agents/` have no `app.kubernetes.io/part-of` in their selectors,
 because Kubernetes does not let you change the selector of an existing workload.
-Sleipnir still carries `components` as its value, and the others carry `agents`.
 Their Ingresses use a TLS Secret that `components/certificates.yaml` requests.
 
 A directory in `realms/` is named after its purpose, and the namespace has a name

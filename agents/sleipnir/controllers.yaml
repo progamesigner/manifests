@@ -5,7 +5,7 @@ metadata:
   labels:
     app.kubernetes.io/component: sleipnir
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: sleipnir
 spec:
   replicas: 1
@@ -18,7 +18,7 @@ spec:
       labels:
         app.kubernetes.io/component: sleipnir
         app.kubernetes.io/name: sleipnir
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       affinity:
         nodeAffinity:
@@ -144,7 +144,7 @@ metadata:
   labels:
     app.kubernetes.io/component: freya
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: sleipnir-freya
 spec:
   replicas: 1
@@ -159,7 +159,7 @@ spec:
       labels:
         app.kubernetes.io/component: freya
         app.kubernetes.io/name: sleipnir
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       affinity:
         nodeAffinity:
@@ -500,7 +500,7 @@ metadata:
   labels:
     app.kubernetes.io/component: skuld
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: sleipnir-skuld
 spec:
   replicas: 1
@@ -515,7 +515,7 @@ spec:
       labels:
         app.kubernetes.io/component: skuld
         app.kubernetes.io/name: sleipnir
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       affinity:
         nodeAffinity:
@@ -856,7 +856,7 @@ metadata:
   labels:
     app.kubernetes.io/component: urd
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: sleipnir-urd
 spec:
   replicas: 1
@@ -871,7 +871,7 @@ spec:
       labels:
         app.kubernetes.io/component: urd
         app.kubernetes.io/name: sleipnir
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       affinity:
         nodeAffinity:
@@ -1212,7 +1212,7 @@ metadata:
   labels:
     app.kubernetes.io/component: verdandi
     app.kubernetes.io/name: sleipnir
-    app.kubernetes.io/part-of: components
+    app.kubernetes.io/part-of: agents
   name: sleipnir-verdandi
 spec:
   replicas: 1
@@ -1227,7 +1227,7 @@ spec:
       labels:
         app.kubernetes.io/component: verdandi
         app.kubernetes.io/name: sleipnir
-        app.kubernetes.io/part-of: components
+        app.kubernetes.io/part-of: agents
     spec:
       affinity:
         nodeAffinity:
