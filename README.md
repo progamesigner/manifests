@@ -248,6 +248,14 @@ Rendering is enough to review a change.
 Working with a coding agent? It reads [AGENTS.md](AGENTS.md), which also
 describes the conventions the manifests follow.
 
+## Gleipnir
+
+`agents/gleipnir` is an internal Run control API that starts isolated gVisor Jobs.
+The root tree keeps it at zero replicas until a server image and clients are
+configured. Before enabling it, pin a reviewed server image, set the client
+ServiceAccount UID bindings and CA trust, and install the matching sandbox RBAC
+and admission rules.
+
 ## License
 
 The [MIT License](LICENSE) covers the original Kubernetes manifests, configuration

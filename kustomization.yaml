@@ -25,6 +25,9 @@ images:
   newTag: 0.1.0
 - name: ghcr.io/progamesigner/gleanleaf
   newTag: 0.1.0
+- name: gleipnir/gleipnir
+  newName: localhost/gleipnir
+  newTag: pending
 - name: gloomhaven/client
   newName: gloomhavensecretariat/ghs
   newTag: v1.7.4
@@ -125,6 +128,13 @@ images:
   newName: ghcr.io/windmill-labs/windmill
   newTag: 1.923.0
 patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: gleipnir
+    spec:
+      replicas: 0
 - patch: |-
     apiVersion: apps/v1
     kind: Deployment

@@ -1,0 +1,58 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: gleipnir-ca
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gleipnir-ca
+spec:
+  commonName: gleipnir-internal-ca
+  duration: 87600h
+  isCA: true
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: gleipnir-ca
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  renewBefore: 720h
+  secretName: gleipnir-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: gleipnir-issuer
+spec:
+  ca:
+    secretName: gleipnir-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gleipnir
+spec:
+  commonName: gleipnir.default.svc
+  dnsNames:
+  - gleipnir
+  - gleipnir.default.svc
+  - gleipnir.default.svc.cluster.local
+  duration: 2160h
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: gleipnir-issuer
+  privateKey:
+    algorithm: ECDSA
+    rotationPolicy: Always
+    size: 256
+  renewBefore: 360h
+  secretName: gleipnir-tls
+  usages:
+  - digital signature
+  - server auth
