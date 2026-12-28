@@ -9,4 +9,4 @@ secretGenerator:
   envs:
   - gna.env
   literals:
-  - GNA_DATABASE_URL=postgresql://default:password@postgresql.default.svc.cluster.local:5432/gna
+  - GNA_DATABASE_URL=postgresql://default:password@headless-postgresql-v18.default.svc.cluster.local:5432/gna

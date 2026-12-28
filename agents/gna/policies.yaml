@@ -26,9 +26,6 @@ spec:
     - port: 5432
       protocol: TCP
     to:
-    # kube-router checks the Service IP before it is translated to the pod IP
-    - ipBlock:
-        cidr: 10.16.0.0/14
     - podSelector:
         matchLabels:
           app.kubernetes.io/component: postgresql-v18
