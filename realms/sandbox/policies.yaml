@@ -9,10 +9,144 @@ spec:
   - Ingress
   - Egress
 ---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-ingress
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: gleipnir.progamesigner.dev/run
+          operator: Exists
+    ports:
+    - port: 8080
+      protocol: TCP
+  - from:
+    - podSelector:
+        matchLabels:
+          gleipnir.progamesigner.dev/lane: prepare
+    ports:
+    - port: 8081
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: egress
+  policyTypes:
+  - Ingress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: egress-out
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 10.16.0.8/32
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: coredns
+  - ports:
+    - port: 443
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+        except:
+        - 10.0.0.0/8
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+        - 169.254.0.0/16
+        - 100.64.0.0/10
+        - 127.0.0.0/8
+  - ports:
+    - port: 8000
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: default
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/component: muninn-api
+          app.kubernetes.io/name: muninn
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: egress
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prepare-egress
+spec:
+  egress:
+  - ports:
+    - port: 8081
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: egress
+  podSelector:
+    matchLabels:
+      gleipnir.progamesigner.dev/lane: prepare
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: runs-egress
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 10.16.0.8/32
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: coredns
+  - ports:
+    - port: 8080
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: egress
+  podSelector:
+    matchExpressions:
+    - key: gleipnir.progamesigner.dev/run
+      operator: Exists
+    - key: gleipnir.progamesigner.dev/lane
+      operator: NotIn
+      values:
+      - verify
+  policyTypes:
+  - Egress
+---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: lyngvi-gvisor
+  name: sandbox-gvisor
 spec:
   failurePolicy: Fail
   matchConstraints:
@@ -32,7 +166,7 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicy
 metadata:
-  name: lyngvi-jobs
+  name: sandbox-jobs
 spec:
   failurePolicy: Fail
   matchConditions:
@@ -97,20 +231,20 @@ spec:
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: lyngvi-gvisor
+  name: sandbox-gvisor
 spec:
   matchResources:
     namespaceSelector:
       matchLabels:
         kubernetes.io/metadata.name: lyngvi
-  policyName: lyngvi-gvisor
+  policyName: sandbox-gvisor
   validationActions:
   - Deny
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: ValidatingAdmissionPolicyBinding
 metadata:
-  name: lyngvi-jobs
+  name: sandbox-jobs
 spec:
   matchResources:
     namespaceSelector:
@@ -120,6 +254,6 @@ spec:
     name: gleipnir
     namespace: lyngvi
     parameterNotFoundAction: Deny
-  policyName: lyngvi-jobs
+  policyName: sandbox-jobs
   validationActions:
   - Deny

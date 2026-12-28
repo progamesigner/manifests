@@ -1,0 +1,88 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: egress-ca-selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: egress-ca
+spec:
+  commonName: lyngvi egress CA
+  duration: 43800h
+  isCA: true
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: egress-ca-selfsigned
+  privateKey:
+    algorithm: RSA
+    rotationPolicy: Never
+    size: 2048
+  renewBefore: 1h
+  secretName: egress-ca
+  subject:
+    organizations:
+    - gleipnir
+  usages:
+  - cert sign
+  - crl sign
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: egress-ca
+spec:
+  ca:
+    secretName: egress-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: egress-anthropic
+spec:
+  commonName: api.anthropic.com
+  dnsNames:
+  - api.anthropic.com
+  duration: 8760h
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: egress-ca
+  privateKey:
+    algorithm: RSA
+    rotationPolicy: Always
+    size: 2048
+  renewBefore: 720h
+  secretName: egress-anthropic
+  usages:
+  - server auth
+  - digital signature
+  - key encipherment
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: egress-muninn
+spec:
+  commonName: memory.progamesigner.dev
+  dnsNames:
+  - memory.progamesigner.dev
+  duration: 8760h
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: egress-ca
+  privateKey:
+    algorithm: RSA
+    rotationPolicy: Always
+    size: 2048
+  renewBefore: 720h
+  secretName: egress-muninn
+  usages:
+  - server auth
+  - digital signature
+  - key encipherment

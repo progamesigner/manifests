@@ -1,12 +1,82 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+configMapGenerator:
+- name: egress-addon
+  files:
+  - allowlist.py=allowlist.py
+- name: egress-ca-cert
+  files:
+  - ca.crt=egress-ca.crt
+- name: run-tools
+  files:
+  - fresh-services=fresh-services.sh
+  - wait-services=wait-services.sh
+configurations:
+- configurations.yaml
+images:
+- name: mitmproxy/mitmproxy
+  newName: docker.io/mitmproxy/mitmproxy
+  newTag: 12.2.1
+  digest: sha256:743b6cdc817211d64bc269f5defacca8d14e76e647fc474e5c7244dbcb645141
+- name: prepull/google-cloud-cli
+  newName: gcr.io/google.com/cloudsdktool/google-cloud-cli
+  newTag: 589.0.0-emulators
+  digest: sha256:dff831e11d4013af597446d43e1222a9196d9b2b0c8180606bb2e35bf1ea6e03
+- name: prepull/kafka
+  newName: docker.io/apache/kafka
+  newTag: 4.4.0
+  digest: sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f
+- name: prepull/mongo-6
+  newName: docker.io/library/mongo
+  newTag: 6.0.28
+  digest: sha256:8b6d8f5bbedb25cb73517b65cf99f13aeb75ad5b157a56c479287a840bbad3ac
+- name: prepull/mongo-7
+  newName: docker.io/library/mongo
+  newTag: 7.0.11
+  digest: sha256:bd38dc3d2895c7434b9b75c86525642efe3d65e4c6aadfe397486d7cc89406f0
+- name: prepull/opensearch
+  newName: docker.io/opensearchproject/opensearch
+  newTag: 2.17.1
+  digest: sha256:1193b7c29c5d63028523728243cc4da047ac49f697a8f8105e5aeee2f89bcc4c
+- name: prepull/postgres-15
+  newName: docker.io/library/postgres
+  newTag: 15-alpine
+  digest: sha256:9b8a3e9df409af98166c2faa940273f65a7a09fe4d5639c12027106aaaf3f8c1
+- name: prepull/postgres-16
+  newName: docker.io/library/postgres
+  newTag: 16-alpine
+  digest: sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+- name: prepull/postgres-19
+  newName: docker.io/library/postgres
+  newTag: 19.0-trixie
+  digest: sha256:ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553
+- name: prepull/redis
+  newName: docker.io/library/redis
+  newTag: 7-alpine
+  digest: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+- name: prepull/redis-stack-server
+  newName: docker.io/redis/redis-stack-server
+  newTag: 7.2.0-v11
+  digest: sha256:71e43b34065d545d8c3e93400364a7f1fb064c19f50fd5a38db4b86844e86d6b
+- name: prepull/valkey
+  newName: docker.io/valkey/valkey
+  newTag: 9.2.2-trixie
+  digest: sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91
 resources:
+- certificates.yaml
 - configs.yaml
+- controllers.yaml
 - namespaces.yaml
 - policies.yaml
 - quotas.yaml
 - rbac.yaml
+- services.yaml
+- storages.yaml
+secretGenerator:
+- name: agent-tokens
+  envs:
+  - agent-tokens.env
 transformers:
 - |-
   apiVersion: builtin

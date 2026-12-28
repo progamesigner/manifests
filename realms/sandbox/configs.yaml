@@ -4,4 +4,6 @@ kind: ConfigMap
 metadata:
   name: gleipnir
 data:
+  egress-ca-cert: egress-ca-cert
+  run-tools: run-tools
   runtime-image: sleipnir/sleipnir:latest

@@ -16,6 +16,21 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: headless-muninn
+spec:
+  clusterIP: None
+  ports:
+  - name: mcp
+    port: 8000
+    protocol: TCP
+    targetPort: mcp
+  selector:
+    app.kubernetes.io/component: muninn-api
+    app.kubernetes.io/name: muninn
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: huginn
 spec:
   ports:

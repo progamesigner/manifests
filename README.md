@@ -36,7 +36,8 @@ you only read that directory:
   `apprise/apprise:latest`, and an `images` entry in a `kustomization.yaml`
   replaces it with the real name and a fixed tag. The entries for `agents/`
   and `components/` are in the root file, those for `services/` in
-  `services/kustomization.yaml`, and those for `kubernetes/` in each component.
+  `services/kustomization.yaml`, and those for `kubernetes/` and `realms/` in
+  each directory.
 - Addresses, replica counts and other values that belong to this one cluster are
   patches in the tree's `kustomization.yaml`.
 
@@ -55,13 +56,58 @@ changes the objects of the realms listed before it.
 | Directory | Namespace | What is in it |
 |---|---|---|
 | `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
-| `realms/sandbox/` | `lyngvi` | The limits, account, admission rules and image for isolated agent runs. The workloads and their network rules are in a private repository |
+| `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 
 The runs use the same image as Sleipnir. A `replacements` entry in the root
 `kustomization.yaml` copies it from the `sleipnir` Deployment into the key
 `runtime-image` of the ConfigMap `gleipnir`, so an image update there reaches the
 runs with the same deploy. Rendered alone, the realm holds only a placeholder. The
-admission rules read that ConfigMap by name, so it has no hash.
+admission rules read that ConfigMap by name, so it has no hash. It also holds the
+names of the ConfigMaps `egress-ca-cert` and `run-tools`, which do have one:
+`realms/sandbox/configurations.yaml` makes kustomize write the full names there,
+and each run mounts the ones it was started with. The old ones stay in the cluster
+until you delete them, which is safe once no run uses them.
+
+The runs hold no credentials. The proxy `egress` replaces a placeholder in their
+requests with a token from `agent-tokens.env`, which has these lines for each
+account:
+
+```
+ACCOUNT.claude=TOKEN
+ACCOUNT.muninn=TOKEN
+```
+
+The second line is optional: without it, the proxy refuses Muninn to the runs of that
+account. `ACCOUNT` may have lowercase letters, digits and dashes. Write the tokens
+without quotes. The names of the accounts come from that file alone, so do not write
+them in this repository.
+
+The proxy does not start when no account has a `.claude` line, a token is empty, an
+account has only `.muninn`, or a key has another form, and then no run reaches
+anything. A change of the file changes the name of the Secret, so the deploy restarts
+the proxy, which breaks the connections of the runs in progress. The Secret with the
+old tokens stays in the cluster until you delete it.
+
+A run that knows the name of another account can write the placeholder of that account
+and use its tokens. The proxy does not check which account a run belongs to.
+
+cert-manager keeps the certificate authority of the proxy in the Secret
+`egress-ca`. The runs cannot read Secrets, so `egress-ca.crt` is a copy of its
+certificate, without the key. To replace the authority:
+
+1. Stop new runs and wait for the current ones to end.
+2. Delete the Secret `egress-ca` and wait until cert-manager has created it again.
+3. Copy the new certificate, and only that field, into the file:
+
+   ```sh
+   kubectl -n lyngvi get secret egress-ca -o 'jsonpath={.data.ca\.crt}' | base64 -d > realms/sandbox/egress-ca.crt
+   ```
+
+4. Delete the Secrets `egress-anthropic` and `egress-muninn`, so the new authority
+   signs them again.
+5. Merge the new file, wait for the deploy, and restart the Deployment `egress`.
+6. Run the command of step 3 again and check that `git diff` shows no change. Then
+   allow new runs.
 
 The `operator` account can read most objects in every namespace, including Pod
 logs and ConfigMaps, but no Secrets. The other permissions are ClusterRoles, and
@@ -74,10 +120,8 @@ RoleBindings in `realms/access/rbac.yaml` grant them one namespace at a time:
 | `system:syn:operator:pod-deleter` | `default`, `lyngvi` | Delete Pods |
 
 The `user` account can read no ConfigMaps or Secrets. It cannot read the logs in
-`lyngvi`, because they hold the output of private work. When the namespace
-`idavoll` is created, bind all three roles there, because `user` may read its logs.
-Never bind these roles in `fensalir` or with a ClusterRoleBinding, which would
-also cover `fensalir`.
+`lyngvi`, because they hold the output of private work. Never bind these roles in
+`fensalir` or with a ClusterRoleBinding, which would also cover `fensalir`.
 
 ## Render one component
 
