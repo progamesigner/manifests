@@ -2,6 +2,32 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
+  name: sleipnir-folkvangr
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 64Gi
+  storageClassName: ceph-rbd
+  volumeName: pvc-66acfcd7-cfb1-477c-98ae-97cf05f872d4
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sleipnir-freya
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 256Gi
+  storageClassName: ceph-rbd
+  volumeName: pvc-d8905342-adcc-43df-8023-e62c89c3f8d5
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
   name: sleipnir-hvergelmir
 spec:
   accessModes:

@@ -4,7 +4,6 @@ agents/muninn/channels.json
 agents/muninn/muninn.env
 agents/muninn/rpc.env
 agents/muninn/tokens.json
-agents/sleipnir/sleipnir-freya.env
 agents/sleipnir/sleipnir-urd.env
 agents/sleipnir/sleipnir-verdandi.env
 agents/sleipnir/sleipnir.env
@@ -23,4 +22,5 @@ components/tailscale/protonvpn.us.conf
 components/tailscale/tailscale.env
 components/tunnels.map
 realms/sandbox/agent-tokens.env
+realms/workstation/sleipnir-freya.env
 realms/workstation/sleipnir-skuld.env
