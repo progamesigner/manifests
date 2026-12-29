@@ -8,6 +8,12 @@ automountServiceAccountToken: false
 apiVersion: v1
 kind: ServiceAccount
 metadata:
+  name: syn
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
   name: user
 automountServiceAccountToken: false
 ---
@@ -194,6 +200,21 @@ rules:
   - watch
 ---
 apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: system:syn:token-issuer
+rules:
+- apiGroups:
+  - ''
+  resources:
+  - serviceaccounts/token
+  resourceNames:
+  - operator
+  - user
+  verbs:
+  - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
   name: system:syn:operator:cluster-viewer
@@ -254,6 +275,18 @@ roleRef:
   name: system:syn:operator:pod-deleter
 subjects:
 - name: operator
+  kind: ServiceAccount
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: system:syn:token-issuer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: system:syn:token-issuer
+subjects:
+- name: syn
   kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1

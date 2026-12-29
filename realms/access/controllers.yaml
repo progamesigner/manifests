@@ -1,0 +1,93 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: syn
+    app.kubernetes.io/name: syn
+    app.kubernetes.io/part-of: realms
+  name: syn
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: syn
+      app.kubernetes.io/name: syn
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: syn
+        app.kubernetes.io/name: syn
+        app.kubernetes.io/part-of: realms
+    spec:
+      automountServiceAccountToken: true
+      containers:
+      - name: syn
+        image: syn/syn:latest
+        args:
+        - serve
+        env:
+        - name: SYN_ACCOUNT_NAMESPACE
+          value: fensalir
+        - name: SYN_CLIENT_KEY_FILE
+          value: /run/secrets/syn/SYN_CLIENT_KEY
+        - name: SYN_CLUSTER
+          value: default
+        - name: SYN_TLS_CERT_FILE
+          value: /run/secrets/tls/tls.crt
+        - name: SYN_TLS_KEY_FILE
+          value: /run/secrets/tls/tls.key
+        - name: TELEGRAM_CHAT_ID
+          valueFrom:
+            secretKeyRef:
+              name: syn
+              key: TELEGRAM_CHAT_ID
+        - name: TELEGRAM_TOKEN_FILE
+          value: /run/secrets/syn/TELEGRAM_TOKEN
+        - name: TELEGRAM_USER_ID
+          valueFrom:
+            secretKeyRef:
+              name: syn
+              key: TELEGRAM_USER_ID
+        ports:
+        - name: https
+          containerPort: 8443
+          protocol: TCP
+        startupProbe:
+          periodSeconds: 2
+          tcpSocket:
+            port: https
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: secrets
+          mountPath: /run/secrets/syn
+          readOnly: true
+        - name: tls
+          mountPath: /run/secrets/tls
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: syn
+      volumes:
+      - name: secrets
+        secret:
+          secretName: syn
+      - name: tls
+        secret:
+          secretName: syn-tls
