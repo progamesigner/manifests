@@ -91,7 +91,7 @@ images:
   newTag: 2026.9.23-3cd69d30e
 - name: sleipnir/sleipnir
   newName: ghcr.io/progamesigner/sleipnir
-  newTag: 2026.12.28-r222
+  newTag: 2026.12.29-r223
 - name: syn/syn
   newName: ghcr.io/progamesigner/syn
   newTag: 0.1.0
