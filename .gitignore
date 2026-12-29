@@ -20,6 +20,8 @@ components/tailscale/tailscale.env
 components/tunnels.map
 realms/access/syn.env
 realms/sandbox/agent-tokens.env
+realms/sandbox/ghcr.env
+realms/workstation/ghcr.env
 realms/workstation/sleipnir-freya.env
 realms/workstation/sleipnir-skuld.env
 realms/workstation/sleipnir-urd.env

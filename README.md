@@ -154,6 +154,8 @@ They also need the certificate of Syn, which lasts ten years:
 kubectl -n fensalir get secret syn-tls -o 'jsonpath={.data.tls\.crt}' | base64 -d > syn.crt
 ```
 
+The workstation and sandbox realms need `ghcr.env` containing `.dockerconfigjson=<DOCKER_CONFIG_JSON>` with `read:packages` access.
+
 ## Render one component
 
 You need `kubectl` 1.21 or newer, or `kustomize`, and access to GitHub. Nothing

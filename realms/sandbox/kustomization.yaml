@@ -77,6 +77,10 @@ secretGenerator:
 - name: agent-tokens
   envs:
   - agent-tokens.env
+- name: ghcr
+  envs:
+  - ghcr.env
+  type: kubernetes.io/dockerconfigjson
 transformers:
 - |-
   apiVersion: builtin

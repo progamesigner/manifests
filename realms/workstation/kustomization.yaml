@@ -22,8 +22,13 @@ configMapGenerator:
 resources:
 - controllers.yaml
 - namespaces.yaml
+- rbac.yaml
 - storages.yaml
 secretGenerator:
+- name: ghcr
+  envs:
+  - ghcr.env
+  type: kubernetes.io/dockerconfigjson
 - name: sleipnir-freya
   envs:
   - sleipnir-freya.env
