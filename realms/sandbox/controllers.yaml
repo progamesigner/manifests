@@ -26,7 +26,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       containers:
@@ -152,7 +152,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       containers:
