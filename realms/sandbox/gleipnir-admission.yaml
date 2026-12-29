@@ -61,8 +61,8 @@ spec:
       > 0 &&
       variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms.all(t,
       has(t.matchExpressions) && t.matchExpressions.exists(e, e.key ==
-      'workload.kubernetes.progamesigner.dev/kvm' && e.operator == 'Exists')))
-    message: every required node-affinity term must require the KVM label
+      'workload.kubernetes.progamesigner.dev/workstation' && e.operator == 'Exists')))
+    message: every required node-affinity term must require the workstation label
   - expression: >-
       request.operation == 'DELETE' || ((!has(variables.pod.hostNetwork) || !variables.pod.hostNetwork) && (!has(variables.pod.hostPID)
       || !variables.pod.hostPID) && (!has(variables.pod.hostIPC) || !variables.pod.hostIPC) && (!has(variables.pod.shareProcessNamespace)
@@ -200,8 +200,8 @@ spec:
       > 0 &&
       variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms.all(t,
       has(t.matchExpressions) && t.matchExpressions.exists(e, e.key ==
-      'workload.kubernetes.progamesigner.dev/kvm' && e.operator == 'Exists'))
-    message: every required node-affinity term must require the KVM label
+      'workload.kubernetes.progamesigner.dev/workstation' && e.operator == 'Exists'))
+    message: every required node-affinity term must require the workstation label
   - expression: >-
       (!has(variables.pod.hostNetwork) || !variables.pod.hostNetwork) && (!has(variables.pod.hostPID) || !variables.pod.hostPID)
       && (!has(variables.pod.hostIPC) || !variables.pod.hostIPC) && (!has(variables.pod.shareProcessNamespace)
