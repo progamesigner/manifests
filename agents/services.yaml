@@ -31,6 +31,24 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
+  name: heimdall
+spec:
+  ports:
+  - name: mcp
+    port: 7841
+    protocol: TCP
+    targetPort: mcp
+  - name: dashboard
+    port: 7842
+    protocol: TCP
+    targetPort: dashboard
+  selector:
+    app.kubernetes.io/component: heimdall
+    app.kubernetes.io/name: heimdall
+---
+apiVersion: v1
+kind: Service
+metadata:
   name: huginn
 spec:
   ports:

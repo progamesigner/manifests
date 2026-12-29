@@ -17,9 +17,23 @@ spec:
             key: API_TOKEN
       selector:
         dnsZones:
+        - progamesigner.app
         - progamesigner.com
         - progamesigner.dev
         - progamesigner.net
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: progamesigner-app
+spec:
+  commonName: progamesigner.app
+  dnsNames:
+  - progamesigner.app
+  - '*.progamesigner.app'
+  issuerRef:
+    name: letsencrypt
+  secretName: tls-app-progamesigner
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate

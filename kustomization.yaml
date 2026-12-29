@@ -29,6 +29,9 @@ images:
 - name: gna/gna
   newName: ghcr.io/progamesigner/gna
   newTag: 0.2.0
+- name: heimdall/heimdall
+  newName: ghcr.io/progamesigner/heimdall
+  newTag: 0.2.0
 - name: home-assistant/home-assistant
   newName: ghcr.io/home-assistant/home-assistant
   newTag: 2026.12.4

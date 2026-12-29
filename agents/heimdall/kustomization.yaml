@@ -1,0 +1,11 @@
+---
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+- controllers.yaml
+secretGenerator:
+- name: heimdall
+  envs:
+  - heimdall.env
+  literals:
+  - HEIMDALL_DATABASE_URL=postgresql://default:password@headless-postgresql-v18.default.svc.cluster.local:5432/heimdall

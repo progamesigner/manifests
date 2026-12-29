@@ -1,4 +1,5 @@
 agents/gna/gna.env
+agents/heimdall/heimdall.env
 agents/huginn/huginn.env
 agents/muninn/channels.json
 agents/muninn/muninn.env
