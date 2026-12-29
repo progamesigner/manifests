@@ -90,8 +90,8 @@ images:
   newName: ghcr.io/searxng/searxng
   newTag: 2026.9.23-3cd69d30e
 - name: sleipnir/sleipnir
-  newName: ghcr.io/progamesigner/sleipnir
-  newTag: 2026.12.29-r223
+  newName: ghcr.io/progamesigner/sleipnir-proprietary
+  newTag: 2026.12.29-r225
 - name: syn/syn
   newName: ghcr.io/progamesigner/syn
   newTag: 0.1.0
