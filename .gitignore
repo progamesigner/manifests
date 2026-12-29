@@ -18,6 +18,7 @@ components/tailscale/protonvpn.tw.conf
 components/tailscale/protonvpn.us.conf
 components/tailscale/tailscale.env
 components/tunnels.map
+realms/access/syn.env
 realms/sandbox/agent-tokens.env
 realms/workstation/sleipnir-freya.env
 realms/workstation/sleipnir-skuld.env

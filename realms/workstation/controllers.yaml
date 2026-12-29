@@ -27,7 +27,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       initContainers:
@@ -42,6 +42,7 @@ spec:
 
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-go /mnt/dev-data-go;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-npm /mnt/dev-data-cargo;
+          install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-agent-cli;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
@@ -76,21 +77,24 @@ spec:
         startupProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           timeoutSeconds: 10
           failureThreshold: 30
         livenessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           periodSeconds: 30
           timeoutSeconds: 10
         readinessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - ready
           timeoutSeconds: 10
           failureThreshold: 2
@@ -154,6 +158,9 @@ spec:
         - name: data
           mountPath: /home/ubuntu/.zshenv
           subPath: dev-conf-zsh/.zshenv
+        - name: data
+          mountPath: /usr/local/agent-cli
+          subPath: dev-data-agent-cli
         - name: data
           mountPath: /home/ubuntu/.agents
           subPath: dev-data-agents
@@ -383,7 +390,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       initContainers:
@@ -398,6 +405,7 @@ spec:
 
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-go /mnt/dev-data-go;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-npm /mnt/dev-data-cargo;
+          install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-agent-cli;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
@@ -432,21 +440,24 @@ spec:
         startupProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           timeoutSeconds: 10
           failureThreshold: 30
         livenessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           periodSeconds: 30
           timeoutSeconds: 10
         readinessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - ready
           timeoutSeconds: 10
           failureThreshold: 2
@@ -510,6 +521,9 @@ spec:
         - name: data
           mountPath: /home/ubuntu/.zshenv
           subPath: dev-conf-zsh/.zshenv
+        - name: data
+          mountPath: /usr/local/agent-cli
+          subPath: dev-data-agent-cli
         - name: data
           mountPath: /home/ubuntu/.agents
           subPath: dev-data-agents
@@ -739,7 +753,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       initContainers:
@@ -754,6 +768,7 @@ spec:
 
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-go /mnt/dev-data-go;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-npm /mnt/dev-data-cargo;
+          install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-agent-cli;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
@@ -788,21 +803,24 @@ spec:
         startupProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           timeoutSeconds: 10
           failureThreshold: 30
         livenessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           periodSeconds: 30
           timeoutSeconds: 10
         readinessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - ready
           timeoutSeconds: 10
           failureThreshold: 2
@@ -866,6 +884,9 @@ spec:
         - name: data
           mountPath: /home/ubuntu/.zshenv
           subPath: dev-conf-zsh/.zshenv
+        - name: data
+          mountPath: /usr/local/agent-cli
+          subPath: dev-data-agent-cli
         - name: data
           mountPath: /home/ubuntu/.agents
           subPath: dev-data-agents
@@ -1095,7 +1116,7 @@ spec:
           requiredDuringSchedulingIgnoredDuringExecution:
             nodeSelectorTerms:
             - matchExpressions:
-              - key: workload.kubernetes.progamesigner.dev/kvm
+              - key: workload.kubernetes.progamesigner.dev/workstation
                 operator: Exists
       automountServiceAccountToken: false
       initContainers:
@@ -1110,6 +1131,7 @@ spec:
 
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-go /mnt/dev-data-go;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-cache-npm /mnt/dev-data-cargo;
+          install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-agent-cli;
           install -d -o ubuntu -g ubuntu -m 0755 /mnt/dev-data-serena;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-codex-rc;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
@@ -1144,21 +1166,24 @@ spec:
         startupProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           timeoutSeconds: 10
           failureThreshold: 30
         livenessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - live
           periodSeconds: 30
           timeoutSeconds: 10
         readinessProbe:
           exec:
             command:
-            - /usr/local/bin/sleipnir-healthcheck
+            - /usr/local/bin/sleipnir
+            - healthcheck
             - ready
           timeoutSeconds: 10
           failureThreshold: 2
@@ -1222,6 +1247,9 @@ spec:
         - name: data
           mountPath: /home/ubuntu/.zshenv
           subPath: dev-conf-zsh/.zshenv
+        - name: data
+          mountPath: /usr/local/agent-cli
+          subPath: dev-data-agent-cli
         - name: data
           mountPath: /home/ubuntu/.agents
           subPath: dev-data-agents

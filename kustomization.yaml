@@ -37,16 +37,16 @@ images:
   newTag: 2026.12.3
 - name: huginn/huginn
   newName: ghcr.io/progamesigner/huginn
-  newTag: 0.18.7
+  newTag: 0.20.0
 - name: muninn/muninn-api
   newName: ghcr.io/progamesigner/muninn-api
-  newTag: 1.10.12
+  newTag: 1.10.13
 - name: muninn/muninn-search
   newName: ghcr.io/progamesigner/muninn-search
-  newTag: 1.10.12
+  newTag: 1.10.13
 - name: muninn/muninn-vault
   newName: ghcr.io/progamesigner/muninn-vault
-  newTag: 1.10.12
+  newTag: 1.10.13
 - name: network/cloudflare-warp
   newName: caomingjun/warp
   newTag: 2026.9.3927.0-2.12.0
@@ -70,7 +70,7 @@ images:
   newTag: 1.76.1
 - name: rsshub/rsshub
   newName: diygod/rsshub
-  newTag: '2026-12-27'
+  newTag: '2026-12-28'
 - name: seafile/backend
   newName: seafileltd/seafile-pro-mc
   newTag: 13.0.24
@@ -94,7 +94,10 @@ images:
   newTag: 2026.9.23-3cd69d30e
 - name: sleipnir/sleipnir
   newName: ghcr.io/progamesigner/sleipnir
-  newTag: 2026.12.26-r219
+  newTag: 2026.12.29-r223
+- name: syn/syn
+  newName: ghcr.io/progamesigner/syn
+  newTag: 0.1.0
 - name: syncthing/relaysrv
   newName: syncthing/relaysrv
   newTag: 2.0.3
@@ -177,17 +180,17 @@ patches:
       replicas: 0
 replacements:
 - source:
+    fieldPath: spec.template.spec.containers.[name=runtime].image
     kind: DaemonSet
     name: prepull
     namespace: lyngvi
-    fieldPath: spec.template.spec.containers.[name=runtime].image
   targets:
-  - select:
+  - fieldPaths:
+    - data.runtime-image
+    select:
       kind: ConfigMap
       name: gleipnir
       namespace: lyngvi
-    fieldPaths:
-    - data.runtime-image
 resources:
 - agents
 - components

@@ -37,7 +37,8 @@ you only read that directory:
   replaces it with the real name and a fixed tag. The entries for `agents/`
   and `components/` are in the root file, those for `services/` in
   `services/kustomization.yaml`, and those for `kubernetes/` and `realms/` in
-  each directory, except the ones for `realms/workstation/`.
+  each directory, except the ones for `realms/access/` and `realms/workstation/`,
+  which are in the root file too.
 - Addresses, replica counts and other values that belong to this one cluster are
   patches in the tree's `kustomization.yaml`.
 
@@ -55,7 +56,7 @@ changes the objects of the realms listed before it.
 
 | Directory | Namespace | What is in it |
 |---|---|---|
-| `realms/access/` | `fensalir` | The accounts that Syn issues short-lived Kubernetes credentials for, and their permissions |
+| `realms/access/` | `fensalir` | Syn, which issues short-lived Kubernetes credentials to the workstations, and the accounts it issues them for |
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 | `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
 
@@ -133,6 +134,25 @@ The `user` account can read no ConfigMaps or Secrets. It cannot read the logs in
 `idavoll` and `lyngvi`, because they hold the output of private work. Never bind
 these roles in `fensalir` or with a ClusterRoleBinding, which would also cover
 `fensalir`.
+
+Syn may only create tokens for these two accounts. Only the workstations reach it,
+at `https://syn.fensalir.svc.cluster.local:8443`.
+
+`syn.env` has these lines, without quotes:
+
+```
+SYN_CLIENT_KEY=KEY
+TELEGRAM_CHAT_ID=NUMBER
+TELEGRAM_TOKEN=TOKEN
+TELEGRAM_USER_ID=NUMBER
+```
+
+`KEY` is the key the workstations share, for example from `openssl rand -hex 32`.
+They also need the certificate of Syn, which lasts ten years:
+
+```sh
+kubectl -n fensalir get secret syn-tls -o 'jsonpath={.data.tls\.crt}' | base64 -d > syn.crt
+```
 
 ## Render one component
 
