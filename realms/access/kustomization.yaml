@@ -14,6 +14,11 @@ resources:
 - rbac.yaml
 - services.yaml
 secretGenerator:
+- name: gna
+  envs:
+  - gna.env
+  literals:
+  - GNA_DATABASE_URL=postgresql://default:password@headless-postgresql-v18.default.svc.cluster.local:5432/gna
 - name: lofn
   envs:
   - lofn.env

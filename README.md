@@ -56,7 +56,7 @@ changes the objects of the realms listed before it.
 
 | Directory | Namespace | What is in it |
 |---|---|---|
-| `realms/access/` | `fensalir` | Lofn, which signs people, agents and machines in; Syn, which issues short-lived Kubernetes credentials to the workstations, and the accounts it issues them for |
+| `realms/access/` | `fensalir` | Gná, which watches external accounts for changes; Lofn, which signs people, agents and machines in; Syn, which issues short-lived Kubernetes credentials to the workstations, and the accounts it issues them for |
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 | `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
 
