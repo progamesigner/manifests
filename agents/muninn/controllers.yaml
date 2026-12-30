@@ -76,18 +76,18 @@ spec:
         livenessProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: mcp
           timeoutSeconds: 5
         readinessProbe:
           httpGet:
             path: /readyz
-            port: 8000
+            port: mcp
           periodSeconds: 5
           timeoutSeconds: 5
         startupProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: mcp
           failureThreshold: 120
           periodSeconds: 5
           timeoutSeconds: 5
@@ -206,18 +206,18 @@ spec:
         livenessProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: health
           timeoutSeconds: 5
         readinessProbe:
           httpGet:
             path: /readyz
-            port: 8000
+            port: health
           periodSeconds: 5
           timeoutSeconds: 5
         startupProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: health
           failureThreshold: 120
           periodSeconds: 5
           timeoutSeconds: 5
@@ -434,18 +434,18 @@ spec:
         livenessProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: health
           timeoutSeconds: 5
         readinessProbe:
           httpGet:
             path: /readyz
-            port: 8000
+            port: health
           periodSeconds: 5
           timeoutSeconds: 5
         startupProbe:
           httpGet:
             path: /healthz
-            port: 8000
+            port: health
           failureThreshold: 120
           periodSeconds: 5
           timeoutSeconds: 5
