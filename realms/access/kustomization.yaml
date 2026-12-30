@@ -1,6 +1,10 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+configMapGenerator:
+- name: lofn
+  literals:
+  - 'LOFN_CONFIG={"issuer":"https://auth.progamesigner.app","services":{"https://syn.fensalir.svc.cluster.local:8443":{"key":{"crv":"P-256","kty":"EC","x":"l294yIU2vCr02sEoQ33enlQ0M0MjplT2C6zXTXofpe0","y":"lwvmsxVcek6jbfYhnUTCN1oVqXbXPPNy4UZ1piPYSBs"},"scopes":["syn"]}}}'
 resources:
 - certificates.yaml
 - controllers.yaml
@@ -10,6 +14,9 @@ resources:
 - rbac.yaml
 - services.yaml
 secretGenerator:
+- name: lofn
+  envs:
+  - lofn.env
 - name: syn
   envs:
   - syn.env

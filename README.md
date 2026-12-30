@@ -56,7 +56,7 @@ changes the objects of the realms listed before it.
 
 | Directory | Namespace | What is in it |
 |---|---|---|
-| `realms/access/` | `fensalir` | Syn, which issues short-lived Kubernetes credentials to the workstations, and the accounts it issues them for |
+| `realms/access/` | `fensalir` | Lofn, which signs people, agents and machines in; Syn, which issues short-lived Kubernetes credentials to the workstations, and the accounts it issues them for |
 | `realms/sandbox/` | `lyngvi` | Isolated agent runs: their limits, account, admission and network rules, storage, and the proxy they go out through. The program that starts the runs is in a private repository |
 | `realms/workstation/` | `idavoll` | The Sleipnir workstations, where the coding agents run |
 
@@ -137,6 +137,16 @@ these roles in `fensalir` or with a ClusterRoleBinding, which would also cover
 
 Syn may only create tokens for these two accounts. Only the workstations reach it,
 at `https://syn.fensalir.svc.cluster.local:8443`.
+
+Lofn signs people, agents and machines in, and Cloudflare Tunnel sends its public
+host name to port 7841. `lofn.env` has the PostgreSQL connection string and the
+signing keys, as the [Lofn README](https://github.com/progamesigner/lofn#run)
+describes:
+
+```
+LOFN_DATABASE_URL=URL
+LOFN_SIGNING_KEYS=JSON
+```
 
 `syn.env` has these lines, without quotes:
 
