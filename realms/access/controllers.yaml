@@ -13,8 +13,6 @@ spec:
     matchLabels:
       app.kubernetes.io/component: syn
       app.kubernetes.io/name: syn
-  strategy:
-    type: Recreate
   template:
     metadata:
       labels:
