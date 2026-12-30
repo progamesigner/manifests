@@ -28,17 +28,9 @@ spec:
         image: gna/gna:latest
         args:
         - serve
-        env:
-        - name: GNA_DATABASE_URL
-          valueFrom:
-            secretKeyRef:
-              name: gna
-              key: GNA_DATABASE_URL
-        - name: GNA_SECRET_KEY
-          valueFrom:
-            secretKeyRef:
-              name: gna
-              key: GNA_SECRET_KEY
+        envFrom:
+        - secretRef:
+            name: gna
         resources:
           limits:
             cpu: 300m
