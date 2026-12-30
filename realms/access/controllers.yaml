@@ -84,6 +84,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       serviceAccountName: syn
+      terminationGracePeriodSeconds: 170
       volumes:
       - name: secrets
         secret:

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - certificates.yaml
 - controllers.yaml
+- leases.yaml
 - namespaces.yaml
 - policies.yaml
 - rbac.yaml
