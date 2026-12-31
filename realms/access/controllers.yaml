@@ -116,6 +116,10 @@ spec:
         - name: https
           containerPort: 8443
           protocol: TCP
+        lifecycle:
+          preStop:
+            sleep:
+              seconds: 5
         startupProbe:
           periodSeconds: 2
           tcpSocket:
