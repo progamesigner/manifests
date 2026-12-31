@@ -22,7 +22,7 @@ images:
   newTag: 29.8.1-dind
 - name: fulla/fulla
   newName: ghcr.io/progamesigner/fulla
-  newTag: 0.1.0
+  newTag: 0.2.0
 - name: ghcr.io/progamesigner/gleanleaf
   newTag: 0.1.0
 - name: gloomhaven/client
