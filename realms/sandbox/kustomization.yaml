@@ -8,6 +8,9 @@ configMapGenerator:
 - name: egress-ca-cert
   files:
   - ca.crt=egress-ca.crt
+- name: gleipnir-ca
+  files:
+  - ca.crt=gleipnir-ca.crt
 - name: run-tools
   files:
   - fresh-services=fresh-services.sh

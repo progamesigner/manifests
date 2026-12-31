@@ -2,6 +2,9 @@
 
 Port 8080 serves the runs: HTTPS to the hosts in ALLOW, and to Muninn.
 Port 8081 serves prepare Jobs: HTTPS to any public host but the API and Muninn, so without tokens.
+Port 8082 serves the runs of the Gleipnir service: HTTPS to the hosts in ALLOW. A run sends its run
+token with CONNECT, and Gleipnir names its seat, so its placeholder is ignored. An open connection is
+checked again every RECHECK seconds and cut when the run has ended.
 
 The files in TOKENS_DIR name the seats: <seat>.claude, and <seat>.muninn for a seat with Muninn.
 A run holds only a placeholder with its seat, which becomes the token of that seat. Any other
@@ -18,18 +21,24 @@ import json
 import os
 import re
 import socket
+import ssl
 import time
+import urllib.error
+import urllib.request
 
-from mitmproxy import http
+from mitmproxy import ctx, http
 
 INTERCEPT = 'api.anthropic.com'
 ALLOW = frozenset({INTERCEPT, 'pypi.org', 'files.pythonhosted.org', 'proxy.golang.org', 'sum.golang.org'})
-RUNS_PORT, PREPARE_PORT = 8080, 8081
+RUNS_PORT, PREPARE_PORT, GLEIPNIR_PORT = 8080, 8081, 8082
 PLACEHOLDER = 'sk-ant-oat01-placeholder-'
 MUNINN, MUNINN_PATH = 'memory.progamesigner.dev', '/mcp'
 MUNINN_PLACEHOLDER = 'muninn-placeholder-'
 MUNINN_METHODS = frozenset({'POST', 'GET', 'DELETE'})  # MCP streamable HTTP
 MUNINN_UPSTREAM, MUNINN_UPSTREAM_PORT = 'headless-muninn.default.svc.cluster.local', 8000
+RECHECK, UNREACHABLE = 15, 60
+SEATS = {}  # client connection id: seat, for the connections that Gleipnir admitted
+WATCHERS = set()  # or asyncio could drop a running task
 
 
 class BadTokens(Exception):
@@ -78,6 +87,8 @@ def allowed(flow, host):
     port = flow.client_conn.sockname[1]
     if port == RUNS_PORT:
         return host in ALLOW or (host == MUNINN and bool(MUNINN_TOKENS))
+    if port == GLEIPNIR_PORT:
+        return host in ALLOW
     # prepare never reaches the two hosts with tokens, in any spelling (case, trailing dot)
     return port == PREPARE_PORT and host.lower().rstrip('.') not in (INTERCEPT, MUNINN)
 
@@ -88,10 +99,66 @@ def deny(flow, why):
     flow.response = http.Response.make(403, b'egress: denied (%s)\n' % why.encode(), {'content-type': 'text/plain'})
 
 
-def http_connect(flow):
+def ask_gleipnir(path, token=''):
+    """What Gleipnir answers, or None when it refuses. Raises when there is no answer."""
+    req = urllib.request.Request(os.environ['GLEIPNIR_URL'] + path, headers={'Authorization': 'Bearer ' + token})
+    tls = ssl.create_default_context(cafile=os.environ['GLEIPNIR_CA'])
+    try:
+        with urllib.request.urlopen(req, timeout=5, context=tls) as r:
+            return json.loads(r.read() or b'{}')
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            return None
+        raise
+
+
+async def watch(client, run):
+    """Cut the connection when its run ends or Gleipnir stays silent. The run token expires earlier."""
+    loop = asyncio.get_running_loop()
+    path = '/v1/live/%s/%s' % (run['pod_name'], run['pod_uid'])
+    deadline, live = loop.time() + UNREACHABLE, True
+    while live and client.connected:
+        try:
+            async with asyncio.timeout_at(deadline):
+                await asyncio.sleep(RECHECK)
+                live = await asyncio.to_thread(ask_gleipnir, path) is not None
+            deadline = loop.time() + UNREACHABLE
+        except Exception:
+            live = loop.time() < deadline
+    if not live:
+        log('cut', run=run['run_id'])
+        for handler in list(ctx.master.addons.get('proxyserver').connections.values()):
+            if handler.client.id == client.id:
+                for io in list(handler.transports.values()):
+                    if io.writer:
+                        io.writer.transport.abort()
+    SEATS.pop(client.id, None)
+
+
+async def admit(flow):
+    """Whether Gleipnir knows the run token of this CONNECT."""
+    auth = flow.request.headers.pop('proxy-authorization', '')
+    try:
+        run = await asyncio.to_thread(ask_gleipnir, '/v1/run', auth.removeprefix('Bearer '))
+    except Exception:
+        deny(flow, 'gleipnir is unavailable')
+        return False
+    if run is None:
+        deny(flow, 'unknown run token')
+        return False
+    SEATS[flow.client_conn.id] = run['seat']
+    task = asyncio.create_task(watch(flow.client_conn, run))
+    WATCHERS.add(task)
+    task.add_done_callback(WATCHERS.discard)
+    return True
+
+
+async def http_connect(flow):
     req = flow.request
     if not allowed(flow, req.host) or req.port != 443:
         return deny(flow, 'host not on allowlist')
+    if flow.client_conn.sockname[1] == GLEIPNIR_PORT and not await admit(flow):
+        return
     log('connect', listener=flow.client_conn.sockname[1], host=req.host)
 
 
@@ -131,6 +198,9 @@ def request(flow):
     req = flow.request
     if req.scheme != 'https' or not allowed(flow, req.pretty_host):
         return deny(flow, 'host not on allowlist')
+    gleipnir = flow.client_conn.sockname[1] == GLEIPNIR_PORT
+    if gleipnir and flow.client_conn.id not in SEATS:
+        return deny(flow, 'no run token')
     if req.pretty_host == MUNINN:
         return muninn_request(flow)
     if req.pretty_host != INTERCEPT:
@@ -141,6 +211,8 @@ def request(flow):
     seat = None
     if auth is not None:
         token = auth[7:] if auth.startswith('Bearer ') else None
+        if gleipnir:
+            token = PLACEHOLDER + SEATS[flow.client_conn.id]
         if token not in TOKENS:
             return deny(flow, 'unknown credential')
         req.headers['authorization'] = 'Bearer ' + TOKENS[token]

@@ -14,5 +14,9 @@ spec:
     port: 8081
     protocol: TCP
     targetPort: prepare
+  - name: gleipnir
+    port: 8082
+    protocol: TCP
+    targetPort: gleipnir
   selector:
     app.kubernetes.io/name: egress

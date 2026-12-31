@@ -37,12 +37,16 @@ spec:
         - >-
           umask 077 && cat /leaf/tls.key /leaf/tls.crt > /mitm/anthropic.pem && cp /leaf/tls.crt /mitm/loaded.crt &&
           cat /leaf-muninn/tls.key /leaf-muninn/tls.crt > /mitm/muninn.pem && cp /leaf-muninn/tls.crt /mitm/loaded-muninn.crt &&
-          exec mitmdump --mode regular@8080 --mode regular@8081 --set confdir=/mitm
+          exec mitmdump --mode regular@8080 --mode regular@8081 --mode regular@8082 --set confdir=/mitm
           --certs 'api.anthropic.com=/mitm/anthropic.pem'
           --certs 'memory.progamesigner.dev=/mitm/muninn.pem'
           --allow-hosts '^(api\.anthropic\.com|memory\.progamesigner\.dev)(:443)?$'
           --set connection_strategy=lazy --set termlog_verbosity=warn --set flow_detail=0 -s /addon/allowlist.py
         env:
+        - name: GLEIPNIR_CA
+          value: /gleipnir-ca/ca.crt
+        - name: GLEIPNIR_URL
+          value: https://gleipnir.default.svc:8443
         - name: TOKENS_DIR
           value: /secrets
         livenessProbe:
@@ -58,6 +62,8 @@ spec:
           containerPort: 8080
         - name: prepare
           containerPort: 8081
+        - name: gleipnir
+          containerPort: 8082
         readinessProbe:
           periodSeconds: 5
           tcpSocket:
@@ -78,6 +84,9 @@ spec:
         volumeMounts:
         - name: addon
           mountPath: /addon
+          readOnly: true
+        - name: gleipnir-ca
+          mountPath: /gleipnir-ca
           readOnly: true
         - name: leaf
           mountPath: /leaf
@@ -106,6 +115,9 @@ spec:
       - name: addon
         configMap:
           name: egress-addon
+      - name: gleipnir-ca
+        configMap:
+          name: gleipnir-ca
       - name: leaf
         secret:
           defaultMode: 288

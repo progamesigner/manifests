@@ -30,6 +30,14 @@ spec:
     ports:
     - port: 8081
       protocol: TCP
+  - from:
+    - podSelector:
+        matchExpressions:
+        - key: gleipnir.progamesigner.dev/execution
+          operator: Exists
+    ports:
+    - port: 8082
+      protocol: TCP
   podSelector:
     matchLabels:
       app.kubernetes.io/name: egress
@@ -80,9 +88,65 @@ spec:
         matchLabels:
           app.kubernetes.io/component: muninn-api
           app.kubernetes.io/name: muninn
+  - ports:
+    - port: 8443
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: default
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/component: gleipnir
+          app.kubernetes.io/name: gleipnir
   podSelector:
     matchLabels:
       app.kubernetes.io/name: egress
+  policyTypes:
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gleipnir-runs-egress
+spec:
+  egress:
+  - ports:
+    - port: 53
+      protocol: UDP
+    - port: 53
+      protocol: TCP
+    to:
+    - ipBlock:
+        cidr: 10.16.0.8/32
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: coredns
+  - ports:
+    - port: 8082
+      protocol: TCP
+    to:
+    - podSelector:
+        matchLabels:
+          app.kubernetes.io/name: egress
+  - ports:
+    - port: 8443
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: default
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/component: gleipnir
+          app.kubernetes.io/name: gleipnir
+  podSelector:
+    matchExpressions:
+    - key: gleipnir.progamesigner.dev/execution
+      operator: Exists
   policyTypes:
   - Egress
 ---
