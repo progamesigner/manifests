@@ -1,0 +1,6 @@
+---
+version: 1
+database_url: ${HEIMDALL_DATABASE_URL}
+owner_token: ${HEIMDALL_OWNER_TOKEN}
+public_addr: 0.0.0.0:7841
+owner_addr: 0.0.0.0:7842

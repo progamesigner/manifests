@@ -21,10 +21,45 @@ spec:
         app.kubernetes.io/part-of: agents
     spec:
       automountServiceAccountToken: false
+      initContainers:
+      - name: migrate
+        image: heimdall/heimdall:latest
+        command:
+        - /dbmate
+        args:
+        - --env
+        - HEIMDALL_DATABASE_URL
+        - --migrations-dir
+        - /migrations
+        - --no-dump-schema
+        - --migration-lock
+        - migrate
+        envFrom:
+        - secretRef:
+            name: heimdall
+        resources:
+          limits:
+            cpu: 200m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsGroup: 65532
+          runAsNonRoot: true
+          runAsUser: 65532
       containers:
       - name: heimdall
         image: heimdall/heimdall:latest
+        args:
+        - serve
         envFrom:
+        - configMapRef:
+            name: heimdall
         - secretRef:
             name: heimdall
         ports:
@@ -61,6 +96,15 @@ spec:
           runAsGroup: 65532
           runAsNonRoot: true
           runAsUser: 65532
+        volumeMounts:
+        - name: config
+          mountPath: /etc/heimdall/config.yaml
+          readOnly: true
+          subPath: config.yaml
       enableServiceLinks: false
       serviceAccountName: default
       terminationGracePeriodSeconds: 45
+      volumes:
+      - name: config
+        configMap:
+          name: heimdall
