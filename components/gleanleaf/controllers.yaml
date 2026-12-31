@@ -28,17 +28,9 @@ spec:
         image: ghcr.io/progamesigner/gleanleaf:latest
         args:
         - serve
-        env:
-        - name: GLEANLEAF_DB
-          valueFrom:
-            secretKeyRef:
-              key: GLEANLEAF_DB
-              name: gleanleaf
-        - name: GLEANLEAF_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              key: GLEANLEAF_PASSWORD
-              name: gleanleaf
+        envFrom:
+        - secretRef:
+            name: gleanleaf
         ports:
         - name: http
           containerPort: 8080
