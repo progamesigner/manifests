@@ -143,3 +143,36 @@ spec:
   policyTypes:
   - Egress
   - Ingress
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: fulla
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: fulla
+      app.kubernetes.io/name: fulla
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: lofn
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: lofn
+      app.kubernetes.io/name: lofn
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: syn
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: syn
+      app.kubernetes.io/name: syn
