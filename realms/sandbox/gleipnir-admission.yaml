@@ -50,9 +50,10 @@ spec:
       && !variables.pod.enableServiceLinks)
     message: run isolation and account are fixed
   - expression: >-
-      request.operation == 'DELETE' || (has(variables.pod.activeDeadlineSeconds) && variables.pod.activeDeadlineSeconds
-      >= 1 && variables.pod.activeDeadlineSeconds <= 300 && variables.pod.terminationGracePeriodSeconds == 5)
-    message: Pod deadline is at most 300 seconds
+      request.operation == 'DELETE' || (has(variables.pod.activeDeadlineSeconds) &&
+      variables.pod.activeDeadlineSeconds >= 1 && variables.pod.activeDeadlineSeconds <= 14400 &&
+      variables.pod.terminationGracePeriodSeconds == 5)
+    message: Pod deadline is at most four hours
   - expression: >-
       request.operation == 'DELETE' || (has(variables.pod.affinity) &&
       has(variables.pod.affinity.nodeAffinity) &&
@@ -69,10 +70,11 @@ spec:
       || !variables.pod.shareProcessNamespace))
     message: no host namespaces or shared processes
   - expression: >-
-      request.operation == 'DELETE' || ((!has(variables.pod.initContainers) || size(variables.pod.initContainers)
-      == 0) && (!has(variables.pod.ephemeralContainers) || size(variables.pod.ephemeralContainers) == 0) && (!has(variables.pod.imagePullSecrets)
-      || size(variables.pod.imagePullSecrets) == 0) && (!has(variables.pod.resourceClaims) || size(variables.pod.resourceClaims)
-      == 0) && (!has(variables.pod.schedulingGates) || size(variables.pod.schedulingGates) == 0))
+      request.operation == 'DELETE' || (has(variables.pod.initContainers) && size(variables.pod.initContainers) ==
+      1 && (!has(variables.pod.ephemeralContainers) || size(variables.pod.ephemeralContainers) == 0) &&
+      (!has(variables.pod.imagePullSecrets) || size(variables.pod.imagePullSecrets) == 0) &&
+      (!has(variables.pod.resourceClaims) || size(variables.pod.resourceClaims) == 0) &&
+      (!has(variables.pod.schedulingGates) || size(variables.pod.schedulingGates) == 0))
     message: no extra containers, image credentials or resource claims
   - expression: >-
       request.operation == 'DELETE' || (has(variables.pod.securityContext) && variables.pod.securityContext.runAsNonRoot
@@ -83,12 +85,19 @@ spec:
     message: fixed nonroot sandbox identity and seccomp
   - expression: >-
       request.operation == 'DELETE' || (size(variables.pod.containers) == 1 && variables.pod.containers.all(c,
-      c.name == 'worker' && c.image == params.data['runtime-image'] && c.workingDir == '/workspace' && has(c.command)
-      && size(c.command) >= 1 && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) && (!has(c.args)
-      || size(c.args) == 0)))
+      c.name == 'worker' && c.image == params.data['runtime-image'] && c.workingDir == '/workspace' &&
+      has(c.command) && size(c.command) >= 1 && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) &&
+      (!has(c.args) || size(c.args) == 0)))
     message: exactly one worker using the configured runtime image
   - expression: >-
-      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      request.operation == 'DELETE' || (variables.pod.initContainers.all(c, c.name == 'link' && c.image ==
+      params.data['gleipnir-image'] && has(c.restartPolicy) && c.restartPolicy == 'Always' && size(c.command) == 4
+      && c.command[0] == '/gleipnir' && c.command[1] == 'link' && (!has(c.args) || size(c.args) == 0) &&
+      has(c.startupProbe) && has(c.startupProbe.exec) && c.startupProbe.exec.command == ['/gleipnir', 'ready'] &&
+      (!has(c.env) || size(c.env) == 0)))
+    message: the only init container is the link sidecar using the configured Gleipnir image
+  - expression: >-
+      request.operation == 'DELETE' || ((variables.pod.containers + variables.pod.initContainers).all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
       && !c.securityContext.allowPrivilegeEscalation && c.securityContext.readOnlyRootFilesystem && (!has(c.securityContext.privileged)
       || !c.securityContext.privileged) && c.securityContext.capabilities.drop == ['ALL'] && (!has(c.securityContext.capabilities.add)
       || size(c.securityContext.capabilities.add) == 0) && (!has(c.securityContext.runAsUser) || c.securityContext.runAsUser
@@ -97,35 +106,55 @@ spec:
       == 'RuntimeDefault') && !has(c.securityContext.procMount) && !has(c.securityContext.seLinuxOptions)))
     message: no privilege, capabilities or security overrides
   - expression: >-
-      request.operation == 'DELETE' || (variables.pod.containers.all(c, (!has(c.envFrom) || size(c.envFrom) ==
-      0) && has(c.env) && size(c.env) == 2 && c.env.all(e, !has(e.valueFrom) && ((e.name == 'HOME' && e.value
-      == '/workspace') || (e.name == 'TMPDIR' && e.value == '/tmp'))) && (!has(c.ports) || size(c.ports) == 0)
-      && !has(c.lifecycle)))
-    message: fixed environment with no external references or ports
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.env) && size(c.env) <= 16 &&
+      c.env.all(e, !has(e.valueFrom)) && c.env.exists(e, e.name == 'HOME' && has(e.value) && e.value ==
+      '/workspace') && c.env.exists(e, e.name == 'TMPDIR' && has(e.value) && e.value == '/tmp') && c.env.exists(e,
+      e.name == 'HTTPS_PROXY' && has(e.value) && e.value == 'http://127.0.0.1:8080') && c.env.exists(e, e.name ==
+      'NODE_EXTRA_CA_CERTS' && has(e.value) && e.value == '/etc/gleipnir/ca/ca.crt')) && (variables.pod.containers
+      + variables.pod.initContainers).all(c, (!has(c.envFrom) || size(c.envFrom) == 0) && (!has(c.ports) ||
+      size(c.ports) == 0) && !has(c.lifecycle)))
+    message: environment without external references, and no ports
   - expression: >-
-      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.resources) && has(c.resources.limits)
-      && has(c.resources.requests) && ['cpu', 'memory', 'ephemeral-storage'].all(k, k in c.resources.limits &&
-      k in c.resources.requests) && size(c.resources.limits) == 3 && size(c.resources.requests) == 3 && quantity(c.resources.limits['cpu']).compareTo(quantity('1000m'))
-      == 0 && quantity(c.resources.limits['memory']).compareTo(quantity('1Gi')) == 0 && quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('1Gi'))
-      == 0 && quantity(c.resources.requests['cpu']).compareTo(quantity('100m')) == 0 && quantity(c.resources.requests['memory']).compareTo(quantity('128Mi'))
-      == 0 && quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0))
-    message: fixed resource requests and limits
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, has(c.resources.limits) &&
+      has(c.resources.requests) && ['cpu', 'memory', 'ephemeral-storage'].all(k, k in c.resources.limits && k in
+      c.resources.requests) && size(c.resources.limits) == 3 && size(c.resources.requests) == 3 &&
+      quantity(c.resources.limits['cpu']).compareTo(quantity('4')) <= 0 &&
+      quantity(c.resources.limits['memory']).compareTo(quantity('8Gi')) <= 0 &&
+      quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('10Gi')) == 0 &&
+      quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0) &&
+      variables.pod.initContainers.all(c, has(c.resources.limits) && has(c.resources.requests) && ['cpu',
+      'memory', 'ephemeral-storage'].all(k, k in c.resources.limits && k in c.resources.requests) &&
+      size(c.resources.limits) == 3 && size(c.resources.requests) == 3 &&
+      quantity(c.resources.limits['cpu']).compareTo(quantity('1')) == 0 &&
+      quantity(c.resources.limits['memory']).compareTo(quantity('256Mi')) == 0 &&
+      quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('64Mi')) == 0 &&
+      quantity(c.resources.requests['cpu']).compareTo(quantity('50m')) == 0 &&
+      quantity(c.resources.requests['memory']).compareTo(quantity('64Mi')) == 0 &&
+      quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0))
+    message: bounded resource requests and limits
   - expression: >-
-      request.operation == 'DELETE' || (has(variables.pod.volumes) && size(variables.pod.volumes) == 3 && variables.pod.volumes.all(v,
-      (v.name == 'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('768Mi'))
-      == 0 && (!has(v.emptyDir.medium) || v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) &&
-      has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('128Mi')) == 0 && (!has(v.emptyDir.medium)
-      || v.emptyDir.medium == '')) || (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode ==
-      288 && size(v.projected.sources) == 1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
-      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 && v.projected.sources[0].serviceAccountToken.path
-      == 'token')))
-    message: only bounded emptyDirs and the single audience-bound token projection
+      request.operation == 'DELETE' || (has(variables.pod.volumes) && size(variables.pod.volumes) == 4 &&
+      variables.pod.volumes.all(v, (v.name == 'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) &&
+      quantity(v.emptyDir.sizeLimit).compareTo(quantity('8Gi')) == 0 && (!has(v.emptyDir.medium) ||
+      v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) &&
+      quantity(v.emptyDir.sizeLimit).compareTo(quantity('1Gi')) == 0 && (!has(v.emptyDir.medium) ||
+      v.emptyDir.medium == '')) || (v.name == 'ca' && has(v.configMap) && v.configMap.name == params.data['gleipnir-ca']) ||
+      (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode == 288 && size(v.projected.sources) ==
+      1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
+      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 &&
+      v.projected.sources[0].serviceAccountToken.path == 'token')))
+    message: only bounded emptyDirs, the CA and the single audience-bound token projection
   - expression: >-
-      request.operation == 'DELETE' || (variables.pod.containers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m,
-      !has(m.subPath) && !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath
-      == '/workspace') || (m.name == 'tmp' && m.mountPath == '/tmp') || (m.name == 'run-token' && m.mountPath
-      == '/var/run/gleipnir' && m.readOnly))) && (!has(c.volumeDevices) || size(c.volumeDevices) == 0)))
-    message: only the three fixed mounts
+      request.operation == 'DELETE' || (variables.pod.containers.all(c, size(c.volumeMounts) == 3 &&
+      c.volumeMounts.all(m, !has(m.subPath) && !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name ==
+      'workspace' && m.mountPath == '/workspace') || (m.name == 'tmp' && m.mountPath == '/tmp') || (m.name == 'ca'
+      && m.mountPath == '/etc/gleipnir/ca' && has(m.readOnly) && m.readOnly))) && (!has(c.volumeDevices) ||
+      size(c.volumeDevices) == 0)) && variables.pod.initContainers.all(c, size(c.volumeMounts) == 3 &&
+      c.volumeMounts.all(m, !has(m.subPath) && !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name ==
+      'workspace' && m.mountPath == '/workspace') || (m.name == 'ca' && m.mountPath == '/etc/gleipnir/ca' &&
+      has(m.readOnly) && m.readOnly) || (m.name == 'run-token' && m.mountPath == '/var/run/gleipnir' &&
+      has(m.readOnly) && m.readOnly))) && (!has(c.volumeDevices) || size(c.volumeDevices) == 0)))
+    message: only the fixed mounts, with the run token in the link sidecar alone
   - expression: >-
       request.operation == 'DELETE' || (has(variables.meta.labels) && variables.meta.labels['gleipnir.progamesigner.dev/managed-by']
       == 'gleipnir' && variables.meta.labels['gleipnir.progamesigner.dev/execution'] == variables.runID && !('gleipnir.progamesigner.dev/run'
@@ -190,9 +219,9 @@ spec:
       && variables.pod.restartPolicy == 'Never' && has(variables.pod.enableServiceLinks) && !variables.pod.enableServiceLinks
     message: run isolation and account are fixed
   - expression: >-
-      has(variables.pod.activeDeadlineSeconds) && variables.pod.activeDeadlineSeconds >= 1 && variables.pod.activeDeadlineSeconds
-      <= 300 && variables.pod.terminationGracePeriodSeconds == 5
-    message: Pod deadline is at most 300 seconds
+      has(variables.pod.activeDeadlineSeconds) && variables.pod.activeDeadlineSeconds >= 1 &&
+      variables.pod.activeDeadlineSeconds <= 14400 && variables.pod.terminationGracePeriodSeconds == 5
+    message: Pod deadline is at most four hours
   - expression: >-
       has(variables.pod.affinity) && has(variables.pod.affinity.nodeAffinity) &&
       has(variables.pod.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution) &&
@@ -208,11 +237,13 @@ spec:
       || !variables.pod.shareProcessNamespace)
     message: no host namespaces or shared processes
   - expression: >-
-      (!has(variables.pod.initContainers) || size(variables.pod.initContainers) == 0) && (!has(variables.pod.ephemeralContainers)
-      || size(variables.pod.ephemeralContainers) == 0) && (!has(variables.pod.imagePullSecrets) || size(variables.pod.imagePullSecrets)
-      == 0) && (!has(variables.pod.resourceClaims) || size(variables.pod.resourceClaims) == 0) && (!has(variables.pod.schedulingGates)
-      || size(variables.pod.schedulingGates) == 0)
-    message: no extra containers, image credentials or resource claims
+      has(variables.pod.initContainers) && size(variables.pod.initContainers) == 1 &&
+      (!has(variables.pod.ephemeralContainers) || size(variables.pod.ephemeralContainers) == 0) &&
+      (!has(variables.pod.imagePullSecrets) || variables.pod.imagePullSecrets.all(s,
+      s.name.matches('^ghcr(-[a-z0-9]+)?$'))) && (!has(variables.pod.resourceClaims) ||
+      size(variables.pod.resourceClaims) == 0) && (!has(variables.pod.schedulingGates) ||
+      size(variables.pod.schedulingGates) == 0)
+    message: no extra containers or resource claims, and no image credentials but those of the account
   - expression: >-
       has(variables.pod.securityContext) && variables.pod.securityContext.runAsNonRoot && variables.pod.securityContext.runAsUser
       == 1000 && variables.pod.securityContext.runAsGroup == 1000 && variables.pod.securityContext.fsGroup ==
@@ -220,13 +251,19 @@ spec:
       || size(variables.pod.securityContext.sysctls) == 0) && !has(variables.pod.securityContext.seLinuxOptions)
     message: fixed nonroot sandbox identity and seccomp
   - expression: >-
-      size(variables.pod.containers) == 1 && variables.pod.containers.all(c, c.name == 'worker' && size(c.image)
-      > 0 && !c.image.endsWith(':latest') && c.workingDir == '/workspace' && has(c.command) && size(c.command)
-      >= 1 && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) && (!has(c.args) || size(c.args) ==
-      0))
+      size(variables.pod.containers) == 1 && variables.pod.containers.all(c, c.name == 'worker' && size(c.image) >
+      0 && !c.image.endsWith(':latest') && c.workingDir == '/workspace' && has(c.command) && size(c.command) >= 1
+      && size(c.command) <= 64 && c.command.all(x, size(x) <= 16384) && (!has(c.args) || size(c.args) == 0))
     message: exactly one worker with a nonempty image that does not end in :latest
   - expression: >-
-      variables.pod.containers.all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
+      variables.pod.initContainers.all(c, c.name == 'link' && size(c.image) > 0 && !c.image.endsWith(':latest') &&
+      has(c.restartPolicy) && c.restartPolicy == 'Always' && size(c.command) == 4 && c.command[0] == '/gleipnir'
+      && c.command[1] == 'link' && (!has(c.args) || size(c.args) == 0) && has(c.startupProbe) &&
+      has(c.startupProbe.exec) && c.startupProbe.exec.command == ['/gleipnir', 'ready'] && (!has(c.env) ||
+      size(c.env) == 0))
+    message: the only init container is the link sidecar
+  - expression: >-
+      (variables.pod.containers + variables.pod.initContainers).all(c, has(c.securityContext) && has(c.securityContext.allowPrivilegeEscalation)
       && !c.securityContext.allowPrivilegeEscalation && c.securityContext.readOnlyRootFilesystem && (!has(c.securityContext.privileged)
       || !c.securityContext.privileged) && c.securityContext.capabilities.drop == ['ALL'] && (!has(c.securityContext.capabilities.add)
       || size(c.securityContext.capabilities.add) == 0) && (!has(c.securityContext.runAsUser) || c.securityContext.runAsUser
@@ -235,34 +272,54 @@ spec:
       == 'RuntimeDefault') && !has(c.securityContext.procMount) && !has(c.securityContext.seLinuxOptions))
     message: no privilege, capabilities or security overrides
   - expression: >-
-      variables.pod.containers.all(c, (!has(c.envFrom) || size(c.envFrom) == 0) && has(c.env) && size(c.env) ==
-      2 && c.env.all(e, !has(e.valueFrom) && ((e.name == 'HOME' && e.value == '/workspace') || (e.name == 'TMPDIR'
-      && e.value == '/tmp'))) && (!has(c.ports) || size(c.ports) == 0) && !has(c.lifecycle))
-    message: fixed environment with no external references or ports
+      variables.pod.containers.all(c, has(c.env) && size(c.env) <= 16 && c.env.all(e, !has(e.valueFrom)) &&
+      c.env.exists(e, e.name == 'HOME' && has(e.value) && e.value == '/workspace') && c.env.exists(e, e.name ==
+      'TMPDIR' && has(e.value) && e.value == '/tmp') && c.env.exists(e, e.name == 'HTTPS_PROXY' && has(e.value) &&
+      e.value == 'http://127.0.0.1:8080') && c.env.exists(e, e.name == 'NODE_EXTRA_CA_CERTS' && has(e.value) &&
+      e.value == '/etc/gleipnir/ca/ca.crt')) && (variables.pod.containers + variables.pod.initContainers).all(c,
+      (!has(c.envFrom) || size(c.envFrom) == 0) && (!has(c.ports) || size(c.ports) == 0) && !has(c.lifecycle))
+    message: environment without external references, and no ports
   - expression: >-
-      variables.pod.containers.all(c, has(c.resources) && has(c.resources.limits) && has(c.resources.requests)
-      && ['cpu', 'memory', 'ephemeral-storage'].all(k, k in c.resources.limits && k in c.resources.requests) &&
-      size(c.resources.limits) == 3 && size(c.resources.requests) == 3 && quantity(c.resources.limits['cpu']).compareTo(quantity('1000m'))
-      == 0 && quantity(c.resources.limits['memory']).compareTo(quantity('1Gi')) == 0 && quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('1Gi'))
-      == 0 && quantity(c.resources.requests['cpu']).compareTo(quantity('100m')) == 0 && quantity(c.resources.requests['memory']).compareTo(quantity('128Mi'))
-      == 0 && quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0)
-    message: fixed resource requests and limits
+      variables.pod.containers.all(c, has(c.resources.limits) && has(c.resources.requests) && ['cpu', 'memory',
+      'ephemeral-storage'].all(k, k in c.resources.limits && k in c.resources.requests) &&
+      size(c.resources.limits) == 3 && size(c.resources.requests) == 3 &&
+      quantity(c.resources.limits['cpu']).compareTo(quantity('4')) <= 0 &&
+      quantity(c.resources.limits['memory']).compareTo(quantity('8Gi')) <= 0 &&
+      quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('10Gi')) == 0 &&
+      quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0) &&
+      variables.pod.initContainers.all(c, has(c.resources.limits) && has(c.resources.requests) && ['cpu',
+      'memory', 'ephemeral-storage'].all(k, k in c.resources.limits && k in c.resources.requests) &&
+      size(c.resources.limits) == 3 && size(c.resources.requests) == 3 &&
+      quantity(c.resources.limits['cpu']).compareTo(quantity('1')) == 0 &&
+      quantity(c.resources.limits['memory']).compareTo(quantity('256Mi')) == 0 &&
+      quantity(c.resources.limits['ephemeral-storage']).compareTo(quantity('64Mi')) == 0 &&
+      quantity(c.resources.requests['cpu']).compareTo(quantity('50m')) == 0 &&
+      quantity(c.resources.requests['memory']).compareTo(quantity('64Mi')) == 0 &&
+      quantity(c.resources.requests['ephemeral-storage']).compareTo(quantity('64Mi')) == 0)
+    message: bounded resource requests and limits
   - expression: >-
-      has(variables.pod.volumes) && size(variables.pod.volumes) == 3 && variables.pod.volumes.all(v, (v.name ==
-      'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('768Mi'))
-      == 0 && (!has(v.emptyDir.medium) || v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) &&
-      has(v.emptyDir.sizeLimit) && quantity(v.emptyDir.sizeLimit).compareTo(quantity('128Mi')) == 0 && (!has(v.emptyDir.medium)
-      || v.emptyDir.medium == '')) || (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode ==
-      288 && size(v.projected.sources) == 1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
-      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 && v.projected.sources[0].serviceAccountToken.path
-      == 'token'))
-    message: only bounded emptyDirs and the single audience-bound token projection
+      has(variables.pod.volumes) && size(variables.pod.volumes) == 4 && variables.pod.volumes.all(v, (v.name ==
+      'workspace' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) &&
+      quantity(v.emptyDir.sizeLimit).compareTo(quantity('8Gi')) == 0 && (!has(v.emptyDir.medium) ||
+      v.emptyDir.medium == '')) || (v.name == 'tmp' && has(v.emptyDir) && has(v.emptyDir.sizeLimit) &&
+      quantity(v.emptyDir.sizeLimit).compareTo(quantity('1Gi')) == 0 && (!has(v.emptyDir.medium) ||
+      v.emptyDir.medium == '')) || (v.name == 'ca' && has(v.configMap) && v.configMap.name.matches('^gleipnir-ca-[a-z0-9]+$')) ||
+      (v.name == 'run-token' && has(v.projected) && v.projected.defaultMode == 288 && size(v.projected.sources) ==
+      1 && has(v.projected.sources[0].serviceAccountToken) && v.projected.sources[0].serviceAccountToken.audience
+      == 'gleipnir-run' && v.projected.sources[0].serviceAccountToken.expirationSeconds == 600 &&
+      v.projected.sources[0].serviceAccountToken.path == 'token'))
+    message: only bounded emptyDirs, the CA and the single audience-bound token projection
   - expression: >-
-      variables.pod.containers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m, !has(m.subPath) && !has(m.subPathExpr)
-      && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath == '/workspace') || (m.name == 'tmp'
-      && m.mountPath == '/tmp') || (m.name == 'run-token' && m.mountPath == '/var/run/gleipnir' && m.readOnly)))
-      && (!has(c.volumeDevices) || size(c.volumeDevices) == 0))
-    message: only the three fixed mounts
+      variables.pod.containers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m, !has(m.subPath) &&
+      !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath == '/workspace')
+      || (m.name == 'tmp' && m.mountPath == '/tmp') || (m.name == 'ca' && m.mountPath == '/etc/gleipnir/ca' &&
+      has(m.readOnly) && m.readOnly))) && (!has(c.volumeDevices) || size(c.volumeDevices) == 0)) &&
+      variables.pod.initContainers.all(c, size(c.volumeMounts) == 3 && c.volumeMounts.all(m, !has(m.subPath) &&
+      !has(m.subPathExpr) && !has(m.mountPropagation) && ((m.name == 'workspace' && m.mountPath == '/workspace')
+      || (m.name == 'ca' && m.mountPath == '/etc/gleipnir/ca' && has(m.readOnly) && m.readOnly) || (m.name ==
+      'run-token' && m.mountPath == '/var/run/gleipnir' && has(m.readOnly) && m.readOnly))) &&
+      (!has(c.volumeDevices) || size(c.volumeDevices) == 0))
+    message: only the fixed mounts, with the run token in the link sidecar alone
   - expression: >-
       has(variables.meta.labels) && variables.meta.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir'
       && variables.meta.labels['gleipnir.progamesigner.dev/execution'] == variables.runID && !('gleipnir.progamesigner.dev/run'
@@ -318,25 +375,33 @@ spec:
   - expression: >-
       request.operation == 'DELETE' || (has(variables.obj.data) && (variables.output ? (size(variables.obj.data)
       >= 3 && size(variables.obj.data) <= 4 && variables.obj.data.all(k, k in ['log', 'truncated', 'job-uid',
-      'exit-code']) && ['log','truncated','job-uid'].all(k, k in variables.obj.data) && size(variables.obj.data['log'])
-      <= 65536 && variables.obj.data['truncated'] in ['true','false'] && size(variables.obj.data['job-uid']) >
-      0 && size(variables.obj.metadata.ownerReferences) == 1 && variables.obj.metadata.ownerReferences.all(o,
-      o.apiVersion == 'v1' && o.kind == 'ConfigMap' && variables.obj.metadata.name == o.name + '-output' && size(o.uid)
-      > 0 && o.controller) && variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir-output')
-      : (['owner', 'fingerprint', 'deadline', 'retain_until', 'state', 'job_uid', 'logs_truncated', 'output_available',
-      'cancel_requested', 'job_terminal_observed', 'output_pending', 'reason', 'output_reason'].all(k, k in variables.obj.data)
-      && variables.obj.data.all(k, k in ['owner', 'fingerprint', 'deadline', 'retain_until', 'state', 'job_uid',
-      'logs_truncated', 'output_available', 'cancel_requested', 'job_terminal_observed', 'output_pending', 'reason',
-      'output_reason', 'exit_code']) && size(variables.obj.data['owner']) > 0 && size(variables.obj.data['owner'])
-      <= 256 && variables.obj.data['fingerprint'].matches('^[0-9a-f]{64}$') && variables.obj.data['state'] in
-      ['Dispatching','Running','Cancelling','TimingOut','Succeeded','Failed','Cancelled','TimedOut','Unknown']
-      && ['logs_truncated','output_available','cancel_requested','job_terminal_observed','output_pending'].all(k,
-      variables.obj.data[k] in ['true','false']) && size(variables.obj.data['reason']) <= 128 && size(variables.obj.data['output_reason'])
-      <= 128 && size(variables.obj.data['job_uid']) <= 128 && variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by']
-      == 'gleipnir' && variables.obj.metadata.labels['gleipnir.progamesigner.dev/state'] == variables.obj.data['state']
-      && variables.obj.metadata.annotations['gleipnir.progamesigner.dev/retain-until'] == variables.obj.data['retain_until']
-      && variables.obj.metadata.annotations['gleipnir.progamesigner.dev/output-pending'] == variables.obj.data['output_pending']
-      && timestamp(variables.obj.data['retain_until']) > timestamp(variables.obj.data['deadline']))))
+      'exit-code']) && ['log','truncated','job-uid'].all(k, k in variables.obj.data) &&
+      size(variables.obj.data['log']) <= 65536 && variables.obj.data['truncated'] in ['true','false'] &&
+      size(variables.obj.data['job-uid']) > 0 && size(variables.obj.metadata.ownerReferences) == 1 &&
+      variables.obj.metadata.ownerReferences.all(o, o.apiVersion == 'v1' && o.kind == 'ConfigMap' &&
+      variables.obj.metadata.name == o.name + '-output' && size(o.uid) > 0 && o.controller) &&
+      variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir-output') : (['owner',
+      'fingerprint', 'kind', 'seat', 'input_sha256', 'result_sha256', 'deadline', 'retain_until', 'state',
+      'job_uid', 'logs_truncated', 'output_available', 'cancel_requested', 'job_terminal_observed',
+      'output_pending', 'reason', 'output_reason'].all(k, k in variables.obj.data) && variables.obj.data.all(k, k
+      in ['owner', 'fingerprint', 'kind', 'seat', 'input_sha256', 'result_sha256', 'deadline', 'retain_until',
+      'state', 'job_uid', 'logs_truncated', 'output_available', 'cancel_requested', 'job_terminal_observed',
+      'output_pending', 'reason', 'output_reason', 'exit_code']) && size(variables.obj.data['owner']) > 0 &&
+      size(variables.obj.data['owner']) <= 256 && variables.obj.data['fingerprint'].matches('^[0-9a-f]{64}$') &&
+      size(variables.obj.data['kind']) <= 64 && size(variables.obj.data['seat']) <= 64 &&
+      variables.obj.data['input_sha256'].matches('^[0-9a-f]{64}$') &&
+      variables.obj.data['result_sha256'].matches('^([0-9a-f]{64})?$') && variables.obj.data['state'] in
+      ['Dispatching','Running','Cancelling','TimingOut','Succeeded','Failed','Cancelled','TimedOut','Unknown'] &&
+      ['logs_truncated','output_available','cancel_requested','job_terminal_observed','output_pending'].all(k,
+      variables.obj.data[k] in ['true','false']) && size(variables.obj.data['reason']) <= 128 &&
+      size(variables.obj.data['output_reason']) <= 128 && size(variables.obj.data['job_uid']) <= 128 &&
+      variables.obj.metadata.labels['gleipnir.progamesigner.dev/managed-by'] == 'gleipnir' &&
+      variables.obj.metadata.labels['gleipnir.progamesigner.dev/state'] == variables.obj.data['state'] &&
+      variables.obj.metadata.annotations['gleipnir.progamesigner.dev/retain-until'] ==
+      variables.obj.data['retain_until'] &&
+      variables.obj.metadata.annotations['gleipnir.progamesigner.dev/output-pending'] ==
+      variables.obj.data['output_pending'] && timestamp(variables.obj.data['retain_until']) >
+      timestamp(variables.obj.data['deadline']))))
     message: bounded named receipt fields, state hints and owned log artifacts
   - expression: >-
       request.operation == 'DELETE' || (variables.output || (request.operation != 'CREATE' || (variables.obj.data['state']
@@ -346,7 +411,7 @@ spec:
     message: new receipts start unexecuted with bounded retention relative to deadline
   - expression: >-
       request.operation == 'DELETE' || (request.operation != 'UPDATE' || (variables.output ? variables.obj.data
-      == oldObject.data && variables.obj.metadata.ownerReferences == oldObject.metadata.ownerReferences : ['owner','fingerprint','deadline','retain_until'].all(k,
+      == oldObject.data && variables.obj.metadata.ownerReferences == oldObject.metadata.ownerReferences : ['owner','fingerprint','kind','seat','input_sha256','deadline','retain_until'].all(k,
       variables.obj.data[k] == oldObject.data[k])))
     message: ownership, payload, deadline, retention and artifacts are immutable
   - expression: >-

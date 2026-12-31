@@ -5,5 +5,7 @@ metadata:
   name: gleipnir
 data:
   egress-ca-cert: egress-ca-cert
+  gleipnir-ca: gleipnir-ca
+  gleipnir-image: gleipnir/gleipnir:latest
   run-tools: run-tools
   runtime-image: sleipnir/sleipnir:latest

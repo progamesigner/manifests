@@ -5,4 +5,6 @@ nameReference:
   - kind: ConfigMap
     path: data/egress-ca-cert
   - kind: ConfigMap
+    path: data/gleipnir-ca
+  - kind: ConfigMap
     path: data/run-tools

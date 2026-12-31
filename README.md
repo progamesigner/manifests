@@ -74,9 +74,9 @@ there into the key `runtime-image` of the ConfigMap `gleipnir`, so an image upda
 reaches the runs with the same deploy. Rendered alone, the realm holds only a
 placeholder. The
 admission rules read that ConfigMap by name, so it has no hash. It also holds the
-names of the ConfigMaps `egress-ca-cert` and `run-tools`, which do have one:
-`realms/sandbox/configurations.yaml` makes kustomize write the full names there,
-and each run mounts the ones it was started with. The old ones stay in the cluster
+names of the ConfigMaps `egress-ca-cert`, `gleipnir-ca` and `run-tools`, which do
+have one: `realms/sandbox/configurations.yaml` makes kustomize write the full names
+there, and each run mounts the ones it was started with. The old ones stay in the cluster
 until you delete them, which is safe once no run uses them.
 
 The runs hold no credentials. The proxy `egress` replaces a placeholder in their

@@ -172,6 +172,18 @@ patches:
       replicas: 0
 replacements:
 - source:
+    fieldPath: spec.template.spec.containers.[name=gleipnir].image
+    kind: Deployment
+    name: gleipnir
+    namespace: default
+  targets:
+  - fieldPaths:
+    - data.gleipnir-image
+    select:
+      kind: ConfigMap
+      name: gleipnir
+      namespace: lyngvi
+- source:
     fieldPath: spec.template.spec.containers.[name=runtime].image
     kind: DaemonSet
     name: prepull
