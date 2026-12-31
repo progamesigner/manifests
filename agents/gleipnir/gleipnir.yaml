@@ -1,0 +1,28 @@
+version: 1
+listen: :8443
+namespace: lyngvi
+data_dir: /var/lib/gleipnir
+tls:
+  cert_file: /run/secrets/tls/tls.crt
+  key_file: /run/secrets/tls/tls.key
+link:
+  url: https://gleipnir.default.svc:8443
+  proxy: egress:8082
+kinds:
+  review:
+    command:
+    - /bin/sh
+    - -c
+    - |
+      set -eu
+      cd /workspace/input
+      git clone --quiet repo.bundle /workspace/repo
+      cd /workspace/repo
+      claude --print --dangerously-skip-permissions --no-session-persistence < /workspace/input/prompt.md
+      curl -fsS -T /workspace/result.json http://127.0.0.1:8080/result
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: sk-ant-oat01-placeholder-run
+    timeout_seconds: 5400
+    cpu: "4"
+    memory: 8Gi
+clients: {}

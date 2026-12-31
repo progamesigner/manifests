@@ -14,7 +14,10 @@ spec:
       app.kubernetes.io/component: gleipnir
       app.kubernetes.io/name: gleipnir
   strategy:
-    type: Recreate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
   template:
     metadata:
       labels:
@@ -28,11 +31,9 @@ spec:
         image: gleipnir/gleipnir:latest
         command:
         - /gleipnir
-        args:
-        - --bindings=/etc/gleipnir/bindings.json
-        - --namespace=lyngvi
-        - --tls-cert=/etc/gleipnir/tls/tls.crt
-        - --tls-key=/etc/gleipnir/tls/tls.key
+        envFrom:
+        - configMapRef:
+            name: gleipnir-config
         ports:
         - name: https
           containerPort: 8443
@@ -56,11 +57,14 @@ spec:
             - ALL
           readOnlyRootFilesystem: true
         volumeMounts:
-        - name: bindings
-          mountPath: /etc/gleipnir
+        - name: config
+          mountPath: /etc/gleipnir/config.yaml
           readOnly: true
-        - name: server-tls
-          mountPath: /etc/gleipnir/tls
+          subPath: config.yaml
+        - name: data
+          mountPath: /var/lib/gleipnir
+        - name: tls
+          mountPath: /run/secrets/tls
           readOnly: true
       enableServiceLinks: false
       nodeSelector:
@@ -74,10 +78,13 @@ spec:
           type: RuntimeDefault
       serviceAccountName: gleipnir-control
       volumes:
-      - name: bindings
+      - name: config
         configMap:
-          name: gleipnir-bindings
-      - name: server-tls
+          name: gleipnir-config
+      - name: data
+        persistentVolumeClaim:
+          claimName: gleipnir
+      - name: tls
         secret:
           defaultMode: 288
           secretName: gleipnir-tls

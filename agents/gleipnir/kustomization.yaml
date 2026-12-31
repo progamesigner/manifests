@@ -1,12 +1,15 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1alpha1
 configMapGenerator:
-- name: gleipnir-bindings
+- name: gleipnir-config
+  files:
+  - config.yaml=gleipnir.yaml
   literals:
-  - bindings.json={}
+  - GLEIPNIR_CONFIG_FILE=/etc/gleipnir/config.yaml
 kind: Component
 resources:
 - certificates.yaml
 - controllers.yaml
 - policies.yaml
 - rbac.yaml
+- storages.yaml

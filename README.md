@@ -251,10 +251,23 @@ describes the conventions the manifests follow.
 ## Gleipnir
 
 `agents/gleipnir` is an internal Run control API that starts isolated gVisor Jobs.
-The root tree keeps it at zero replicas until a server image and clients are
-configured. Before enabling it, pin a reviewed server image, set the client
-ServiceAccount UID bindings and CA trust, and install the matching sandbox RBAC
-and admission rules.
+The root tree keeps it at zero replicas. `agents/gleipnir/gleipnir.yaml` lists the kinds
+of run and the clients that may start them.
+
+The runs and the proxy `egress` trust the certificates in `realms/sandbox/gleipnir-ca.crt`:
+the authority of Gleipnir and the one in `egress-ca.crt`. Until the service has its
+authority, the file holds only the second one. Before you raise the replicas:
+
+1. Replace the image `localhost/gleipnir:pending` in the root `kustomization.yaml` with a
+   published one. The runs get the same image.
+2. Add the clients to `gleipnir.yaml`.
+3. Write both certificates into the file:
+
+   ```sh
+   kubectl -n default get secret gleipnir-ca -o 'jsonpath={.data.ca\.crt}' | base64 -d | cat realms/sandbox/egress-ca.crt - > realms/sandbox/gleipnir-ca.crt
+   ```
+
+Write the file again when either authority changes.
 
 ## License
 
