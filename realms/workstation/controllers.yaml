@@ -774,7 +774,8 @@ spec:
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-sleipnir;
           install -d -o ubuntu -g ubuntu -m 0700 /mnt/dev-data-skirnir;
 
-          chmod 1777 /mnt-tmp;
+          install -d -o root -g root -m 1777 /mnt-tmp/tmp;
+          install -d -o ubuntu -g ubuntu -m 0700 /mnt-tmp/cache;
 
           install -d -o root -g root -m 0700 /mnt/dev-data-gpg;
           find /mnt/dev-data-gpg -mindepth 1 -maxdepth 1 -type f -exec install -o root -g root -m 0400 -t /run/secrets/gpg -- {} +;
@@ -845,6 +846,9 @@ spec:
           seccompProfile:
             type: Unconfined
         volumeMounts:
+        - name: tmp
+          mountPath: /home/ubuntu/.cache
+          subPath: cache
         - name: data
           mountPath: /home/ubuntu/.cache/copilot
           subPath: dev-cache-copilot
@@ -974,6 +978,7 @@ spec:
           mountPath: /run/docker
         - name: tmp
           mountPath: /tmp
+          subPath: tmp
       - name: docker
         image: docker/docker:latest
         command:
