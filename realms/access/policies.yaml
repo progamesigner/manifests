@@ -70,6 +70,17 @@ spec:
       protocol: TCP
     - port: 6443
       protocol: TCP
+  - ports:
+    - port: 5432
+      protocol: TCP
+    to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: default
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/component: postgresql-v18
+          app.kubernetes.io/name: postgresql
   ingress:
   - from:
     - namespaceSelector:

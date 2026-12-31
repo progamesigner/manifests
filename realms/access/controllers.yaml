@@ -76,7 +76,7 @@ metadata:
     app.kubernetes.io/part-of: realms
   name: syn
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app.kubernetes.io/component: syn
@@ -105,18 +105,13 @@ spec:
           value: /run/secrets/tls/tls.crt
         - name: SYN_TLS_KEY_FILE
           value: /run/secrets/tls/tls.key
-        - name: TELEGRAM_CHAT_ID
-          valueFrom:
-            secretKeyRef:
-              name: syn
-              key: TELEGRAM_CHAT_ID
+        - name: SYN_URL
+          value: https://syn.fensalir.svc.cluster.local:8443
         - name: TELEGRAM_TOKEN_FILE
           value: /run/secrets/syn/TELEGRAM_TOKEN
-        - name: TELEGRAM_USER_ID
-          valueFrom:
-            secretKeyRef:
-              name: syn
-              key: TELEGRAM_USER_ID
+        envFrom:
+        - secretRef:
+            name: syn
         ports:
         - name: https
           containerPort: 8443
