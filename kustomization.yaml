@@ -40,7 +40,7 @@ images:
   newTag: 0.23.0
 - name: lofn/lofn
   newName: ghcr.io/progamesigner/lofn
-  newTag: 0.2.0
+  newTag: 0.2.1
 - name: muninn/muninn-api
   newName: ghcr.io/progamesigner/muninn-api
   newTag: 1.10.13
