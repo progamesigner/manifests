@@ -1,6 +1,22 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+configMapGenerator:
+- name: fulla
+  files:
+  - config.yaml=fulla.yaml
+  literals:
+  - FULLA_CONFIG_FILE=/etc/fulla/config.yaml
+- name: lofn
+  files:
+  - config.yaml=lofn.yaml
+  literals:
+  - LOFN_CONFIG_FILE=/etc/lofn/config.yaml
+- name: syn
+  files:
+  - config.yaml=syn.yaml
+  literals:
+  - SYN_CONFIG_FILE=/etc/syn/config.yaml
 resources:
 - certificates.yaml
 - controllers.yaml
@@ -9,6 +25,9 @@ resources:
 - rbac.yaml
 - services.yaml
 secretGenerator:
+- name: fulla
+  envs:
+  - fulla.env
 - name: lofn
   envs:
   - lofn.env

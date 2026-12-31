@@ -1,0 +1,25 @@
+---
+version: 1
+url: https://syn.fensalir.svc.cluster.local:8443
+issuer: ${SYN_ISSUER}
+private_key: ${SYN_PRIVATE_KEY}
+database_url: ${SYN_DATABASE_URL}
+tls:
+  cert_file: /run/secrets/tls/tls.crt
+  key_file: /run/secrets/tls/tls.key
+telegram:
+  token_file: /run/secrets/syn/TELEGRAM_TOKEN
+  chat_id: ${TELEGRAM_CHAT_ID}
+  user_id: ${TELEGRAM_USER_ID}
+sealing:
+  kid: '2026'
+  private_key: ${SYN_SEALING_KEY}
+targets:
+- tenant: ${SYN_TENANT}
+  kind: kubernetes
+  name: default
+  account_namespace: fensalir
+  namespace: default
+  roles:
+  - user
+  - operator

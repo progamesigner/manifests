@@ -1,0 +1,14 @@
+---
+version: 1
+issuer: ${LOFN_ISSUER}
+database_url: ${LOFN_DATABASE_URL}
+signing_keys: ${LOFN_SIGNING_KEYS}
+services:
+  https://fulla.fensalir.svc.cluster.local:8443:
+    scopes:
+    - fulla
+    key: ${FULLA_PUBLIC_KEY}
+  https://syn.fensalir.svc.cluster.local:8443:
+    scopes:
+    - syn
+    key: ${SYN_PUBLIC_KEY}

@@ -2,6 +2,36 @@
 apiVersion: cert-manager.io/v1
 kind: Issuer
 metadata:
+  name: fulla
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: fulla
+spec:
+  commonName: fulla.fensalir.svc.cluster.local
+  dnsNames:
+  - fulla.fensalir.svc.cluster.local
+  duration: 87600h
+  issuerRef:
+    group: cert-manager.io
+    kind: Issuer
+    name: fulla
+  privateKey:
+    algorithm: ECDSA
+    rotationPolicy: Always
+    size: 256
+  renewBefore: 720h
+  secretName: fulla-tls
+  usages:
+  - digital signature
+  - server auth
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
   name: syn
 spec:
   selfSigned: {}

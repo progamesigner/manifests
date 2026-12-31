@@ -135,18 +135,30 @@ The `user` account can read no ConfigMaps or Secrets. It cannot read the logs in
 these roles in `fensalir` or with a ClusterRoleBinding, which would also cover
 `fensalir`.
 
-Syn may only create tokens for these two accounts. Only the workstations reach it,
-at `https://syn.fensalir.svc.cluster.local:8443`.
+Syn may only create tokens for these two accounts. Fulla stores the sealed files that
+Syn opens. Only the workstations reach them, at
+`https://syn.fensalir.svc.cluster.local:8443` and
+`https://fulla.fensalir.svc.cluster.local:8443`.
 
 Lofn signs people, agents and machines in, and Cloudflare Tunnel sends its public
-host name to port 7841. `lofn.env` has the public address and services, the
-PostgreSQL connection string and the signing keys, as the [Lofn README](https://github.com/progamesigner/lofn#run)
-describes:
+host name to port 7841. `lofn.env` has these lines, without quotes, as the
+[Lofn README](https://github.com/progamesigner/lofn#run) describes. The public keys belong
+to the private keys in `fulla.env` and `syn.env`:
 
 ```
-LOFN_CONFIG=JSON
+FULLA_PUBLIC_KEY=JSON
 LOFN_DATABASE_URL=URL
+LOFN_ISSUER=https://auth.example.com
 LOFN_SIGNING_KEYS=JSON
+SYN_PUBLIC_KEY=JSON
+```
+
+`fulla.env` has these lines, without quotes:
+
+```
+FULLA_DATABASE_URL=URL
+FULLA_ISSUER=https://auth.example.com
+FULLA_PRIVATE_KEY=JSON
 ```
 
 `syn.env` has these lines, without quotes:
@@ -155,15 +167,17 @@ LOFN_SIGNING_KEYS=JSON
 SYN_DATABASE_URL=URL
 SYN_ISSUER=https://auth.example.com
 SYN_PRIVATE_KEY=JSON
+SYN_SEALING_KEY=KEY
 SYN_TENANT=TENANT
 TELEGRAM_CHAT_ID=NUMBER
 TELEGRAM_TOKEN=TOKEN
 TELEGRAM_USER_ID=NUMBER
 ```
 
-The workstations need the certificate of Syn, which lasts ten years:
+The workstations need the certificates of Fulla and Syn, which last ten years:
 
 ```sh
+kubectl -n fensalir get secret fulla-tls -o 'jsonpath={.data.tls\.crt}' | base64 -d > fulla.crt
 kubectl -n fensalir get secret syn-tls -o 'jsonpath={.data.tls\.crt}' | base64 -d > syn.crt
 ```
 

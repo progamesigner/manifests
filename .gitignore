@@ -20,6 +20,7 @@ components/tailscale/protonvpn.tw.conf
 components/tailscale/protonvpn.us.conf
 components/tailscale/tailscale.env
 components/tunnels.map
+realms/access/fulla.env
 realms/access/lofn.env
 realms/access/syn.env
 realms/sandbox/agent-tokens.env

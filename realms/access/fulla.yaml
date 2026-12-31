@@ -1,0 +1,10 @@
+---
+version: 1
+url: https://fulla.fensalir.svc.cluster.local:8443
+listen: ':8443'
+tls:
+  cert_file: /run/secrets/tls/tls.crt
+  key_file: /run/secrets/tls/tls.key
+database_url: ${FULLA_DATABASE_URL}
+issuer: ${FULLA_ISSUER}
+private_key: ${FULLA_PRIVATE_KEY}
