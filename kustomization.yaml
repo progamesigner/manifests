@@ -42,7 +42,7 @@ images:
   newTag: 2026.12.4
 - name: huginn/huginn
   newName: ghcr.io/progamesigner/huginn
-  newTag: 0.23.0
+  newTag: 0.24.0
 - name: lofn/lofn
   newName: ghcr.io/progamesigner/lofn
   newTag: 0.3.0
