@@ -152,7 +152,6 @@ LOFN_SIGNING_KEYS=JSON
 `syn.env` has these lines, without quotes:
 
 ```
-SYN_CLIENT_KEY=KEY
 SYN_DATABASE_URL=URL
 SYN_ISSUER=https://auth.example.com
 SYN_PRIVATE_KEY=JSON
@@ -162,8 +161,7 @@ TELEGRAM_TOKEN=TOKEN
 TELEGRAM_USER_ID=NUMBER
 ```
 
-Only workstations that have yet to switch to Lofn use the shared key `KEY`.
-All workstations need the certificate of Syn, which lasts ten years:
+The workstations need the certificate of Syn, which lasts ten years:
 
 ```sh
 kubectl -n fensalir get secret syn-tls -o 'jsonpath={.data.tls\.crt}' | base64 -d > syn.crt

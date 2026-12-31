@@ -97,8 +97,6 @@ spec:
         env:
         - name: SYN_ACCOUNT_NAMESPACE
           value: fensalir
-        - name: SYN_CLIENT_KEY_FILE
-          value: /run/secrets/syn/SYN_CLIENT_KEY
         - name: SYN_CLUSTER
           value: default
         - name: SYN_TLS_CERT_FILE
