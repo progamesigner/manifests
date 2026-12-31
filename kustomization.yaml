@@ -20,6 +20,8 @@ images:
 - name: docker/docker
   newName: docker
   newTag: 29.8.1-dind
+- name: ghcr.io/progamesigner/gleanleaf
+  newTag: 0.1.0
 - name: gloomhaven/client
   newName: gloomhavensecretariat/ghs
   newTag: v1.7.4

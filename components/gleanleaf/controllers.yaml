@@ -1,0 +1,49 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: gleanleaf
+    app.kubernetes.io/name: gleanleaf
+    app.kubernetes.io/part-of: components
+  name: gleanleaf
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: gleanleaf
+      app.kubernetes.io/name: gleanleaf
+      app.kubernetes.io/part-of: components
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: gleanleaf
+        app.kubernetes.io/name: gleanleaf
+        app.kubernetes.io/part-of: components
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: gleanleaf
+        image: ghcr.io/progamesigner/gleanleaf:latest
+        args:
+        - serve
+        envFrom:
+        - secretRef:
+            name: gleanleaf
+        ports:
+        - name: http
+          containerPort: 8080
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+      enableServiceLinks: false
+      serviceAccountName: default
