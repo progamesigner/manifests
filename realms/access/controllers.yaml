@@ -109,6 +109,15 @@ spec:
           type: RuntimeDefault
       serviceAccountName: default
       terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: fulla
+            app.kubernetes.io/name: fulla
+            app.kubernetes.io/part-of: realms
       volumes:
       - name: config
         configMap:
@@ -222,6 +231,15 @@ spec:
           type: RuntimeDefault
       serviceAccountName: default
       terminationGracePeriodSeconds: 45
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: lofn
+            app.kubernetes.io/name: lofn
+            app.kubernetes.io/part-of: realms
       volumes:
       - name: config
         configMap:
@@ -332,6 +350,15 @@ spec:
           type: RuntimeDefault
       serviceAccountName: syn
       terminationGracePeriodSeconds: 170
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: syn
+            app.kubernetes.io/name: syn
+            app.kubernetes.io/part-of: realms
       volumes:
       - name: config
         configMap:
