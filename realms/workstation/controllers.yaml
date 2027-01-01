@@ -1136,7 +1136,7 @@ spec:
       automountServiceAccountToken: false
       initContainers:
       - name: setup
-        image: sleipnir/sleipnir:latest
+        image: ghcr.io/progamesigner/sleipnir-proprietary:2027.01.01-r229
         command:
         - sh
         - -c
@@ -1166,7 +1166,7 @@ spec:
           mountPath: /run/secrets/gpg
       containers:
       - name: sleipnir
-        image: sleipnir/sleipnir:latest
+        image: ghcr.io/progamesigner/sleipnir-proprietary:2027.01.01-r229
         envFrom:
         - configMapRef:
             name: sleipnir
