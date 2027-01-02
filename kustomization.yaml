@@ -117,7 +117,7 @@ images:
   newTag: 10.6.111-ls161
 - name: windmill/windmill-extra
   newName: ghcr.io/windmill-labs/windmill-extra
-  newTag: 1.923.0
+  newTag: 1.925.1
 - name: windmill/windmill-server
   newName: ghcr.io/windmill-labs/windmill
   newTag: 1.925.1
